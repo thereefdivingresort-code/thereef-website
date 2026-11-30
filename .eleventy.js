@@ -21,6 +21,8 @@ module.exports = function (eleventyConfig) {
     flush();
     return out.join("");
   });
+  // hl：文字裡用 [[...]] 包起來的字加亮（例：課程頁 Fun Dive「價格都含全套裝備」）
+  eleventyConfig.addFilter("hl", (t) => String(t).replace(/\[\[(.+?)\]\]/g, '<span class="hc-hl">$1</span>'));
   // 手機版排法（分組、插圖窗）：見 scripts/mobile-blocks.js、src/_data/mobile.json
   eleventyConfig.addFilter("mBlocks", require("./scripts/mobile-blocks.js"));
   eleventyConfig.addFilter("mAnchorOrder", require("./scripts/mobile-blocks.js").anchorOrder);

@@ -166,3 +166,6 @@ label.hc-t { cursor: pointer; }
 /* 頁尾（11/24 Ambre）：電話、信箱加底線；Instagram、LINE 官方帳號改橘色 */
 .hc-t a.hc-ul { text-decoration: underline; text-underline-offset: 4px; }
 .hc-t a.hc-orange { color: #ec6c0c; }
+
+/* [[...]] 加亮的字（11/30 Ambre：Fun Dive 含全套裝備那行） */
+.hc-hl { color: #ffc46b; font-weight: 700; }
