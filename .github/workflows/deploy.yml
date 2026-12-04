@@ -23,7 +23,7 @@ jobs:
         run: npm test
       - run: npx eleventy
         env:
-          PATH_PREFIX: /thereef-website/
+          PATH_PREFIX: /
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

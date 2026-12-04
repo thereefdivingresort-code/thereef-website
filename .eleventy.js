@@ -84,7 +84,7 @@ module.exports = function (eleventyConfig) {
 
   return {
     dir: { input: "src", includes: "_includes", data: "_data", output: "_site" },
-    // 用 GitHub 免費網址時是 /thereef-website/；之後接自己的網域改成 "/"
+    // 2026/12 起用自己的網域 divegreenisland.com，前綴是 "/"（以前 GitHub 免費網址時是 /thereef-website/）
     pathPrefix: process.env.PATH_PREFIX || "/",
     templateFormats: ["njk", "md"],
     htmlTemplateEngine: "njk",
