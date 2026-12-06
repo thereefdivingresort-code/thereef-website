@@ -303,6 +303,206 @@
      }
     ]
    }
+  },
+  "ld_refund": {
+   "headHide": [
+    "LBXBkJgXXfGn9mZh",
+    "LB9fzLxWqfSVqSSJ",
+    "LBLXyJQDQnfC1sQQ"
+   ],
+   "open": {
+    "pad": "0 0 24px",
+    "blocks": [
+     {
+      "items": [
+       "LBGN9c17tjkW7Mr2",
+       {
+        "ref": "LBF0rYj6wqmngJZH",
+        "fs": 36
+       },
+       "LB87KDxZklJW2c1Q",
+       "LBZdJGb6lqlD7bfJ"
+      ],
+      "pad": "36px 22px 0",
+      "gap": 10
+     }
+    ],
+    "bg": {
+     "none": true,
+     "color": "#f5f3ee"
+    }
+   },
+   "c1": {
+    "bg": {
+     "none": true,
+     "color": "#f5f3ee"
+    },
+    "pad": "12px 0",
+    "blocks": [
+     {
+      "items": [
+       "LBx9x4PcPLFf1XZY",
+       "LBdJH7MjV75ZSyjc"
+      ],
+      "cls": "card",
+      "gap": 12
+     }
+    ]
+   },
+   "c2": {
+    "bg": {
+     "none": true,
+     "color": "#f5f3ee"
+    },
+    "pad": "12px 0",
+    "blocks": [
+     {
+      "items": [
+       "LBJT1rCLkHZCV3Nj",
+       "LBlRdKtB0Vqb12hT"
+      ],
+      "gap": 12,
+      "pad": "0 22px"
+     },
+     {
+      "items": [
+       {
+        "ref": "LBwKqRJb3B1nTMjk",
+        "cls": "m-col"
+       },
+       {
+        "ref": "LB3c7xspz0133GxR",
+        "cls": "m-col"
+       },
+       {
+        "ref": "LBxw9hfpWGsfGQw8",
+        "cls": "m-col"
+       },
+       {
+        "ref": "LBDfh3ygfx7JCMs7",
+        "cls": "m-col"
+       }
+      ],
+      "cls": "card table"
+     },
+     {
+      "items": [
+       "LBN10WVXWWlDK1ll"
+      ],
+      "pad": "0 22px"
+     }
+    ]
+   },
+   "c3": {
+    "bg": {
+     "none": true,
+     "color": "#f5f3ee"
+    },
+    "pad": "12px 0",
+    "blocks": [
+     {
+      "items": [
+       "LBKRhntwF37BDK8p",
+       "LByqNz9kbM7bj9wy"
+      ],
+      "cls": "card",
+      "gap": 12
+     },
+     {
+      "band": [
+       1050,
+       250,
+       1335,
+       540
+      ],
+      "img": true,
+      "w": 150,
+      "cls": "right"
+     }
+    ]
+   },
+   "closing": {
+    "bg": {
+     "none": true,
+     "color": "#f5f3ee"
+    },
+    "pad": "8px 0 48px",
+    "blocks": [
+     {
+      "items": [
+       {
+        "ref": "LBb2R8hpF4CtyVkr",
+        "fs": 20
+       },
+       "LBgZ8xMvCRZ6SdxV",
+       "LBjPjspftKmXWcYn"
+      ],
+      "cls": "card",
+      "gap": 10
+     }
+    ]
+   },
+   "footer": {
+    "bg": {
+     "none": true,
+     "color": "#0b3051"
+    },
+    "pad": "0 0 40px",
+    "blocks": [
+     {
+      "band": [
+       0,
+       0,
+       1440,
+       600
+      ],
+      "fish": false,
+      "img": true
+     },
+     {
+      "items": [
+       {
+        "ref": "LB8Fw5Qn8rSQnHyK",
+        "fs": 28
+       }
+      ],
+      "pad": "4px 22px 0"
+     },
+     {
+      "items": [
+       "LBY8nnHS9488mnGr",
+       "LB2k7w5s08XLxMXc"
+      ],
+      "cls": "btns"
+     },
+     {
+      "items": [
+       {
+        "ref": "LB1gGyqcbZxQj0bK",
+        "fs": 19
+       },
+       "LBHK5lcMnGPJx04C"
+      ],
+      "cls": "rule",
+      "gap": 10
+     },
+     {
+      "items": [
+       "LB78HPZM60sVpp4J",
+       "LB4lmtByZJhCkwSR"
+      ],
+      "cls": "row top"
+     },
+     {
+      "items": [
+       {
+        "ref": "LB1mCddBk4YnCM97",
+        "fs": 14
+       }
+      ]
+     }
+    ]
+   }
   }
  }
 }

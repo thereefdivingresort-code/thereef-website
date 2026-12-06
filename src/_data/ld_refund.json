@@ -1,0 +1,624 @@
+{
+ "_說明": "退款與改期政策｜龍洞館頁（電腦版 1440 寬）每段的文字、按鈕座標，由 scripts/build-canvas-data.py 從 Canva 產生（設定在 scripts/canvas_pages.py）。座標單位＝px，以 1440 寬為準。頁首、頁尾用首頁（home.json）的元素。",
+ "width": 1440,
+ "height": 3360,
+ "imgDir": "ld_refund",
+ "active": null,
+ "sections": [
+  {
+   "key": "open",
+   "name": "開場",
+   "top": 0,
+   "height": 520,
+   "img": "ld_refund_s_open.webp",
+   "items": [
+    {
+     "kind": "text",
+     "id": "LBGN9c17tjkW7Mr2",
+     "x": 133.8,
+     "y": 231.1,
+     "w": 728.9,
+     "fs": 18.6,
+     "fw": 700,
+     "color": "#2a8a9a",
+     "lh": 1.4,
+     "align": "left",
+     "text": "REFUND · 退款與改期"
+    },
+    {
+     "kind": "text",
+     "id": "LBF0rYj6wqmngJZH",
+     "x": 133.8,
+     "y": 274.4,
+     "w": 1143.2,
+     "fs": 67.1,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.2,
+     "align": "left",
+     "text": "退款與改期政策"
+    },
+    {
+     "kind": "text",
+     "id": "LB87KDxZklJW2c1Q",
+     "x": 133.8,
+     "y": 376.3,
+     "w": 894.6,
+     "fs": 16.8,
+     "fw": 400,
+     "color": "#7a6a55",
+     "lh": 1.4,
+     "align": "left",
+     "text": "龍洞館政策草案"
+    },
+    {
+     "kind": "text",
+     "id": "LBZdJGb6lqlD7bfJ",
+     "x": 133.8,
+     "y": 424.6,
+     "w": 1039.6,
+     "fs": 20.5,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.7,
+     "align": "left",
+     "text": "課程改期、取消與海況影響下水的處理方式。"
+    },
+    {
+     "kind": "button",
+     "x": 1195.7,
+     "y": 57.2,
+     "w": 137.9,
+     "h": 47.3,
+     "radius": 24,
+     "bg": "#ec6b0c",
+     "label": "預訂",
+     "fs": 16.0,
+     "fw": 700,
+     "color": "#ffffff",
+     "href": "/longdong/booking/",
+     "id": "LBjtYlWTqr7br8mR"
+    },
+    {
+     "kind": "text",
+     "id": "LBX4myKTGGZRJNxj",
+     "x": 633.0,
+     "y": 64.9,
+     "w": 562.0,
+     "fs": 19.7,
+     "fw": 400,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "left",
+     "text": "課程　關於　中｜EN",
+     "links": [
+      [
+       "課程",
+       "/longdong/courses/"
+      ],
+      [
+       "　",
+       null
+      ],
+      [
+       "關於",
+       "/longdong/about/"
+      ],
+      [
+       "　",
+       null
+      ],
+      [
+       "中｜",
+       null
+      ],
+      [
+       "EN",
+       null
+      ],
+      [
+       "綠島館 ⇄ 龍洞館",
+       "/",
+       "switch"
+      ]
+     ]
+    },
+    {
+     "kind": "button",
+     "x": 880.0,
+     "y": 58.0,
+     "w": 250.0,
+     "h": 46.0,
+     "radius": 23,
+     "bg": "#0b3051",
+     "label": "⇄",
+     "fs": 16.2,
+     "fw": 700,
+     "color": "#efe8da",
+     "href": "/",
+     "bw": 2,
+     "bc": "#efe8da",
+     "id": "LBXBkJgXXfGn9mZh"
+    },
+    {
+     "kind": "text",
+     "id": "LB9fzLxWqfSVqSSJ",
+     "x": 905.1,
+     "y": 68.7,
+     "w": 74.0,
+     "fs": 16.2,
+     "fw": 400,
+     "color": "#8fa3b8",
+     "lh": 1.4,
+     "align": "center",
+     "spans": [
+      {
+       "t": "綠島館",
+       "c": "#8fa3b8",
+       "href": "/"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LBLXyJQDQnfC1sQQ",
+     "x": 1030.2,
+     "y": 68.7,
+     "w": 84.0,
+     "fs": 16.2,
+     "fw": 700,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "center",
+     "text": "龍洞館"
+    }
+   ]
+  },
+  {
+   "key": "c1",
+   "name": "第 1 條 天候與海況",
+   "top": 520,
+   "height": 270,
+   "img": "ld_refund_s_c1.webp",
+   "items": [
+    {
+     "kind": "text",
+     "id": "LBx9x4PcPLFf1XZY",
+     "x": 175.2,
+     "y": 73.2,
+     "w": 1039.6,
+     "fs": 22.4,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "1　天候與海況"
+    },
+    {
+     "kind": "text",
+     "id": "LBdJH7MjV75ZSyjc",
+     "x": 175.2,
+     "y": 119.9,
+     "w": 1093.5,
+     "fs": 17.7,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.8,
+     "align": "left",
+     "text": "・出發前遇到颱風、海象不佳、船班停航，或主管機關公告停止活動，我們會主動聯絡你。你可以選擇免費改期，或退款。\n・行程中因天候無法下水，未進行的部分可以改期或退款。"
+    }
+   ]
+  },
+  {
+   "key": "c2",
+   "name": "第 2 條 課程與潛水活動",
+   "top": 790,
+   "height": 560,
+   "img": "ld_refund_s_c2.webp",
+   "items": [
+    {
+     "kind": "text",
+     "id": "LBJT1rCLkHZCV3Nj",
+     "x": 175.6,
+     "y": 29.0,
+     "w": 1039.6,
+     "fs": 22.4,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "2　課程與潛水活動"
+    },
+    {
+     "kind": "text",
+     "id": "LBlRdKtB0Vqb12hT",
+     "x": 175.6,
+     "y": 79.8,
+     "w": 1176.3,
+     "fs": 15.8,
+     "fw": 400,
+     "color": "#7a6a55",
+     "lh": 1.4,
+     "align": "left",
+     "text": "旅客自己取消時，因個人因素無法下水，依出發日往前算（參考〈國內個別旅遊定型化契約〉）："
+    },
+    {
+     "kind": "text",
+     "id": "LBwKqRJb3B1nTMjk",
+     "x": 185.4,
+     "y": 150.2,
+     "w": 625.4,
+     "fs": 15.8,
+     "fw": 700,
+     "color": "#7a6a55",
+     "lh": 1.4,
+     "align": "left",
+     "text": "取消時間"
+    },
+    {
+     "kind": "text",
+     "id": "LB3c7xspz0133GxR",
+     "x": 916.6,
+     "y": 150.2,
+     "w": 362.3,
+     "fs": 15.8,
+     "fw": 700,
+     "color": "#7a6a55",
+     "lh": 1.4,
+     "align": "right",
+     "text": "退款比例"
+    },
+    {
+     "kind": "text",
+     "id": "LBxw9hfpWGsfGQw8",
+     "x": 185.4,
+     "y": 209.0,
+     "w": 666.8,
+     "fs": 17.7,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 2.4444,
+     "align": "left",
+     "text": "出發日 31 天前（含）以前\n出發日前 21～30 天\n出發日前 11～20 天\n出發日前 4～10 天\n出發日前 1～3 天\n出發當天取消或未到"
+    },
+    {
+     "kind": "text",
+     "id": "LBDfh3ygfx7JCMs7",
+     "x": 916.6,
+     "y": 209.0,
+     "w": 362.3,
+     "fs": 17.7,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 2.4444,
+     "align": "right",
+     "text": "退還 100%\n退還 90%\n退還 80%\n退還 70%\n退還 30%\n不退款"
+    },
+    {
+     "kind": "text",
+     "id": "LBN10WVXWWlDK1ll",
+     "x": 175.6,
+     "y": 497.5,
+     "w": 1176.3,
+     "fs": 15.8,
+     "fw": 400,
+     "color": "#7a6a55",
+     "lh": 1.4,
+     "align": "left",
+     "text": "改期申請期限及可用日期：待業主確認。"
+    }
+   ]
+  },
+  {
+   "key": "c3",
+   "name": "第 3 條 退款方式與時間",
+   "top": 1350,
+   "height": 570,
+   "img": "ld_refund_s_c3.webp",
+   "items": [
+    {
+     "kind": "text",
+     "id": "LBKRhntwF37BDK8p",
+     "x": 175.6,
+     "y": 48.1,
+     "w": 1039.6,
+     "fs": 22.4,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "3　退款方式與時間"
+    },
+    {
+     "kind": "text",
+     "id": "LByqNz9kbM7bj9wy",
+     "x": 175.6,
+     "y": 120.2,
+     "w": 1176.3,
+     "fs": 17.7,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.8,
+     "align": "left",
+     "spans": [
+      {
+       "t": "・信用卡付款：退回原信用卡，入帳時間依發卡銀行作業。\n・ATM 轉帳：退到你提供的帳戶。\n・作業時間：確認退款後七個工作天內處理。\n・申請方式：",
+       "c": "#12355b"
+      },
+      {
+       "t": "加入LINE",
+       "c": "#ec6c0c",
+       "fw": 700,
+       "href": "https://line.me/R/ti/p/@011adpiv",
+       "newTab": true
+      },
+      {
+       "t": "，或寄信到",
+       "c": "#12355b"
+      },
+      {
+       "t": "thereef.divingresort@gmail.com",
+       "c": "#12355b",
+       "href": "mailto:thereef.divingresort@gmail.com"
+      },
+      {
+       "t": "，告訴我們訂單編號和原因。",
+       "c": "#12355b"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "closing",
+   "name": "需要改期或退款？",
+   "top": 1920,
+   "height": 250,
+   "img": "ld_refund_s_closing.webp",
+   "items": [
+    {
+     "kind": "text",
+     "id": "LBb2R8hpF4CtyVkr",
+     "x": 175.2,
+     "y": 76.8,
+     "w": 666.8,
+     "fs": 24.2,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "需要改期或退款？"
+    },
+    {
+     "kind": "text",
+     "id": "LBjPjspftKmXWcYn",
+     "x": 943.7,
+     "y": 75.1,
+     "w": 325.0,
+     "fs": 17.7,
+     "fw": 700,
+     "color": "#ec6c0c",
+     "lh": 1.9,
+     "align": "right",
+     "ul": true,
+     "spans": [
+      {
+       "t": "服務條款 →",
+       "c": "#ec6c0c",
+       "href": "/longdong/terms/"
+      },
+      {
+       "t": "\n",
+       "c": "#ec6c0c"
+      },
+      {
+       "t": "隱私權政策 →",
+       "c": "#ec6c0c",
+       "href": "/longdong/privacy/"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LBgZ8xMvCRZ6SdxV",
+     "x": 175.6,
+     "y": 140.4,
+     "w": 687.2,
+     "fs": 16.7,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "spans": [
+      {
+       "t": "對條款有疑問，請",
+       "c": "#12355b"
+      },
+      {
+       "t": "＋LINE",
+       "c": "#ec6c0c",
+       "fw": 700,
+       "href": "https://line.me/R/ti/p/@011adpiv",
+       "newTab": true
+      },
+      {
+       "t": "，或寄信到 ",
+       "c": "#12355b"
+      },
+      {
+       "t": "thereef.divingresort@gmail.com",
+       "c": "#12355b",
+       "href": "mailto:thereef.divingresort@gmail.com"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "footer",
+   "name": "頁尾",
+   "top": 2170,
+   "height": 1190,
+   "img": "ld_refund_s_footer.webp",
+   "items": [
+    {
+     "kind": "text",
+     "id": "LB8Fw5Qn8rSQnHyK",
+     "x": 110.2,
+     "y": 631.3,
+     "w": 953.4,
+     "fs": 44.9,
+     "fw": 700,
+     "color": "#efe8da",
+     "lh": 1.4,
+     "align": "left",
+     "text": "準備好下水了嗎？"
+    },
+    {
+     "kind": "button",
+     "x": 574.9,
+     "y": 627.8,
+     "w": 261.1,
+     "h": 70.6,
+     "radius": 30,
+     "bg": "#ec6b0c",
+     "label": "預訂課程",
+     "fs": 20.1,
+     "fw": 700,
+     "color": "#ffffff",
+     "href": "/longdong/booking/",
+     "id": "LBY8nnHS9488mnGr"
+    },
+    {
+     "kind": "button",
+     "x": 852.1,
+     "y": 627.8,
+     "w": 213.6,
+     "h": 70.6,
+     "radius": 30,
+     "bg": "#0a1c2e",
+     "label": "聯絡我們",
+     "fs": 20.1,
+     "fw": 700,
+     "color": "#efe8da",
+     "href": "/longdong/about/#contact",
+     "bw": 2,
+     "bc": "#efe8da",
+     "id": "LB2k7w5s08XLxMXc"
+    },
+    {
+     "kind": "text",
+     "id": "LB1gGyqcbZxQj0bK",
+     "x": 116.7,
+     "y": 768.8,
+     "w": 478.7,
+     "fs": 23.3,
+     "fw": 700,
+     "color": "#efe8da",
+     "lh": 1.4,
+     "align": "left",
+     "spans": [
+      {
+       "t": "The Reef 綠芙｜",
+       "c": "#efe8da"
+      },
+      {
+       "t": "龍洞館",
+       "c": "#ec6c0c"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LBHK5lcMnGPJx04C",
+     "x": 116.7,
+     "y": 824.9,
+     "w": 716.0,
+     "fs": 16.9,
+     "fw": 400,
+     "color": "#efe8da",
+     "lh": 1.8,
+     "align": "left",
+     "text": "潛伴有限公司　統一編號 83201186\nInstagram　@pioneerdiver"
+    },
+    {
+     "kind": "text",
+     "id": "LB78HPZM60sVpp4J",
+     "x": 851.3,
+     "y": 824.9,
+     "w": 265.1,
+     "fs": 16.9,
+     "fw": 400,
+     "color": "#efe8da",
+     "lh": 1.8,
+     "align": "left",
+     "ul": true,
+     "spans": [
+      {
+       "t": "服務條款",
+       "c": "#efe8da",
+       "href": "/longdong/terms/"
+      },
+      {
+       "t": "\n",
+       "c": "#efe8da"
+      },
+      {
+       "t": "隱私權政策",
+       "c": "#efe8da",
+       "href": "/longdong/privacy/"
+      },
+      {
+       "t": "\n",
+       "c": "#efe8da"
+      },
+      {
+       "t": "退款與改期政策",
+       "c": "#efe8da",
+       "href": "/longdong/refund/"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LB4lmtByZJhCkwSR",
+     "x": 1208.3,
+     "y": 857.8,
+     "w": 241.3,
+     "fs": 16.9,
+     "fw": 400,
+     "color": "#efe8da",
+     "lh": 1.8,
+     "align": "left",
+     "spans": [
+      {
+       "t": "Instagram",
+       "c": "#efe8da",
+       "href": "https://www.instagram.com/pioneerdiver/",
+       "newTab": true
+      },
+      {
+       "t": "\nLINE 尚未開通",
+       "c": "#efe8da"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LB1mCddBk4YnCM97",
+     "x": 116.7,
+     "y": 946.0,
+     "w": 478.7,
+     "fs": 12.2,
+     "fw": 400,
+     "color": "#8fa3b8",
+     "lh": 1.4,
+     "align": "left",
+     "text": "© 2026 The Reef Diving"
+    }
+   ]
+  }
+ ],
+ "homeUrl": "/longdong/",
+ "css": "/assets/css/longdong.css"
+}

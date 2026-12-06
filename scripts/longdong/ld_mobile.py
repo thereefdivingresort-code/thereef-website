@@ -49,6 +49,22 @@ D = {
             "footer": footer("LBdX1d6BSBTZXP7c", "LBSmC8LSTzL20dbW", "LBjc3fsqrybJdjys", "LBHR7RcngMJ2WJs2", "LBhlbLTgzvdYLmrD",
                              "LB5LmCDDhkhbGzp1", "LByFvSgC7g8wfyPr", "LBFFmH9g4LPQHWkj", band=(0, 0, 1440, 560)),
         },
+        "ld_refund": {
+            "headHide": ["LBXBkJgXXfGn9mZh", "LB9fzLxWqfSVqSSJ", "LBLXyJQDQnfC1sQQ"],
+            "open": dict(legal_open(["LBGN9c17tjkW7Mr2", "LB87KDxZklJW2c1Q", "LBZdJGb6lqlD7bfJ"], "LBF0rYj6wqmngJZH"), bg={"none": True, "color": "#f5f3ee"}),
+            "c1": {"bg": {"none": True, "color": "#f5f3ee"}, "pad": "12px 0", "blocks": [{"items": ["LBx9x4PcPLFf1XZY", "LBdJH7MjV75ZSyjc"], "cls": "card", "gap": 12}]},
+            "c2": {"bg": {"none": True, "color": "#f5f3ee"}, "pad": "12px 0", "blocks": [
+                {"items": ["LBJT1rCLkHZCV3Nj", "LBlRdKtB0Vqb12hT"], "gap": 12, "pad": "0 22px"},
+                {"items": [{"ref": "LBwKqRJb3B1nTMjk", "cls": "m-col"}, {"ref": "LB3c7xspz0133GxR", "cls": "m-col"}, {"ref": "LBxw9hfpWGsfGQw8", "cls": "m-col"}, {"ref": "LBDfh3ygfx7JCMs7", "cls": "m-col"}], "cls": "card table"},
+                {"items": ["LBN10WVXWWlDK1ll"], "pad": "0 22px"}]},
+            "c3": {"bg": {"none": True, "color": "#f5f3ee"}, "pad": "12px 0", "blocks": [
+                {"items": ["LBKRhntwF37BDK8p", "LByqNz9kbM7bj9wy"], "cls": "card", "gap": 12},
+                {"band": [1050, 250, 1335, 540], "img": True, "w": 150, "cls": "right"}]},
+            "closing": {"bg": {"none": True, "color": "#f5f3ee"}, "pad": "8px 0 48px", "blocks": [
+                {"items": [{"ref": "LBb2R8hpF4CtyVkr", "fs": 20}, "LBgZ8xMvCRZ6SdxV", "LBjPjspftKmXWcYn"], "cls": "card", "gap": 10}]},
+            "footer": footer("LB8Fw5Qn8rSQnHyK", "LBY8nnHS9488mnGr", "LB2k7w5s08XLxMXc", "LB1gGyqcbZxQj0bK", "LBHK5lcMnGPJx04C",
+                             "LB78HPZM60sVpp4J", "LB4lmtByZJhCkwSR", "LB1mCddBk4YnCM97", band=(0, 0, 1440, 600)),
+        },
     },
 }
 json.dump(D, open(os.path.join(ROOT, "src", "_data", "ld_mobile.json"), "w"), ensure_ascii=False, indent=1)

@@ -128,4 +128,43 @@ def _privacy():
     }
 
 
-LD_PAGES = {"ld_terms": _terms(), "ld_privacy": _privacy()}
+def _refund():
+    pairs, ov = head_footer("LBX4myKTGGZRJNxj", ("LBjtYlWTqr7br8mR", "LBNjDjb6QxH2WGW0"), ("LBXBkJgXXfGn9mZh", "LB9fzLxWqfSVqSSJ"),
+                            {"book": ("LBY8nnHS9488mnGr", "LB6YR48dv3fckG8j"), "contact": ("LB2k7w5s08XLxMXc", "LB01qNx437jC5ND2"),
+                             "legal": "LB78HPZM60sVpp4J", "social": ("LB4lmtByZJhCkwSR", "LINE 尚未開通")})
+    N, O = "#12355b", "#ec6c0c"
+    ov.update({
+        # 退款比例表：字縮 0.9，每一列位置照 Canva（行距不縮）
+        "LBxw9hfpWGsfGQw8": {"lh": round(2.2 / 0.9, 4)},
+        "LBDfh3ygfx7JCMs7": {"lh": round(2.2 / 0.9, 4)},
+        "LByqNz9kbM7bj9wy": {"spans": [{"t": "・信用卡付款：退回原信用卡，入帳時間依發卡銀行作業。\n・ATM 轉帳：退到你提供的帳戶。\n・作業時間：確認退款後七個工作天內處理。\n・申請方式：", "c": N},
+                                       {"t": "加入LINE", "c": O, "fw": 700, "href": LINE, "newTab": True}, {"t": "，或寄信到", "c": N},
+                                       {"t": "thereef.divingresort@gmail.com", "c": N, "href": MAIL}, {"t": "，告訴我們訂單編號和原因。", "c": N}]},
+        "LBjPjspftKmXWcYn": {"spans": [{"t": "服務條款 →", "c": O, "href": LD + "/terms/"}, {"t": "\n", "c": O},
+                                       {"t": "隱私權政策 →", "c": O, "href": LD + "/privacy/"}]},
+        "LBgZ8xMvCRZ6SdxV": {"spans": [{"t": "對條款有疑問，請", "c": N}, {"t": "＋LINE", "c": O, "fw": 700, "href": LINE, "newTab": True},
+                                       {"t": "，或寄信到 ", "c": N}, {"t": "thereef.divingresort@gmail.com", "c": N, "href": MAIL}]},
+    })
+    return {
+        "canva": "longdong/refund-canva-elements.json",
+        "title": "退款與改期政策｜龍洞館",
+        "active": None,
+        "homeUrl": LD + "/",
+        "css": "/assets/css/longdong.css",
+        "buttonIds": True,
+        "textScale": 0.9,
+        "sections": [
+            ("open", "開場", 0, 520),
+            ("c1", "第 1 條 天候與海況", 520, 790),
+            ("c2", "第 2 條 課程與潛水活動", 790, 1350),
+            ("c3", "第 3 條 退款方式與時間", 1350, 1920),
+            ("closing", "需要改期或退款？", 1920, 2170),
+            ("footer", "頁尾", 2170, 3360),
+        ],
+        "pairs": pairs + [("LBXBkJgXXfGn9mZh", "LBc3gdBF79tgPVRK", "/")],
+        "autoLinks": LD_LEGAL_LINKS,
+        "overrides": ov,
+    }
+
+
+LD_PAGES = {"ld_terms": _terms(), "ld_privacy": _privacy(), "ld_refund": _refund()}
