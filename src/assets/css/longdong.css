@@ -14,3 +14,15 @@
   .hc-page-ld_terms .hc-stickywrap { background: #2699d1; } /* 目錄卡左右：接上下兩段的藍 */
   .hc-page-ld_privacy .hc-stickywrap, .hc-page-ld_refund .hc-stickywrap { background: #f5f3ee; }
 }
+@media (max-width: 768px) {
+  /* 退款頁藍倒吊魚：在空白處左右來回游，轉身時翻面（魚頭原本朝左） */
+  .hc-mband.swim { align-self: flex-end; margin-right: 16px; --sw: calc(-100vw + 182px); animation: ld-swim 16s ease-in-out infinite; }
+  @keyframes ld-swim {
+    0%   { transform: translateX(0) scaleX(1); }
+    45%  { transform: translateX(var(--sw)) scaleX(1); }
+    50%  { transform: translateX(var(--sw)) scaleX(-1); }
+    95%  { transform: translateX(0) scaleX(-1); }
+    100% { transform: translateX(0) scaleX(1); }
+  }
+}
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) { .hc-mband.swim { animation: none; } }

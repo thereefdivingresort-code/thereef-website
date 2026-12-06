@@ -63,7 +63,9 @@
    },
    "closing": {
     "bg": {
-     "x": 40
+     "none": true,
+     "color": "#1879c8",
+     "shade": "linear-gradient(#1477ca, #1c83c2)"
     },
     "pad": "24px 0 24px",
     "blocks": [
@@ -337,7 +339,7 @@
      "none": true,
      "color": "#f5f3ee"
     },
-    "pad": "12px 0",
+    "pad": "12px 0 32px",
     "blocks": [
      {
       "items": [
@@ -410,14 +412,16 @@
      },
      {
       "band": [
-       1050,
-       250,
-       1335,
-       540
+       1060,
+       300,
+       1325,
+       480
       ],
       "img": true,
+      "fish": false,
+      "src": "ld_refund_fish_m.webp",
       "w": 150,
-      "cls": "right"
+      "cls": "swim"
      }
     ]
    },

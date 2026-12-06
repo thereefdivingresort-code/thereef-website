@@ -31,7 +31,8 @@ D = {
             "c1": {"bg": {"x": 40}, "pad": "24px 0", "gap": 12},
             "c2": {"bg": {"x": 40}, "pad": "24px 0", "gap": 12},
             "c3": {"bg": {"x": 40}, "pad": "24px 0", "gap": 12},
-            "closing": {"bg": {"x": 40}, "pad": "24px 0 24px", "blocks": [
+            # 「還有其他問題？」：底圖裡有 Canva 的白卡，手機上不用底圖、改成接上下兩段的藍（11/07 Ambre：底部不要白底）
+            "closing": {"bg": {"none": True, "color": "#1879c8", "shade": "linear-gradient(#1477ca, #1c83c2)"}, "pad": "24px 0 24px", "blocks": [
                 {"items": [{"ref": "LBDR98q0msb07Vh6", "fs": 20}, "LBTLprZQH2wmkp9y", "LBbRc3nbmyzN3qdg"], "cls": "card onimg", "gap": 10, "vars": "--mcard:rgba(255,255,255,.94);"}]},
             "footer": footer("LB0nYQT1PXyx6ymf", "LBg127SJxV0PWZf0", "LBmm5ywp9lRf3klN", "LBn54ZwSTbn8pXKX", "LBqqrG3hPgpQTJdB",
                              "LBSTZxNSXy0WjP17", "LB7RsNd6PCq7Vlj4", "LBwYp4cjYPR8zLPG"),
@@ -52,14 +53,16 @@ D = {
         "ld_refund": {
             "headHide": ["LBXBkJgXXfGn9mZh", "LB9fzLxWqfSVqSSJ", "LBLXyJQDQnfC1sQQ"],
             "open": dict(legal_open(["LBGN9c17tjkW7Mr2", "LB87KDxZklJW2c1Q", "LBZdJGb6lqlD7bfJ"], "LBF0rYj6wqmngJZH"), bg={"none": True, "color": "#f5f3ee"}),
-            "c1": {"bg": {"none": True, "color": "#f5f3ee"}, "pad": "12px 0", "blocks": [{"items": ["LBx9x4PcPLFf1XZY", "LBdJH7MjV75ZSyjc"], "cls": "card", "gap": 12}]},
+            # 下方多留 32px：卡片陰影才不會被下一段切掉（12/07 Ambre）
+            "c1": {"bg": {"none": True, "color": "#f5f3ee"}, "pad": "12px 0 32px", "blocks": [{"items": ["LBx9x4PcPLFf1XZY", "LBdJH7MjV75ZSyjc"], "cls": "card", "gap": 12}]},
             "c2": {"bg": {"none": True, "color": "#f5f3ee"}, "pad": "12px 0", "blocks": [
                 {"items": ["LBJT1rCLkHZCV3Nj", "LBlRdKtB0Vqb12hT"], "gap": 12, "pad": "0 22px"},
                 {"items": [{"ref": "LBwKqRJb3B1nTMjk", "cls": "m-col"}, {"ref": "LB3c7xspz0133GxR", "cls": "m-col"}, {"ref": "LBxw9hfpWGsfGQw8", "cls": "m-col"}, {"ref": "LBDfh3ygfx7JCMs7", "cls": "m-col"}], "cls": "card table"},
                 {"items": ["LBN10WVXWWlDK1ll"], "pad": "0 22px"}]},
             "c3": {"bg": {"none": True, "color": "#f5f3ee"}, "pad": "12px 0", "blocks": [
                 {"items": ["LBKRhntwF37BDK8p", "LByqNz9kbM7bj9wy"], "cls": "card", "gap": 12},
-                {"band": [1050, 250, 1335, 540], "img": True, "w": 150, "cls": "right"}]},
+                # 藍倒吊魚：去背圖（ld_refund_fish_m.webp），在空白處左右來回游（12/07 Ambre）
+                {"band": [1060, 300, 1325, 480], "img": True, "fish": False, "src": "ld_refund_fish_m.webp", "w": 150, "cls": "swim"}]},
             "closing": {"bg": {"none": True, "color": "#f5f3ee"}, "pad": "8px 0 48px", "blocks": [
                 {"items": [{"ref": "LBb2R8hpF4CtyVkr", "fs": 20}, "LBgZ8xMvCRZ6SdxV", "LBjPjspftKmXWcYn"], "cls": "card", "gap": 10}]},
             "footer": footer("LB8Fw5Qn8rSQnHyK", "LBY8nnHS9488mnGr", "LB2k7w5s08XLxMXc", "LB1gGyqcbZxQj0bK", "LBHK5lcMnGPJx04C",
