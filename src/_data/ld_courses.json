@@ -1,0 +1,742 @@
+{
+ "_說明": "課程｜龍洞館頁（電腦版 1440 寬）每段的文字、按鈕座標，由 scripts/build-canvas-data.py 從 Canva 產生（設定在 scripts/canvas_pages.py）。座標單位＝px，以 1440 寬為準。頁首、頁尾用首頁（home.json）的元素。",
+ "width": 1440,
+ "height": 6000,
+ "imgDir": "ld_courses",
+ "active": "/longdong/courses/",
+ "sections": [
+  {
+   "key": "open",
+   "name": "開場",
+   "top": 0,
+   "height": 1500,
+   "img": "ld_courses_s_open.webp",
+   "items": [
+    {
+     "kind": "text",
+     "id": "LBK34Ffk1wym4njp",
+     "x": 76,
+     "y": 567.0,
+     "w": 1104.0,
+     "fs": 64.8,
+     "fw": 700,
+     "color": "#ffffff",
+     "lh": 1.2,
+     "align": "left",
+     "text": "在海裡待了短短幾十分鐘，\n卻經歷了完全不同的世界。"
+    },
+    {
+     "kind": "text",
+     "id": "LBTF9ZqDRPp3Bccg",
+     "x": 76.0,
+     "y": 758.0,
+     "w": 785.6,
+     "fs": 19.8,
+     "fw": 400,
+     "color": "#ffffff",
+     "lh": 1.7,
+     "align": "left",
+     "text": "第一次考照從 OW 開始，已有 OW 的潛友可選 AOW；兩種方案均可一人成行。"
+    },
+    {
+     "kind": "button",
+     "x": 1195.7,
+     "y": 57.2,
+     "w": 137.9,
+     "h": 47.3,
+     "radius": 24,
+     "bg": "#ec6b0c",
+     "label": "預訂",
+     "fs": 16.0,
+     "fw": 700,
+     "color": "#ffffff",
+     "href": "/longdong/booking/",
+     "id": "LBVZ4PrWHpFcRjDr"
+    },
+    {
+     "kind": "text",
+     "id": "LB4SQj4X75G9bWTc",
+     "x": 633.0,
+     "y": 64.9,
+     "w": 562.0,
+     "fs": 19.7,
+     "fw": 400,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "left",
+     "text": "課程　關於　中｜EN",
+     "links": [
+      [
+       "課程",
+       "/longdong/courses/"
+      ],
+      [
+       "　",
+       null
+      ],
+      [
+       "關於",
+       "/longdong/about/"
+      ],
+      [
+       "　",
+       null
+      ],
+      [
+       "中｜",
+       null
+      ],
+      [
+       "EN",
+       null
+      ],
+      [
+       "綠島館 ⇄ 龍洞館",
+       "/",
+       "switch"
+      ]
+     ]
+    },
+    {
+     "kind": "button",
+     "x": 880,
+     "y": 58,
+     "w": 250,
+     "h": 46,
+     "radius": 23,
+     "bg": "#0b3051",
+     "label": "⇄",
+     "fs": 16.2,
+     "fw": 700,
+     "color": "#efe8da",
+     "href": "/",
+     "bw": 2,
+     "bc": "#efe8da",
+     "id": "LBxLZTB5NPSbv6Wz"
+    },
+    {
+     "kind": "text",
+     "id": "LBQt20rgm2670t6p",
+     "x": 905.1,
+     "y": 68.7,
+     "w": 74,
+     "fs": 16.2,
+     "fw": 400,
+     "color": "#8fa3b8",
+     "lh": 1.4,
+     "align": "center",
+     "spans": [
+      {
+       "t": "綠島館",
+       "c": "#8fa3b8",
+       "href": "/"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LBqCks79GRkvpk8d",
+     "x": 1030.2,
+     "y": 68.7,
+     "w": 84,
+     "fs": 16.2,
+     "fw": 700,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "center",
+     "text": "龍洞館"
+    }
+   ]
+  },
+  {
+   "key": "ow",
+   "name": "PADI OW 初級",
+   "top": 1500,
+   "height": 1080,
+   "img": "ld_courses_s_ow.webp",
+   "items": [
+    {
+     "kind": "text",
+     "id": "LBXkLzZsvm67J2CD",
+     "x": 88,
+     "y": 388.2,
+     "w": 64,
+     "fs": 18.0,
+     "fw": 700,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "left",
+     "text": "18 m"
+    },
+    {
+     "kind": "text",
+     "id": "LBnPq4dRvr0bS8By",
+     "x": 88,
+     "y": 1058.2,
+     "w": 64,
+     "fs": 18.0,
+     "fw": 700,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "left",
+     "text": "30 m"
+    },
+    {
+     "kind": "text",
+     "id": "LB4dFDYjTymRqYGs",
+     "x": 233.1,
+     "y": 64.9,
+     "w": 941.6,
+     "fs": 18.0,
+     "fw": 700,
+     "color": "#81f7f7",
+     "lh": 1.4,
+     "align": "left",
+     "text": "OPEN WATER · 初級"
+    },
+    {
+     "kind": "text",
+     "id": "LBpDrKF6rYYkrScm",
+     "x": 233.1,
+     "y": 102.6,
+     "w": 941.6,
+     "fs": 40.5,
+     "fw": 700,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "left",
+     "text": "PADI OW 初級證照"
+    },
+    {
+     "kind": "text",
+     "id": "LBS9sYJrtNRlqlsv",
+     "x": 233.1,
+     "y": 181.5,
+     "w": 908.1,
+     "fs": 20.7,
+     "fw": 400,
+     "color": "#ffffff",
+     "lh": 1.7,
+     "align": "left",
+     "text": "從線上預習開始，再到龍洞學習水下技巧。"
+    },
+    {
+     "kind": "text",
+     "id": "LBSMnYmQPTXft8nz",
+     "x": 233.1,
+     "y": 247.0,
+     "w": 975.1,
+     "fs": 18.9,
+     "fw": 700,
+     "color": "#ffffff",
+     "lh": 1.8,
+     "align": "left",
+     "text": "2 天完成，可拆成兩次上；平日在家上完線上學科，週末到龍洞下水。"
+    },
+    {
+     "kind": "text",
+     "id": "LB9w52YDrv2bxhsS",
+     "x": 233.1,
+     "y": 348.9,
+     "w": 908.1,
+     "fs": 18.9,
+     "fw": 400,
+     "color": "#81f7f7",
+     "lh": 1.6,
+     "align": "left",
+     "text": "含線上學科、五支氣瓶、所有輕重裝備和電腦錶，一人就能成行。"
+    },
+    {
+     "kind": "text",
+     "id": "LB4GCPSk47y4dWtQ",
+     "x": 743.7,
+     "y": 509.4,
+     "w": 344.5,
+     "fs": 22.5,
+     "fw": 700,
+     "color": "#efe8da",
+     "lh": 1.4,
+     "align": "left",
+     "text": "NT$ 15,000 ／人"
+    },
+    {
+     "kind": "button",
+     "x": 977.2,
+     "y": 501.7,
+     "w": 160,
+     "h": 52.0,
+     "radius": 26.000000000000018,
+     "bg": "#ec6b0c",
+     "label": "預訂",
+     "fs": 16.2,
+     "fw": 700,
+     "color": "#ffffff",
+     "href": "/longdong/booking/?item=ow",
+     "id": "LBW9DByfgLdJbDbC"
+    }
+   ]
+  },
+  {
+   "key": "aow",
+   "name": "AOW 進階",
+   "top": 2580,
+   "height": 1120,
+   "img": "ld_courses_s_aow.webp",
+   "items": [
+    {
+     "kind": "text",
+     "id": "LBZr97VcQ3JNW10S",
+     "x": 233.1,
+     "y": 44.2,
+     "w": 941.6,
+     "fs": 18.0,
+     "fw": 700,
+     "color": "#81f7f7",
+     "lh": 1.4,
+     "align": "left",
+     "text": "ADVANCED OPEN WATER · 進階"
+    },
+    {
+     "kind": "text",
+     "id": "LBcHGR4zFWkf0Tnv",
+     "x": 233.1,
+     "y": 82.0,
+     "w": 941.6,
+     "fs": 40.5,
+     "fw": 700,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "left",
+     "text": "AOW 進階證照"
+    },
+    {
+     "kind": "text",
+     "id": "LBBrNRJny4y0hpyq",
+     "x": 233.1,
+     "y": 160.8,
+     "w": 908.1,
+     "fs": 20.7,
+     "fw": 400,
+     "color": "#ffffff",
+     "lh": 1.7,
+     "align": "left",
+     "text": "給已有初級證照的海洋『初癮』者（不限協會）。\n讓自己成為頂尖中性浮力、水中導航、夜潛和電腦錶使用、方位辨別的好手。"
+    },
+    {
+     "kind": "text",
+     "id": "LBwxGPkFSRSHBxC5",
+     "x": 233.1,
+     "y": 285.4,
+     "w": 975.1,
+     "fs": 18.9,
+     "fw": 700,
+     "color": "#ffffff",
+     "lh": 1.8,
+     "align": "left",
+     "text": "第 1 天 8:00–20:00｜2 支日潛＋1 支夜潛\n第 2 天 8:00–11:30｜2 支日潛，結業\n（可拆成兩個不同週末，但限三個月內訓練完畢）"
+    },
+    {
+     "kind": "text",
+     "id": "LB3nhVNPB8jDwxhv",
+     "x": 233.1,
+     "y": 407.2,
+     "w": 908.1,
+     "fs": 18.9,
+     "fw": 400,
+     "color": "#81f7f7",
+     "lh": 1.6,
+     "align": "left",
+     "text": "含線上學科、五支氣瓶、所有輕重裝備和電腦錶，一人就能成行。"
+    },
+    {
+     "kind": "text",
+     "id": "LBSKWpShyNBCtr7C",
+     "x": 743.7,
+     "y": 586.8,
+     "w": 231.8,
+     "fs": 22.5,
+     "fw": 700,
+     "color": "#efe8da",
+     "lh": 1.4,
+     "align": "left",
+     "text": "NT$ 15,000 ／人"
+    },
+    {
+     "kind": "button",
+     "x": 977.2,
+     "y": 578.0,
+     "w": 160,
+     "h": 52.0,
+     "radius": 26.000000000000018,
+     "bg": "#ec6b0c",
+     "label": "預訂",
+     "fs": 16.2,
+     "fw": 700,
+     "color": "#ffffff",
+     "href": "/longdong/booking/?item=aow",
+     "id": "LByPtgxF7KZ4NhBn"
+    }
+   ]
+  },
+  {
+   "key": "plans",
+   "name": "其他方案",
+   "top": 3700,
+   "height": 860,
+   "img": "ld_courses_s_plans.webp",
+   "items": [
+    {
+     "kind": "button",
+     "x": 188.5,
+     "y": 592.0,
+     "w": 160.0,
+     "h": 52.0,
+     "radius": 25.99999999999995,
+     "bg": "#ec6b0c",
+     "label": "預訂",
+     "fs": 16.2,
+     "fw": 700,
+     "color": "#ffffff",
+     "href": "/longdong/booking/?item=ow-aow",
+     "id": "LBwzRl8blK0pfpBB"
+    },
+    {
+     "kind": "text",
+     "id": "LBdCxCGZtfRQr3bJ",
+     "x": 156.5,
+     "y": 78.0,
+     "w": 704.0,
+     "fs": 40.5,
+     "fw": 700,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "left",
+     "text": "其他方案"
+    },
+    {
+     "kind": "text",
+     "id": "LBRCGtLSPGTqjpCD",
+     "x": 188.5,
+     "y": 255.5,
+     "w": 314,
+     "fs": 25.2,
+     "fw": 700,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "left",
+     "text": "OW＋AOW 一次考完"
+    },
+    {
+     "kind": "text",
+     "id": "LBB4hrrzvgfwls16",
+     "x": 188.5,
+     "y": 308.6,
+     "w": 314,
+     "fs": 17.1,
+     "fw": 400,
+     "color": "#bfe3ee",
+     "lh": 1.6,
+     "align": "left",
+     "text": "10 支潛水、線上學科、所有輕重裝備\n和電腦錶。\n適合想一次考完兩張證照的你。"
+    },
+    {
+     "kind": "text",
+     "id": "LBrgWm24vYF2HLxy",
+     "x": 188.5,
+     "y": 529.8,
+     "w": 314,
+     "fs": 22.5,
+     "fw": 700,
+     "color": "#efe8da",
+     "lh": 1.4,
+     "align": "left",
+     "text": "NT$ 30,000 ／人"
+    },
+    {
+     "kind": "text",
+     "id": "LB0BzxqSd4V96Fy2",
+     "x": 579.5,
+     "y": 255.5,
+     "w": 314.0,
+     "fs": 25.2,
+     "fw": 700,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "left",
+     "text": "Fun Dive 歡樂潛水"
+    },
+    {
+     "kind": "text",
+     "id": "LByVKHPrSlyJMX2x",
+     "x": 579.5,
+     "y": 308.6,
+     "w": 324.0,
+     "fs": 17.1,
+     "fw": 400,
+     "color": "#bfe3ee",
+     "lh": 1.6,
+     "align": "left",
+     "text": "已有證照，岸潛和船潛都能約。\n岸潛 1 支\n1 對 1 NT$1,950／人\n1 對 2 NT$1,450／人\n1 對 3 NT$1,250／人\n1 對 4（含以上）NT$1,150／人\n\n船潛 1 支\n1 對 1 NT$4,900／人\n1 對 2 NT$3,900／人\n1 對 3 NT$3,500／人\n1 對 4（含以上）NT$3,300／人"
+    },
+    {
+     "kind": "text",
+     "id": "LBWF1NvwGwrfDk7q",
+     "x": 970.5,
+     "y": 255.5,
+     "w": 314,
+     "fs": 25.2,
+     "fw": 700,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "left",
+     "text": "進修課程"
+    },
+    {
+     "kind": "text",
+     "id": "LB7r24kvJmhl6gZ5",
+     "x": 970.5,
+     "y": 308.6,
+     "w": 314,
+     "fs": 17.1,
+     "fw": 400,
+     "color": "#bfe3ee",
+     "lh": 1.6,
+     "align": "left",
+     "text": "複習 Re-active　NT$5,000／人\n高氧 EAN　NT$5,000／人\n緊急反應 EFR　NT$4,500／人\n救援 Rescue　NT$8,000／人\n潛水長 DM　NT$38,000／人\n\n\n進階課程請私訊我們獲取進一步資訊"
+    }
+   ]
+  },
+  {
+   "key": "before",
+   "name": "下水前請先看",
+   "top": 4560,
+   "height": 550,
+   "img": "ld_courses_s_before.webp",
+   "items": [
+    {
+     "kind": "text",
+     "id": "LB9sHLZFhWPSG8v8",
+     "x": 188.5,
+     "y": 128.0,
+     "w": 704.0,
+     "fs": 40.5,
+     "fw": 700,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "left",
+     "text": "下水前請先看"
+    },
+    {
+     "kind": "text",
+     "id": "LBT2FyWs0X1KLS0R",
+     "x": 156.5,
+     "y": 276.4,
+     "w": 795.5,
+     "fs": 18.9,
+     "fw": 400,
+     "color": "#ffffff",
+     "lh": 1.8,
+     "align": "left",
+     "spans": [
+      {
+       "t": "・有心臟病、高血壓、糖尿病、癲癇、氣喘、肺部疾病、耳鼻喉問題、\n    近期動過手術或懷孕，不建議潛水，或需先經醫師評估。\n ",
+       "c": "#ffffff"
+      },
+      {
+       "t": "   報名時會請你填 PADI 健康問卷。",
+       "c": "#edc40f"
+      },
+      {
+       "t": "\n・潛水後至少間隔 12–18 小時再搭飛機。\n・潛水前 8–12 小時不喝酒；前一晚睡飽，感冒鼻塞請改期。\n・天候或海況不佳時，教練會以安全為優先調整或取消，\n    退款方式請見",
+       "c": "#ffffff"
+      },
+      {
+       "t": "〈退款與改期政策〉",
+       "c": "#ffffff",
+       "href": "/longdong/refund/",
+       "ul": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "footer",
+   "name": "頁尾",
+   "top": 5110,
+   "height": 890,
+   "img": "ld_courses_s_footer.webp",
+   "items": [
+    {
+     "kind": "text",
+     "id": "LB7C3BnPHHPZtdBJ",
+     "x": 118.2,
+     "y": 520.4,
+     "w": 933.9,
+     "fs": 44.3,
+     "fw": 700,
+     "color": "#efe8da",
+     "lh": 1.4,
+     "align": "left",
+     "text": "準備好下水了嗎？"
+    },
+    {
+     "kind": "button",
+     "x": 573.4,
+     "y": 516.9,
+     "w": 255.7,
+     "h": 69.7,
+     "radius": 30,
+     "bg": "#ec6b0c",
+     "label": "預訂課程",
+     "fs": 19.9,
+     "fw": 700,
+     "color": "#ffffff",
+     "href": "/longdong/booking/",
+     "id": "LBF8T9QsNGmTMlTV"
+    },
+    {
+     "kind": "button",
+     "x": 844.9,
+     "y": 516.9,
+     "w": 209.2,
+     "h": 69.7,
+     "radius": 30,
+     "bg": "#0a1c2e",
+     "label": "聯絡我們",
+     "fs": 19.9,
+     "fw": 700,
+     "color": "#efe8da",
+     "href": "/longdong/about/#contact",
+     "bw": 2,
+     "bc": "#efe8da",
+     "id": "LBHgJW3TGgB2cX65"
+    },
+    {
+     "kind": "text",
+     "id": "LBQxRF3sx3fHzvDY",
+     "x": 124.6,
+     "y": 656.2,
+     "w": 469.0,
+     "fs": 23.0,
+     "fw": 700,
+     "color": "#efe8da",
+     "lh": 1.4,
+     "align": "left",
+     "spans": [
+      {
+       "t": "The Reef 綠芙｜",
+       "c": "#efe8da"
+      },
+      {
+       "t": "龍洞館",
+       "c": "#ec6c0c"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LBSDGFj4DsFtwGsX",
+     "x": 124.6,
+     "y": 711.7,
+     "w": 701.4,
+     "fs": 16.7,
+     "fw": 400,
+     "color": "#efe8da",
+     "lh": 1.8,
+     "align": "left",
+     "text": "潛伴有限公司　統一編號 83201186\nInstagram　@pioneerdiver"
+    },
+    {
+     "kind": "text",
+     "id": "LBR0SVpKRG7RDq9k",
+     "x": 844.2,
+     "y": 711.6,
+     "w": 259.7,
+     "fs": 16.7,
+     "fw": 400,
+     "color": "#efe8da",
+     "lh": 1.8,
+     "align": "left",
+     "ul": true,
+     "spans": [
+      {
+       "t": "服務條款",
+       "c": "#efe8da",
+       "href": "/longdong/terms/"
+      },
+      {
+       "t": "\n",
+       "c": "#efe8da"
+      },
+      {
+       "t": "隱私權政策",
+       "c": "#efe8da",
+       "href": "/longdong/privacy/"
+      },
+      {
+       "t": "\n",
+       "c": "#efe8da"
+      },
+      {
+       "t": "退款與改期政策",
+       "c": "#efe8da",
+       "href": "/longdong/refund/"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LBCbWRdqV2zcq1ml",
+     "x": 1193.9,
+     "y": 744.2,
+     "w": 236.5,
+     "fs": 16.7,
+     "fw": 400,
+     "color": "#efe8da",
+     "lh": 1.8,
+     "align": "left",
+     "spans": [
+      {
+       "t": "Instagram",
+       "c": "#efe8da",
+       "href": "https://www.instagram.com/pioneerdiver/",
+       "newTab": true
+      },
+      {
+       "t": "\n",
+       "c": "#efe8da"
+      },
+      {
+       "t": "LINE 官方帳號",
+       "c": "#efe8da",
+       "href": "https://line.me/R/ti/p/@011adpiv",
+       "newTab": true
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LBx7FT2CTcfdfk73",
+     "x": 124.6,
+     "y": 831.3,
+     "w": 469.0,
+     "fs": 12.0,
+     "fw": 400,
+     "color": "#8fa3b8",
+     "lh": 1.4,
+     "align": "left",
+     "text": "© 2026 The Reef Diving"
+    }
+   ]
+  }
+ ],
+ "homeUrl": "/longdong/",
+ "anchors": [
+  {
+   "id": "plans",
+   "y": 3742
+  }
+ ],
+ "css": "/assets/css/longdong.css"
+}
