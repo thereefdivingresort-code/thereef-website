@@ -776,8 +776,14 @@
        "newTab": true
       },
       {
-       "t": "\nLINE 尚未開通",
+       "t": "\n",
        "c": "#efe8da"
+      },
+      {
+       "t": "LINE 官方帳號",
+       "c": "#efe8da",
+       "href": "https://line.me/R/ti/p/@011adpiv",
+       "newTab": true
       }
      ]
     },
@@ -1030,7 +1036,14 @@
      "color": "#12355b",
      "lh": 1.7,
      "align": "left",
-     "text": "＋LINE｜籌備中"
+     "spans": [
+      {
+       "t": "＋LINE",
+       "c": "#ec6c0c",
+       "href": "https://line.me/R/ti/p/@011adpiv",
+       "newTab": true
+      }
+     ]
     }
    ]
   }

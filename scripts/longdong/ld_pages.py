@@ -31,9 +31,10 @@ def head_footer(nav, book, sw, foot):
                                   {"t": "隱私權政策", "c": C, "href": LD + "/privacy/"}, {"t": "\n", "c": C},
                                   {"t": "退款與改期政策", "c": C, "href": LD + "/refund/"}]},
     }
-    if foot.get("social"):
-        sid, line2 = foot["social"]
-        ov[sid] = {"spans": [{"t": "Instagram", "c": C, "href": IG, "newTab": True}, {"t": "\n" + line2, "c": C}]}
+    if foot.get("social"):  # 12/07 Ambre：LINE 全部統一成可以點（設計稿寫「尚未開通」→ 改「LINE 官方帳號」）
+        sid = foot["social"][0] if isinstance(foot["social"], tuple) else foot["social"]
+        ov[sid] = {"spans": [{"t": "Instagram", "c": C, "href": IG, "newTab": True}, {"t": "\n", "c": C},
+                             {"t": "LINE 官方帳號", "c": C, "href": LINE, "newTab": True}]}
     return pairs, ov
 
 
@@ -46,6 +47,7 @@ def _terms():
         "LB13mn2FYycgDlGd": {"text": "教練可能在活動中拍攝照片或影片，讓你留念。如果要把能認出你的照片用在官網或社群，請在下水前與教練溝通，也可以事先購買明信片寫好至海底信箱投遞。"},
         "LBVR2JT85dcHX4kK": {"lh": 1.9 / 0.9, "spans": toc_spans(["1 適用範圍", "2 經營者資訊", "3 預訂與訂單成立", "4 價格與付款", "5 參加資格與健康", "6 安全規定",
                                                                "7 天候與海況", "8 裝備使用", "9 保險與責任", "10 照片與影像", "11 條款修改", "12 準據法與管轄"], "#12355b")},
+        "LBb3TcrXr808D885": {"spans": [{"t": "＋LINE", "c": "#ec6c0c", "href": LINE, "newTab": True}]},  # 12/07 Ambre：統一成可以點
         "LBbRc3nbmyzN3qdg": {"spans": [{"t": "隱私權政策 →", "c": "#ec6c0c", "href": LD + "/privacy/"}, {"t": "\n", "c": "#ec6c0c"},
                                        {"t": "退款與改期政策 →", "c": "#ec6c0c", "href": LD + "/refund/"}]},
         "LBTLprZQH2wmkp9y": {"spans": [{"t": "對條款有疑問，請", "c": "#12355b"}, {"t": "＋LINE", "c": "#ec6c0c", "fw": 700, "href": LINE, "newTab": True},
@@ -92,6 +94,7 @@ def _privacy():
     ov.update({
         "LB5TNH63Slqs5pZS": {"lh": 1.9 / 0.9, "spans": toc_spans(["1 適用範圍", "2 我們蒐集的資料", "3 使用目的", "4 利用期間與對象", "5 你的權利",
                                                                "6 不提供的影響", "7 Cookie", "8 資料安全", "9 政策修改", "10 聯絡窗口"], N)},
+        "LB18MXWy1VlFYYpx": {"spans": [{"t": "＋LINE", "c": "#ec6c0c", "href": LINE, "newTab": True}]},  # 12/07 Ambre：統一成可以點
         "LBh3vhntpkWzhGc5": {"spans": [{"t": "服務條款 →", "c": "#ec6c0c", "href": LD + "/terms/"}, {"t": "\n", "c": "#ec6c0c"},
                                        {"t": "退款與改期政策 →", "c": "#ec6c0c", "href": LD + "/refund/"}]},
         "LBKc7fhmkL0gfZVq": {"spans": [{"t": "請", "c": N}, {"t": "＋LINE", "c": "#ec6c0c", "fw": 700, "href": LINE, "newTab": True},
@@ -101,6 +104,7 @@ def _privacy():
     })
     return {
         "canva": "longdong/privacy-canva-elements.json",
+        "skip": ["LB8bPPbCPvdzv9Nm"],  # 「龍洞館政策草案」12/07 Ambre：拿掉
         "title": "隱私權政策｜龍洞館",
         "active": None,
         "homeUrl": LD + "/",
@@ -147,6 +151,7 @@ def _refund():
     })
     return {
         "canva": "longdong/refund-canva-elements.json",
+        "skip": ["LB87KDxZklJW2c1Q"],  # 「龍洞館政策草案」12/07 Ambre：拿掉
         "title": "退款與改期政策｜龍洞館",
         "active": None,
         "homeUrl": LD + "/",

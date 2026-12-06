@@ -39,7 +39,7 @@ D = {
         },
         "ld_privacy": {
             "headHide": ["LBgqQ2DRSdjZ3HhH", "LBsX0lk088yjJ03f", "LB5n30pfrHjqPhHn"],
-            "open": dict(legal_open(["LBMjQWhxdM5Htx2m", "LB8bPPbCPvdzv9Nm", "LBRSk6FcPWjHbDGQ"], "LBYWLFplWKGNJbh7"), bg={"none": True, "color": "#f5f3ee"}),
+            "open": dict(legal_open(["LBMjQWhxdM5Htx2m", "LBRSk6FcPWjHbDGQ"], "LBYWLFplWKGNJbh7"), bg={"none": True, "color": "#f5f3ee"}),
             "c1": {"bg": {"none": True, "color": "#f5f3ee"}, "pad": "24px 0", "gap": 12},
             "c2": {"bg": {"none": True, "color": "#f5f3ee"}, "pad": "24px 0", "gap": 12},
             "c3": {"bg": {"none": True, "color": "#f5f3ee"}, "pad": "24px 0 0", "blocks": [
@@ -52,7 +52,7 @@ D = {
         },
         "ld_refund": {
             "headHide": ["LBXBkJgXXfGn9mZh", "LB9fzLxWqfSVqSSJ", "LBLXyJQDQnfC1sQQ"],
-            "open": dict(legal_open(["LBGN9c17tjkW7Mr2", "LB87KDxZklJW2c1Q", "LBZdJGb6lqlD7bfJ"], "LBF0rYj6wqmngJZH"), bg={"none": True, "color": "#f5f3ee"}),
+            "open": dict(legal_open(["LBGN9c17tjkW7Mr2", "LBZdJGb6lqlD7bfJ"], "LBF0rYj6wqmngJZH"), bg={"none": True, "color": "#f5f3ee"}),
             # 下方多留 32px：卡片陰影才不會被下一段切掉（12/07 Ambre）
             "c1": {"bg": {"none": True, "color": "#f5f3ee"}, "pad": "12px 0 32px", "blocks": [{"items": ["LBx9x4PcPLFf1XZY", "LBdJH7MjV75ZSyjc"], "cls": "card", "gap": 12}]},
             "c2": {"bg": {"none": True, "color": "#f5f3ee"}, "pad": "12px 0", "blocks": [

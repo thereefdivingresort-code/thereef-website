@@ -40,19 +40,6 @@
     },
     {
      "kind": "text",
-     "id": "LB8bPPbCPvdzv9Nm",
-     "x": 184.5,
-     "y": 364.4,
-     "w": 872.4,
-     "fs": 16.4,
-     "fw": 400,
-     "color": "#7a6a55",
-     "lh": 1.4,
-     "align": "left",
-     "text": "龍洞館政策草案"
-    },
-    {
-     "kind": "text",
      "id": "LBRSk6FcPWjHbDGQ",
      "x": 184.5,
      "y": 411.5,
@@ -713,8 +700,14 @@
        "newTab": true
       },
       {
-       "t": "\nLINE 尚未開通",
+       "t": "\n",
        "c": "#efe8da"
+      },
+      {
+       "t": "LINE 官方帳號",
+       "c": "#efe8da",
+       "href": "https://line.me/R/ti/p/@011adpiv",
+       "newTab": true
       }
      ]
     },
@@ -941,7 +934,14 @@
      "color": "#12355b",
      "lh": 1.7,
      "align": "left",
-     "text": "＋LINE｜籌備中"
+     "spans": [
+      {
+       "t": "＋LINE",
+       "c": "#ec6c0c",
+       "href": "https://line.me/R/ti/p/@011adpiv",
+       "newTab": true
+      }
+     ]
     }
    ]
   }
