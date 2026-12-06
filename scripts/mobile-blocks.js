@@ -74,15 +74,18 @@ module.exports = function mBlocks(s, pageKey, home, mobile, imgDir, prefix, secs
       entries.push({ it, dx: sh.dx || 0, dy: sh.dy || 0, key: it.id || "#" + i, from: sh.from });
     });
   }
-  const isHomeOpen = pageKey === "home" && s.key === "open";
-  const isHead = (e) => e.from === "open" || (isHomeOpen && e.it.y < 140);
-  const isFooter = !!footerShift || (pageKey === "home" && s.key === "footer");
+  // self（龍洞館 ld_mobile.json）：每頁用自己的頁首（開場段 y < 140）、頁尾（footer 段），不從首頁拿
+  const selfHF = !!mobile.self;
+  const headHide = new Set((mobile.header || {}).hide || []); // 頁首裡手機上不顯示的元素（例如館別切換鈕，手機改放選單裡）
+  const isHomeOpen = (pageKey === "home" || selfHF) && s.key === "open";
+  const isHead = (e) => !headHide.has(e.key) && (e.from === "open" || (isHomeOpen && e.it.y < 140));
+  const isFooter = !!footerShift || ((pageKey === "home" || selfHF) && s.key === "footer");
   const pcfg = (mobile.pages || {})[pageKey] || {};
   // 頁尾全站一份；個別頁可在 pages.<頁>.footer 寫 band（換掉插圖窗範圍）、bg、pad
   let cfg = isFooter ? (mobile.footer || {}) : (pcfg[s.key] || {});
   if (isFooter && pcfg.footer) {
     const o = pcfg.footer;
-    cfg = { ...cfg, ...o, blocks: (cfg.blocks || []).filter((b) => !(b.band && o.band === false))
+    cfg = { ...cfg, ...o, blocks: o.blocks || (cfg.blocks || []).filter((b) => !(b.band && o.band === false))
       .map((b) => (b.band ? { ...b, band: o.band || b.band, cls: [b.cls, o.bandCls].filter(Boolean).join(" ") } : b)) };
   }
   const shift = footerShift || { dx: 0, dy: 0 };
@@ -94,11 +97,12 @@ module.exports = function mBlocks(s, pageKey, home, mobile, imgDir, prefix, secs
   if (head.length) {
     head.forEach((e) => used.add(e));
     const h = mobile.header || {};
+    const headSrc = h.src ? `/assets/img/${imgDir}/${s.img}` : "/assets/img/home/home_s_open.webp";
     blocks.push({
       type: "head",
       items: head.map((e) => ({ ...e, m: e.it.kind === "text" ? { cls: "hc-mmenu" } : { cls: "hc-mbook" } })),
-      logo: h.logo ? bandData({ band: h.logo, fish: false }, { height: 1000, items: [] }, "/assets/img/home/home_s_open.webp", 0, 0) : null,
-      sun: h.sun ? bandData({ band: h.sun, fish: false }, { height: 1000, items: [] }, "/assets/img/home/home_s_open.webp", 0, 0) : null,
+      logo: h.logo ? bandData({ band: h.logo, fish: false }, { height: h.src ? s.height : 1000, items: [] }, headSrc, 0, 0) : null,
+      sun: h.sun ? bandData({ band: h.sun, fish: false }, { height: h.src ? s.height : 1000, items: [] }, headSrc, 0, 0) : null,
     });
   }
   const find = (ref) => entries.find((e) => !used.has(e) && !isHead(e) && e.key === ref);
@@ -130,7 +134,7 @@ module.exports = function mBlocks(s, pageKey, home, mobile, imgDir, prefix, secs
     }
     if (items.length) blocks.push({ type: "group", cls: b.cls || "", vars: (b.gap != null ? `--mgap:${b.gap}px;` : "") + (b.pad ? `--mpad:${b.pad};` : "") + (b.vars || ""), items });
   }
-  const hide = new Set([...(cfg.hide || []), ...bandHide]);
+  const hide = new Set([...(cfg.hide || []), ...bandHide, ...(s.key === "open" ? headHide : [])]);
   const rest = entries.filter((e) => !used.has(e) && !hide.has(e.key));
   // 沒寫 blocks 的段：全部元素照由上往下（同高度由左往右）排成一組；cls、gap 可以寫在段的設定
   if (!cfg.blocks) rest.sort((a, b) => (Math.round(a.it.y + a.dy) - Math.round(b.it.y + b.dy)) || (a.it.x - b.it.x));

@@ -1,0 +1,148 @@
+{
+ "_說明": "龍洞館手機版（≤768px）設定，由 scripts/longdong/ld_mobile.py 產生，不要手改。self＝每頁用自己的頁首頁尾。",
+ "self": true,
+ "header": {
+  "src": true,
+  "logo": [
+   40,
+   15,
+   341,
+   126
+  ],
+  "hide": [
+   "LB7YjyKrMgnzV9qs",
+   "LBPZg1pdw04gsSRP",
+   "LB07MYlZ2Knt038L"
+  ]
+ },
+ "pages": {
+  "ld_terms": {
+   "open": {
+    "pad": "0 0 24px",
+    "blocks": [
+     {
+      "items": [
+       "LB5kn9qZmF9ZydQq",
+       {
+        "ref": "LBDyPbp22rZwrgl2",
+        "fs": 36
+       },
+       "LB0CBvhGFv15nSs3"
+      ],
+      "pad": "36px 22px 0",
+      "gap": 10
+     }
+    ],
+    "bg": {
+     "crop": [
+      140,
+      580
+     ]
+    }
+   },
+   "c1": {
+    "bg": {
+     "x": 40
+    },
+    "pad": "24px 0",
+    "gap": 12
+   },
+   "c2": {
+    "bg": {
+     "x": 40
+    },
+    "pad": "24px 0",
+    "gap": 12
+   },
+   "c3": {
+    "bg": {
+     "x": 40
+    },
+    "pad": "24px 0",
+    "gap": 12
+   },
+   "closing": {
+    "bg": {
+     "x": 40
+    },
+    "pad": "24px 0 24px",
+    "blocks": [
+     {
+      "items": [
+       {
+        "ref": "LBDR98q0msb07Vh6",
+        "fs": 20
+       },
+       "LBTLprZQH2wmkp9y",
+       "LBbRc3nbmyzN3qdg"
+      ],
+      "cls": "card onimg",
+      "gap": 10,
+      "vars": "--mcard:rgba(255,255,255,.94);"
+     }
+    ]
+   },
+   "footer": {
+    "bg": {
+     "none": true,
+     "color": "#0b3051"
+    },
+    "pad": "0 0 40px",
+    "blocks": [
+     {
+      "band": [
+       0,
+       0,
+       1440,
+       600
+      ],
+      "fish": false,
+      "img": true
+     },
+     {
+      "items": [
+       {
+        "ref": "LB0nYQT1PXyx6ymf",
+        "fs": 28
+       }
+      ],
+      "pad": "4px 22px 0"
+     },
+     {
+      "items": [
+       "LBg127SJxV0PWZf0",
+       "LBmm5ywp9lRf3klN"
+      ],
+      "cls": "btns"
+     },
+     {
+      "items": [
+       {
+        "ref": "LBn54ZwSTbn8pXKX",
+        "fs": 19
+       },
+       "LBqqrG3hPgpQTJdB"
+      ],
+      "cls": "rule",
+      "gap": 10
+     },
+     {
+      "items": [
+       "LBSTZxNSXy0WjP17",
+       "LB7RsNd6PCq7Vlj4"
+      ],
+      "cls": "row top"
+     },
+     {
+      "items": [
+       {
+        "ref": "LBwYp4cjYPR8zLPG",
+        "fs": 14
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

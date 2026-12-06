@@ -276,6 +276,8 @@ def main():
             t, h = pair_shape[e["id"]]
             b = button(e, allel[t], h, sc)
             b["_gid"] = e["id"]
+            if cfg.get("buttonIds"):  # 龍洞館：按鈕帶形狀 id（手機設定可以用 id 指定）
+                b["id"] = e["id"]
             items.append(b)
             return
         if e["type"] == "text":
@@ -338,6 +340,8 @@ def main():
     os.makedirs(imgdir, exist_ok=True)
     out = {"_說明": f"{cfg['title']}頁（電腦版 1440 寬）每段的文字、按鈕座標，由 scripts/build-canvas-data.py 從 Canva 產生（設定在 scripts/canvas_pages.py）。座標單位＝px，以 1440 寬為準。頁首、頁尾用首頁（home.json）的元素。",
            "width": 1440, "height": H, "imgDir": key, "active": cfg.get("active"), "sections": []}
+    if cfg.get("homeUrl"):
+        out["homeUrl"] = cfg["homeUrl"]
     if cfg.get("anchors"):
         out["anchors"] = [{"id": k, "y": v} for k, v in cfg["anchors"].items()]
     if fm:

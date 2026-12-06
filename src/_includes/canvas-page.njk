@@ -8,9 +8,13 @@
   - 頁首、頁尾：其他頁用 section.shared 直接拿首頁（home.json）的那幾個元素，所以全站只有一份
   - 價格：一律從 _data/prices.json 讀
 #}
-{%- set cvMap = { "home": home, "courses": courses, "stay": stay, "trips": trips, "about": about, "booking": booking, "terms": terms, "privacy": privacy, "refund": refund } -%}
+{%- set cvMap = { "home": home, "courses": courses, "stay": stay, "trips": trips, "about": about, "booking": booking, "terms": terms, "privacy": privacy, "refund": refund,
+     "ld_home": ld_home, "ld_courses": ld_courses, "ld_about": ld_about, "ld_booking": ld_booking, "ld_terms": ld_terms, "ld_privacy": ld_privacy, "ld_refund": ld_refund } -%}
 {%- set cv = cvMap[canvasKey or "home"] -%}
-{%- set homeD = home -%}
+{#- 龍洞館（canvasKey ld_…，網址 /longdong/…）：頁首頁尾用龍洞館自己的元素、手機設定讀 _data/ld_mobile.json #}
+{%- set isLd = (canvasKey or "").indexOf("ld_") == 0 -%}
+{%- set homeD = (ld_home or {}) if isLd else home -%}
+{%- set mobileD = ld_mobile if isLd else mobile -%}
 {#- 英文版（front matter lang: en）：文字照 _data/en/<頁>.json 換成英文、站內連結改 /en/…（scripts/i18n.js） #}
 {%- if lang == "en" -%}{%- set cv = cv | toEn(en[canvasKey or "home"]) -%}{%- set homeD = home | toEn(en.home) -%}{%- endif -%}
 {%- set zhUrl = page.url | zhUrl -%}{%- set enUrl = page.url | enUrlOf -%}
@@ -95,7 +99,7 @@ LINE 官方帳號｜{% if site.company.lineUrl %}<a href="{{ site.company.lineUr
 {% endif %}{% endfor %}
   {%- elif it.site == "social" -%}{% if site.company.instagramUrl %}<a class="hc-orange" href="{{ site.company.instagramUrl }}">Instagram</a>{% else %}Instagram{% endif %}
 {% if site.company.lineUrl %}<a class="hc-orange" href="{{ site.company.lineUrl }}">LINE 官方帳號</a>{% else %}LINE 官方帳號{% endif %}
-  {%- elif it.links -%}{% for l in it.links %}{% if "中｜EN" in l[0] %}{{ l[0] | replace("中｜EN", "") }}<a class="hc-lang{% if lang != 'en' %} is-on{% endif %}" href="{{ page.url | zhUrl }}" lang="zh-Hant" hreflang="zh-Hant">中</a>｜<a class="hc-lang{% if lang == 'en' %} is-on{% endif %}" href="{{ page.url | enUrlOf }}" lang="en" hreflang="en">EN</a>{% elif l[1] %}<a href="{{ site.company.googleMapUrl if l[1] == 'site:googleMapUrl' else l[1] }}"{% if l[1] == 'site:googleMapUrl' %} target="_blank" rel="noopener"{% endif %}{% if active and l[1] == active %} class="is-active" aria-current="page"{% endif %}>{{ l[0] }}</a>{% else %}{{ l[0] }}{% endif %}{% endfor %}
+  {%- elif it.links -%}{% for l in it.links %}{% if "中｜EN" in l[0] %}{{ l[0] | replace("中｜EN", "") }}<a class="hc-lang{% if lang != 'en' %} is-on{% endif %}" href="{{ page.url | zhUrl }}" lang="zh-Hant" hreflang="zh-Hant">中</a>｜<a class="hc-lang{% if lang == 'en' %} is-on{% endif %}" href="{{ page.url | enUrlOf }}" lang="en" hreflang="en">EN</a>{% elif l[1] %}<a href="{{ site.company.googleMapUrl if l[1] == 'site:googleMapUrl' else l[1] }}"{% if l[2] %} data-m="{{ l[2] }}"{% endif %}{% if l[1] == 'site:googleMapUrl' %} target="_blank" rel="noopener"{% endif %}{% if active and l[1] == active %} class="is-active" aria-current="page"{% endif %}>{{ l[0] }}</a>{% else %}{{ l[0] }}{% endif %}{% endfor %}
   {%- elif it.runs -%}{% for run in it.runs %}<span style="color:{{ run.c }}">{{ run.t }}</span>{% if not loop.last %}
 {% endif %}{% endfor %}
   {%- elif it.spans -%}{% for sp in it.spans %}{% if sp.href %}<a href="{{ sp.href }}"{% if sp.newTab %} target="_blank" rel="noopener"{% endif %} style="color:{{ sp.c }}{% if sp.fs %};font-size:{{ sp.fs }}px{% endif %}{% if sp.fw %};font-weight:{{ sp.fw }}{% endif %}{% if sp.ul %};text-decoration:underline;text-underline-offset:4px{% endif %}">{{ sp.t | fillPrices(prices) }}</a>{% else %}<span style="color:{{ sp.c }}{% if sp.fs %};font-size:{{ sp.fs }}px{% endif %}{% if sp.fw %};font-weight:{{ sp.fw }}{% endif %}">{{ sp.t | fillPrices(prices) }}</span>{% endif %}{% endfor %}
@@ -162,7 +166,7 @@ LINE 官方帳號｜{% if site.company.lineUrl %}<a href="{{ site.company.lineUr
 {%- for b in mb.blocks -%}
 {%- if b.type == "head" %}
       <div class="hc-mg hc-mhead">
-        {% if b.logo %}<a class="hc-mlogo" href="{{ '/en/' if lang == 'en' else '/' }}" aria-label="{{ site.en.brand + ' home' if lang == 'en' else site.brand + ' 首頁' }}"><span class="hc-mcrop" style="aspect-ratio:{{ b.logo.ar }}"><img src="{{ b.logo.imgs[0].src }}" alt="" loading="lazy" style="{{ b.logo.imgs[0].style }}"></span></a>{% endif %}
+        {% if b.logo %}<a class="hc-mlogo" href="{{ cv.homeUrl or ('/en/' if lang == 'en' else '/') }}" aria-label="{{ site.en.brand + ' home' if lang == 'en' else site.brand + ' 首頁' }}"><span class="hc-mcrop" style="aspect-ratio:{{ b.logo.ar }}"><img src="{{ b.logo.imgs[0].src }}" alt="" loading="lazy" style="{{ b.logo.imgs[0].style }}"></span></a>{% endif %}
         {% if b.sun %}<span class="hc-msun hc-mcrop" aria-hidden="true" style="aspect-ratio:{{ b.sun.ar }}"><img src="{{ b.sun.imgs[0].src }}" alt="" loading="lazy" style="{{ b.sun.imgs[0].style }}"></span>{% endif %}
         {% for e in b.items %}{{ item(e.it, e.dx, e.dy, active, e.m) }}{% endfor %}
         <button type="button" class="hc-mnav-btn" aria-label="{{ 'Menu' if lang == 'en' else '選單' }}" aria-expanded="false"><span></span></button>
@@ -182,9 +186,9 @@ LINE 官方帳號｜{% if site.company.lineUrl %}<a href="{{ site.company.lineUr
     <div class="hc-bg" aria-hidden="true">
       {% for s in cv.sections %}<img src="/assets/img/{{ imgDir }}/{{ s.img }}" alt="" width="1440" height="{{ s.height }}" style="top:{{ s.top }}px"{% if not loop.first %} loading="lazy"{% endif %}>{% endfor %}
     </div>
-    <a class="hc-logo" href="{{ '/en/' if lang == 'en' else '/' }}" aria-label="{{ site.en.brand + ' home' if lang == 'en' else site.brand + ' 首頁' }}"></a>{% for a in cv.anchors or [] %}<div class="hc-anchor" id="{{ a.id }}" style="top:{{ a.y }}px;--so:{{ a | mAnchorOrder(cv.sections) }}"></div>{% endfor %}
+    <a class="hc-logo" href="{{ cv.homeUrl or ('/en/' if lang == 'en' else '/') }}" aria-label="{{ site.en.brand + ' home' if lang == 'en' else site.brand + ' 首頁' }}"></a>{% for a in cv.anchors or [] %}<div class="hc-anchor" id="{{ a.id }}" style="top:{{ a.y }}px;--so:{{ a | mAnchorOrder(cv.sections) }}"></div>{% endfor %}
     {% for s in cv.sections %}
-    {%- set mb = s | mBlocks(canvasKey or "home", homeD, mobile, imgDir, "/" | url, cv.sections) %}
+    {%- set mb = s | mBlocks(canvasKey or "home", homeD, mobileD, imgDir, "/" | url, cv.sections) %}
     <section class="hc-sec hc-sec-{{ s.key }}{% if mb.cls %} {{ mb.cls }}{% endif %}" data-name="{{ s.name }}" style="top:{{ s.top }}px;height:{{ s.height }}px;--so:{{ loop.index * 10 }};{{ mb.vars }}">
       {% for it in s.items %}{% if it.kind == "fish" %}
 {{ fishItem(it, imgDir) }}
@@ -211,7 +215,7 @@ LINE 官方帳號｜{% if site.company.lineUrl %}<a href="{{ site.company.lineUr
   {% for s in cv.after %}
   <div class="hc hc-after" style="height:{{ s.height }}px">
     <div class="hc-bg" aria-hidden="true"><img src="/assets/img/{{ imgDir }}/{{ s.img }}" alt="" width="1440" height="{{ s.height }}" style="top:0" loading="lazy"></div>
-    {%- set mb = s | mBlocks(canvasKey or "home", homeD, mobile, imgDir, "/" | url, cv.sections) %}
+    {%- set mb = s | mBlocks(canvasKey or "home", homeD, mobileD, imgDir, "/" | url, cv.sections) %}
     <section class="hc-sec hc-sec-{{ s.key }}" data-name="{{ s.name }}" style="top:0;height:{{ s.height }}px;{{ mb.vars }}">
       {{ mblocks(mb, cv.active, imgDir) }}
     </section>

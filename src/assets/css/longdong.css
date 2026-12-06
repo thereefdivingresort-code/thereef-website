@@ -1,0 +1,15 @@
+/* 龍洞館（/longdong/…）額外樣式：只有龍洞館的頁面會載入（資料檔 css 欄位） */
+/* 頁首「綠島館 ⇄ 龍洞館」選單項目：電腦版用 Canva 上的切換鈕，這一行只在手機選單出現 */
+.hc-t a[data-m] { display: none; }
+@media (max-width: 768px) {
+  /* 手機頁首：照龍洞館設計稿的深藍頁首 */
+  .hc-mhead { background: #0b3051; border-bottom-color: #0b3051; }
+  .hc-mnav-btn span, .hc-mnav-btn span::before, .hc-mnav-btn span::after { background: #efe8da; }
+  .hc-mhead > .hc-mmenu { background: #0b3051; border-bottom-color: #0b3051; color: #8fa3b8 !important; }
+  .hc-mmenu a { color: #efe8da; }
+  .hc-mmenu a[data-m] { display: block; margin-top: 6px; border-top: 1px solid rgba(239,232,218,.25); padding-top: 16px; }
+  .hc-stickywrap { background: transparent; }
+}
+@media (max-width: 768px) {
+  .hc-page-ld_terms .hc-stickywrap { background: #2699d1; } /* 目錄卡左右：接上下兩段的藍 */
+}

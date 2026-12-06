@@ -437,3 +437,10 @@ PAGES["refund"] = {
                                        {"t": "隱私權政策 →", "c": "#ec6c0c", "href": "/privacy/"}]},
     },
 }
+
+
+# 龍洞館（/longdong/…，分支 longdong）：設定在 scripts/longdong/ld_pages.py
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "longdong"))
+from ld_pages import LD_PAGES
+PAGES.update(LD_PAGES)

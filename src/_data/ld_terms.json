@@ -1,0 +1,1039 @@
+{
+ "_說明": "服務條款｜龍洞館頁（電腦版 1440 寬）每段的文字、按鈕座標，由 scripts/build-canvas-data.py 從 Canva 產生（設定在 scripts/canvas_pages.py）。座標單位＝px，以 1440 寬為準。頁首、頁尾用首頁（home.json）的元素。",
+ "width": 1440,
+ "height": 4000,
+ "imgDir": "ld_terms",
+ "active": null,
+ "sections": [
+  {
+   "key": "open",
+   "name": "開場",
+   "top": 0,
+   "height": 580,
+   "img": "ld_terms_s_open.webp",
+   "items": [
+    {
+     "kind": "text",
+     "id": "LB5kn9qZmF9ZydQq",
+     "x": 163.5,
+     "y": 285.6,
+     "w": 687.2,
+     "fs": 17.6,
+     "fw": 700,
+     "color": "#81f7f7",
+     "lh": 1.4,
+     "align": "left",
+     "text": "TERMS　·　服務條款"
+    },
+    {
+     "kind": "text",
+     "id": "LBDyPbp22rZwrgl2",
+     "x": 163.5,
+     "y": 326.4,
+     "w": 1077.5,
+     "fs": 63.2,
+     "fw": 700,
+     "color": "#ffffff",
+     "lh": 1.2,
+     "align": "left",
+     "text": "服務條款"
+    },
+    {
+     "kind": "text",
+     "id": "LB0CBvhGFv15nSs3",
+     "x": 163.5,
+     "y": 468.0,
+     "w": 843.3,
+     "fs": 19.3,
+     "fw": 400,
+     "color": "#ffffff",
+     "lh": 1.7,
+     "align": "left",
+     "text": "預訂前請先讀這一頁，這裡說明你和綠芙雙方的權利與責任。"
+    },
+    {
+     "kind": "button",
+     "x": 1195.7,
+     "y": 57.2,
+     "w": 137.9,
+     "h": 47.3,
+     "radius": 24,
+     "bg": "#ec6b0c",
+     "label": "預訂",
+     "fs": 16.0,
+     "fw": 700,
+     "color": "#ffffff",
+     "href": "/longdong/booking/",
+     "id": "LB2Y7SQLgJvVzJw8"
+    },
+    {
+     "kind": "text",
+     "id": "LB54QJN8NxWyLw3l",
+     "x": 633.0,
+     "y": 64.9,
+     "w": 562.0,
+     "fs": 19.7,
+     "fw": 400,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "left",
+     "text": "課程　關於　中｜EN",
+     "links": [
+      [
+       "課程",
+       "/longdong/courses/"
+      ],
+      [
+       "　",
+       null
+      ],
+      [
+       "關於",
+       "/longdong/about/"
+      ],
+      [
+       "　",
+       null
+      ],
+      [
+       "中｜",
+       null
+      ],
+      [
+       "EN",
+       null
+      ],
+      [
+       "綠島館 ⇄ 龍洞館",
+       "/",
+       "switch"
+      ]
+     ]
+    },
+    {
+     "kind": "button",
+     "x": 880,
+     "y": 58,
+     "w": 250,
+     "h": 46,
+     "radius": 23,
+     "bg": "#0b3051",
+     "label": "⇄",
+     "fs": 16.2,
+     "fw": 700,
+     "color": "#efe8da",
+     "href": "/",
+     "bw": 2,
+     "bc": "#efe8da",
+     "id": "LB7YjyKrMgnzV9qs"
+    },
+    {
+     "kind": "text",
+     "id": "LBPZg1pdw04gsSRP",
+     "x": 905.1,
+     "y": 68.7,
+     "w": 74,
+     "fs": 16.2,
+     "fw": 400,
+     "color": "#8fa3b8",
+     "lh": 1.4,
+     "align": "center",
+     "spans": [
+      {
+       "t": "綠島館",
+       "c": "#8fa3b8",
+       "href": "/"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LB07MYlZ2Knt038L",
+     "x": 1030.2,
+     "y": 68.7,
+     "w": 84,
+     "fs": 16.2,
+     "fw": 700,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "center",
+     "text": "龍洞館"
+    }
+   ]
+  },
+  {
+   "key": "c1",
+   "name": "第 1–4 條",
+   "top": 580,
+   "height": 740,
+   "img": "ld_terms_s_c1.webp",
+   "items": [
+    {
+     "kind": "text",
+     "id": "LBFCYJRjPmnKc7l2",
+     "x": 163.5,
+     "y": 27.3,
+     "w": 843.3,
+     "fs": 21.1,
+     "fw": 700,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "left",
+     "text": "1　適用範圍"
+    },
+    {
+     "kind": "text",
+     "id": "LBs5GRSxP7zl2Lqm",
+     "x": 163.5,
+     "y": 67.3,
+     "w": 843.3,
+     "fs": 16.7,
+     "fw": 400,
+     "color": "#ffffff",
+     "lh": 1.8,
+     "align": "left",
+     "spans": [
+      {
+       "t": "適用於",
+       "c": "#ffffff"
+      },
+      {
+       "t": "綠芙龍洞館",
+       "c": "#81f7f7"
+      },
+      {
+       "t": "的課程與潛水活動預訂。",
+       "c": "#ffffff"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LBrWmxLCppyQnvDb",
+     "x": 163.5,
+     "y": 186.0,
+     "w": 843.3,
+     "fs": 21.1,
+     "fw": 700,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "left",
+     "text": "2　經營者資訊"
+    },
+    {
+     "kind": "text",
+     "id": "LBLDK4RLwGxvxN6m",
+     "x": 163.5,
+     "y": 226.0,
+     "w": 843.3,
+     "fs": 16.7,
+     "fw": 400,
+     "color": "#ffffff",
+     "lh": 1.8,
+     "align": "left",
+     "spans": [
+      {
+       "t": "潛伴有限公司（以下稱「綠芙」）\n統一編號：83201186\n地址：新北市貢寮區和美村龍洞街 62-7 號\n電話：",
+       "c": "#ffffff"
+      },
+      {
+       "t": "0936-871-525",
+       "c": "#ffffff",
+       "href": "tel:+886936871525"
+      },
+      {
+       "t": "　信箱：",
+       "c": "#ffffff"
+      },
+      {
+       "t": "thereef.divingresort@gmail.com",
+       "c": "#ffffff",
+       "href": "mailto:thereef.divingresort@gmail.com"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LBkc3TkwgD8LyjgG",
+     "x": 163.5,
+     "y": 411.0,
+     "w": 843.3,
+     "fs": 21.1,
+     "fw": 700,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "left",
+     "text": "3　預訂與訂單成立"
+    },
+    {
+     "kind": "text",
+     "id": "LBGYxwkF8X3wMbLt",
+     "x": 163.5,
+     "y": 451.1,
+     "w": 843.3,
+     "fs": 16.7,
+     "fw": 400,
+     "color": "#ffffff",
+     "lh": 1.8,
+     "align": "left",
+     "text": "送出預訂並在 PAYUNi 統一金流完成付款後，我們會寄確認信給你，訂單才算成立。\n如果遇到客滿、價格標示錯誤或其他無法提供服務的情況，我們會主動通知你，並全額退款。"
+    },
+    {
+     "kind": "text",
+     "id": "LBlMQzn8hb7sxyZD",
+     "x": 163.5,
+     "y": 569.7,
+     "w": 843.3,
+     "fs": 21.1,
+     "fw": 700,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "left",
+     "text": "4　價格與付款"
+    },
+    {
+     "kind": "text",
+     "id": "LBWYJmR6RkVtl3Bs",
+     "x": 163.5,
+     "y": 609.8,
+     "w": 843.3,
+     "fs": 16.7,
+     "fw": 400,
+     "color": "#ffffff",
+     "lh": 1.8,
+     "align": "left",
+     "text": "網站價格以新台幣計算。付款由 PAYUNi 統一金流處理，可用的付款方式以付款頁為準。\n課程內容、加購項目和額外費用，以預訂時頁面顯示的內容為準。"
+    }
+   ]
+  },
+  {
+   "key": "c2",
+   "name": "第 5–9 條",
+   "top": 1320,
+   "height": 820,
+   "img": "ld_terms_s_c2.webp",
+   "items": [
+    {
+     "kind": "text",
+     "id": "LB2tT6lPG1LQn2Dh",
+     "x": 163.5,
+     "y": 21.6,
+     "w": 843.3,
+     "fs": 21.1,
+     "fw": 700,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "left",
+     "text": "5　參加資格與健康"
+    },
+    {
+     "kind": "text",
+     "id": "LB1C6ylRXTTy3nWK",
+     "x": 163.5,
+     "y": 61.7,
+     "w": 843.3,
+     "fs": 16.7,
+     "fw": 400,
+     "color": "#ffffff",
+     "lh": 1.8,
+     "align": "left",
+     "text": "參加潛水課程或體驗前，請誠實填寫 PADI 健康問卷；問卷中有需要醫師評估的項目時，請先取得醫師同意。未滿 18 歲的參加者需要法定代理人同意；各課程的最低年齡依 PADI 規定，例如：體驗潛水為 10 歲。懷孕、近期動過手術或有心肺疾病的人，請先和我們聯絡。"
+    },
+    {
+     "kind": "text",
+     "id": "LBDLD4SQHYVMz6Yg",
+     "x": 163.5,
+     "y": 213.5,
+     "w": 843.3,
+     "fs": 21.1,
+     "fw": 700,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "left",
+     "text": "6　安全規定"
+    },
+    {
+     "kind": "text",
+     "id": "LBby4g4qJMTRwH1K",
+     "x": 163.5,
+     "y": 253.5,
+     "w": 843.3,
+     "fs": 16.7,
+     "fw": 400,
+     "color": "#ffffff",
+     "lh": 1.8,
+     "align": "left",
+     "spans": [
+      {
+       "t": "下水前請聽從教練的說明和指示。教練可以因為海況、你的身體狀況、飲酒或其他安全考量，暫停或取消你的下水行程。未進行的部分，依",
+       "c": "#ffffff"
+      },
+      {
+       "t": "〈退款與改期政策〉",
+       "c": "#ffffff",
+       "href": "/longdong/refund/",
+       "ul": true
+      },
+      {
+       "t": "處理。",
+       "c": "#ffffff"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LBHlDlJQ46B6r7v7",
+     "x": 163.5,
+     "y": 372.2,
+     "w": 843.3,
+     "fs": 21.1,
+     "fw": 700,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "left",
+     "text": "7　天候與海況"
+    },
+    {
+     "kind": "text",
+     "id": "LBxcnWSKXhj3SFFx",
+     "x": 163.5,
+     "y": 412.2,
+     "w": 843.3,
+     "fs": 16.7,
+     "fw": 400,
+     "color": "#ffffff",
+     "lh": 1.8,
+     "align": "left",
+     "text": "海況影響下水時，依館方核定的改期與退款方式辦理。"
+    },
+    {
+     "kind": "text",
+     "id": "LB8gR6B8NmW5rwp4",
+     "x": 163.5,
+     "y": 530.5,
+     "w": 843.3,
+     "fs": 21.1,
+     "fw": 700,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "left",
+     "text": "8　裝備使用"
+    },
+    {
+     "kind": "text",
+     "id": "LBYQP3ptfw5XslVw",
+     "x": 163.5,
+     "y": 570.6,
+     "w": 843.3,
+     "fs": 16.7,
+     "fw": 400,
+     "color": "#ffffff",
+     "lh": 1.8,
+     "align": "left",
+     "text": "課程提供或租借的潛水裝備，請依教練指示使用。遺失或因使用不當造成損壞，需依實際費用賠償。"
+    },
+    {
+     "kind": "text",
+     "id": "LB3gdzWDYDrxDK7M",
+     "x": 163.5,
+     "y": 656.1,
+     "w": 843.3,
+     "fs": 21.1,
+     "fw": 700,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "left",
+     "text": "9　保險與責任"
+    },
+    {
+     "kind": "text",
+     "id": "LBpH8t9RHMMS2ng6",
+     "x": 163.5,
+     "y": 696.1,
+     "w": 843.3,
+     "fs": 16.7,
+     "fw": 400,
+     "color": "#ffffff",
+     "lh": 1.8,
+     "align": "left",
+     "text": "潛水是一項有風險的活動，綠芙為全數水上活動投保責任保險，你也可以依自己的需要另外投保旅遊平安險。因綠芙的過失造成你的損害，我們依法負責；因參加者未遵守安全規定或隱瞞健康狀況造成的損害，依法減輕或免除綠芙的責任。"
+    }
+   ]
+  },
+  {
+   "key": "c3",
+   "name": "第 10–12 條",
+   "top": 2140,
+   "height": 470,
+   "img": "ld_terms_s_c3.webp",
+   "items": [
+    {
+     "kind": "text",
+     "id": "LBmHdXLk9FHBbCGM",
+     "x": 163.5,
+     "y": 27.9,
+     "w": 843.3,
+     "fs": 21.1,
+     "fw": 700,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "left",
+     "text": "10　照片與影像"
+    },
+    {
+     "kind": "text",
+     "id": "LB13mn2FYycgDlGd",
+     "x": 163.5,
+     "y": 68.0,
+     "w": 843.3,
+     "fs": 16.7,
+     "fw": 400,
+     "color": "#ffffff",
+     "lh": 1.8,
+     "align": "left",
+     "text": "教練可能在活動中拍攝照片或影片，讓你留念。如果要把能認出你的照片用在官網或社群，請在下水前與教練溝通，也可以事先購買明信片寫好至海底信箱投遞。"
+    },
+    {
+     "kind": "text",
+     "id": "LBF57hlmyCPQJSCz",
+     "x": 163.5,
+     "y": 186.6,
+     "w": 843.3,
+     "fs": 21.1,
+     "fw": 700,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "left",
+     "text": "11　條款修改"
+    },
+    {
+     "kind": "text",
+     "id": "LBZX576TCd5Mngcc",
+     "x": 163.5,
+     "y": 226.7,
+     "w": 843.3,
+     "fs": 16.7,
+     "fw": 400,
+     "color": "#ffffff",
+     "lh": 1.8,
+     "align": "left",
+     "text": "綠芙保有更新本條款的權益，更新後將公布在本頁並標示日期。已成立之訂單，適用下單當時的條款。"
+    },
+    {
+     "kind": "text",
+     "id": "LB0JwPYl0kR462lB",
+     "x": 163.5,
+     "y": 312.1,
+     "w": 843.3,
+     "fs": 21.1,
+     "fw": 700,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "left",
+     "text": "12　準據法與管轄"
+    },
+    {
+     "kind": "text",
+     "id": "LBJdl3MH8m9Hb1m4",
+     "x": 163.5,
+     "y": 352.2,
+     "w": 843.3,
+     "fs": 16.7,
+     "fw": 400,
+     "color": "#ffffff",
+     "lh": 1.8,
+     "align": "left",
+     "text": "本條款依中華民國法律解釋。如有爭議，雙方先誠意協商；協商不成，以臺灣新北地方法院為第一審管轄法院，但法律另有規定的，依其規定。"
+    }
+   ]
+  },
+  {
+   "key": "closing",
+   "name": "還有其他問題？",
+   "top": 2610,
+   "height": 220,
+   "img": "ld_terms_s_closing.webp",
+   "items": [
+    {
+     "kind": "text",
+     "id": "LBDR98q0msb07Vh6",
+     "x": 202.5,
+     "y": 61.3,
+     "w": 589.6,
+     "fs": 22.8,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "還有其他問題？"
+    },
+    {
+     "kind": "text",
+     "id": "LBbRc3nbmyzN3qdg",
+     "x": 926.7,
+     "y": 59.7,
+     "w": 306.5,
+     "fs": 16.7,
+     "fw": 700,
+     "color": "#ec6c0c",
+     "lh": 1.9,
+     "align": "right",
+     "ul": true,
+     "spans": [
+      {
+       "t": "隱私權政策 →",
+       "c": "#ec6c0c",
+       "href": "/longdong/privacy/"
+      },
+      {
+       "t": "\n",
+       "c": "#ec6c0c"
+      },
+      {
+       "t": "退款與改期政策 →",
+       "c": "#ec6c0c",
+       "href": "/longdong/refund/"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LBTLprZQH2wmkp9y",
+     "x": 202.5,
+     "y": 112.7,
+     "w": 687.2,
+     "fs": 16.7,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "spans": [
+      {
+       "t": "對條款有疑問，請",
+       "c": "#12355b"
+      },
+      {
+       "t": "＋LINE",
+       "c": "#ec6c0c",
+       "fw": 700,
+       "href": "https://line.me/R/ti/p/@011adpiv",
+       "newTab": true
+      },
+      {
+       "t": "，或寄信到 ",
+       "c": "#12355b"
+      },
+      {
+       "t": "thereef.divingresort@gmail.com",
+       "c": "#12355b",
+       "href": "mailto:thereef.divingresort@gmail.com"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "footer",
+   "name": "頁尾",
+   "top": 2830,
+   "height": 1170,
+   "img": "ld_terms_s_footer.webp",
+   "items": [
+    {
+     "kind": "text",
+     "id": "LB0nYQT1PXyx6ymf",
+     "x": 114.7,
+     "y": 617.9,
+     "w": 942.9,
+     "fs": 44.4,
+     "fw": 700,
+     "color": "#efe8da",
+     "lh": 1.4,
+     "align": "left",
+     "text": "準備好下水了嗎？"
+    },
+    {
+     "kind": "button",
+     "x": 574.3,
+     "y": 614.5,
+     "w": 258.2,
+     "h": 69.8,
+     "radius": 30,
+     "bg": "#ec6b0c",
+     "label": "預訂課程",
+     "fs": 19.9,
+     "fw": 700,
+     "color": "#ffffff",
+     "href": "/longdong/booking/",
+     "id": "LBg127SJxV0PWZf0"
+    },
+    {
+     "kind": "button",
+     "x": 848.4,
+     "y": 614.5,
+     "w": 211.3,
+     "h": 69.8,
+     "radius": 30,
+     "bg": "#0a1c2e",
+     "label": "聯絡我們",
+     "fs": 19.9,
+     "fw": 700,
+     "color": "#efe8da",
+     "href": "/longdong/about/#contact",
+     "bw": 2,
+     "bc": "#efe8da",
+     "id": "LBmm5ywp9lRf3klN"
+    },
+    {
+     "kind": "text",
+     "id": "LBn54ZwSTbn8pXKX",
+     "x": 121.1,
+     "y": 754.0,
+     "w": 473.5,
+     "fs": 23.0,
+     "fw": 700,
+     "color": "#efe8da",
+     "lh": 1.4,
+     "align": "left",
+     "spans": [
+      {
+       "t": "The Reef 綠芙｜",
+       "c": "#efe8da"
+      },
+      {
+       "t": "龍洞館",
+       "c": "#ec6c0c"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LBqqrG3hPgpQTJdB",
+     "x": 121.1,
+     "y": 809.4,
+     "w": 708.2,
+     "fs": 16.7,
+     "fw": 400,
+     "color": "#efe8da",
+     "lh": 1.8,
+     "align": "left",
+     "text": "潛伴有限公司　統一編號 83201186\nInstagram　@pioneerdiver"
+    },
+    {
+     "kind": "text",
+     "id": "LBSTZxNSXy0WjP17",
+     "x": 847.7,
+     "y": 809.4,
+     "w": 262.2,
+     "fs": 16.8,
+     "fw": 400,
+     "color": "#efe8da",
+     "lh": 1.8,
+     "align": "left",
+     "ul": true,
+     "spans": [
+      {
+       "t": "服務條款",
+       "c": "#efe8da",
+       "href": "/longdong/terms/"
+      },
+      {
+       "t": "\n",
+       "c": "#efe8da"
+      },
+      {
+       "t": "隱私權政策",
+       "c": "#efe8da",
+       "href": "/longdong/privacy/"
+      },
+      {
+       "t": "\n",
+       "c": "#efe8da"
+      },
+      {
+       "t": "退款與改期政策",
+       "c": "#efe8da",
+       "href": "/longdong/refund/"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LB7RsNd6PCq7Vlj4",
+     "x": 1200.8,
+     "y": 842.0,
+     "w": 238.7,
+     "fs": 16.8,
+     "fw": 400,
+     "color": "#efe8da",
+     "lh": 1.8,
+     "align": "left",
+     "spans": [
+      {
+       "t": "Instagram",
+       "c": "#efe8da",
+       "href": "https://www.instagram.com/pioneerdiver/",
+       "newTab": true
+      },
+      {
+       "t": "\nLINE 尚未開通",
+       "c": "#efe8da"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LBwYp4cjYPR8zLPG",
+     "x": 121.1,
+     "y": 929.3,
+     "w": 473.5,
+     "fs": 12.0,
+     "fw": 400,
+     "color": "#8fa3b8",
+     "lh": 1.4,
+     "align": "left",
+     "text": "© 2026 The Reef Diving"
+    }
+   ]
+  }
+ ],
+ "homeUrl": "/longdong/",
+ "anchors": [
+  {
+   "id": "t1",
+   "y": 569
+  },
+  {
+   "id": "t2",
+   "y": 728
+  },
+  {
+   "id": "t3",
+   "y": 953
+  },
+  {
+   "id": "t4",
+   "y": 1112
+  },
+  {
+   "id": "t5",
+   "y": 1304
+  },
+  {
+   "id": "t6",
+   "y": 1496
+  },
+  {
+   "id": "t7",
+   "y": 1654
+  },
+  {
+   "id": "t8",
+   "y": 1813
+  },
+  {
+   "id": "t9",
+   "y": 1938
+  },
+  {
+   "id": "t10",
+   "y": 2130
+  },
+  {
+   "id": "t11",
+   "y": 2289
+  },
+  {
+   "id": "t12",
+   "y": 2414
+  }
+ ],
+ "stickies": [
+  {
+   "id": "toc",
+   "label": "本頁目錄",
+   "x": 1109.7,
+   "y": 346,
+   "w": 290.3,
+   "h": 690.1,
+   "until": 2600,
+   "top": 16,
+   "card": {
+    "x": 0.0,
+    "y": 85.0,
+    "w": 204.9,
+    "h": 605.1,
+    "radius": 18.6,
+    "bg": "#ffffff",
+    "op": 0.94
+   },
+   "lines": [
+    {
+     "x": 23.4,
+     "y": 563.2,
+     "w": 158.1,
+     "h": 7.8,
+     "bg": "#d9d2c3",
+     "op": 0.5
+    }
+   ],
+   "imgs": [
+    {
+     "file": "terms_coral",
+     "alt": "",
+     "x": 119.3,
+     "y": 0,
+     "w": 171,
+     "h": 170
+    }
+   ],
+   "items": [
+    {
+     "kind": "text",
+     "id": "LBTGk3XqWsjp8hdx",
+     "x": 23.5,
+     "y": 114.7,
+     "w": 169.9,
+     "fs": 15.8,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "本頁目錄"
+    },
+    {
+     "kind": "text",
+     "id": "LBVR2JT85dcHX4kK",
+     "x": 23.5,
+     "y": 150.4,
+     "w": 169.9,
+     "fs": 14.1,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 2.111111111111111,
+     "align": "left",
+     "spans": [
+      {
+       "t": "1 適用範圍",
+       "c": "#12355b",
+       "href": "#t1"
+      },
+      {
+       "t": "\n",
+       "c": "#12355b"
+      },
+      {
+       "t": "2 經營者資訊",
+       "c": "#12355b",
+       "href": "#t2"
+      },
+      {
+       "t": "\n",
+       "c": "#12355b"
+      },
+      {
+       "t": "3 預訂與訂單成立",
+       "c": "#12355b",
+       "href": "#t3"
+      },
+      {
+       "t": "\n",
+       "c": "#12355b"
+      },
+      {
+       "t": "4 價格與付款",
+       "c": "#12355b",
+       "href": "#t4"
+      },
+      {
+       "t": "\n",
+       "c": "#12355b"
+      },
+      {
+       "t": "5 參加資格與健康",
+       "c": "#12355b",
+       "href": "#t5"
+      },
+      {
+       "t": "\n",
+       "c": "#12355b"
+      },
+      {
+       "t": "6 安全規定",
+       "c": "#12355b",
+       "href": "#t6"
+      },
+      {
+       "t": "\n",
+       "c": "#12355b"
+      },
+      {
+       "t": "7 天候與海況",
+       "c": "#12355b",
+       "href": "#t7"
+      },
+      {
+       "t": "\n",
+       "c": "#12355b"
+      },
+      {
+       "t": "8 裝備使用",
+       "c": "#12355b",
+       "href": "#t8"
+      },
+      {
+       "t": "\n",
+       "c": "#12355b"
+      },
+      {
+       "t": "9 保險與責任",
+       "c": "#12355b",
+       "href": "#t9"
+      },
+      {
+       "t": "\n",
+       "c": "#12355b"
+      },
+      {
+       "t": "10 照片與影像",
+       "c": "#12355b",
+       "href": "#t10"
+      },
+      {
+       "t": "\n",
+       "c": "#12355b"
+      },
+      {
+       "t": "11 條款修改",
+       "c": "#12355b",
+       "href": "#t11"
+      },
+      {
+       "t": "\n",
+       "c": "#12355b"
+      },
+      {
+       "t": "12 準據法與管轄",
+       "c": "#12355b",
+       "href": "#t12"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LBb3TcrXr808D885",
+     "x": 23.5,
+     "y": 585.1,
+     "w": 169.9,
+     "fs": 14.1,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.7,
+     "align": "left",
+     "text": "＋LINE｜籌備中"
+    }
+   ]
+  }
+ ],
+ "css": "/assets/css/longdong.css"
+}
