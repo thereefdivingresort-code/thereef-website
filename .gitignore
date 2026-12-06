@@ -3,3 +3,4 @@ _site/
 .DS_Store
 docs/compare/mobile/*.png
 docs/compare/mobile/*.json
+scripts/longdong/__pycache__/

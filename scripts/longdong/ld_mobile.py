@@ -23,9 +23,10 @@ D = {
     "_說明": "龍洞館手機版（≤768px）設定，由 scripts/longdong/ld_mobile.py 產生，不要手改。self＝每頁用自己的頁首頁尾。",
     "self": True,
     # 手機頁首：logo 從每頁開場底圖切；館別切換鈕手機上不放頁首，改在選單最後一行（綠島館 ⇄ 龍洞館）
-    "header": {"src": True, "logo": [40, 15, 341, 126], "hide": ["LB7YjyKrMgnzV9qs", "LBPZg1pdw04gsSRP", "LB07MYlZ2Knt038L"]},
+    "header": {"src": True, "logo": [40, 15, 341, 126]},
     "pages": {
         "ld_terms": {
+            "headHide": ["LB7YjyKrMgnzV9qs", "LBPZg1pdw04gsSRP", "LB07MYlZ2Knt038L"],
             "open": dict(legal_open(["LB5kn9qZmF9ZydQq", "LB0CBvhGFv15nSs3"], "LBDyPbp22rZwrgl2"), bg={"crop": [140, 580]}),
             "c1": {"bg": {"x": 40}, "pad": "24px 0", "gap": 12},
             "c2": {"bg": {"x": 40}, "pad": "24px 0", "gap": 12},
@@ -34,6 +35,19 @@ D = {
                 {"items": [{"ref": "LBDR98q0msb07Vh6", "fs": 20}, "LBTLprZQH2wmkp9y", "LBbRc3nbmyzN3qdg"], "cls": "card onimg", "gap": 10, "vars": "--mcard:rgba(255,255,255,.94);"}]},
             "footer": footer("LB0nYQT1PXyx6ymf", "LBg127SJxV0PWZf0", "LBmm5ywp9lRf3klN", "LBn54ZwSTbn8pXKX", "LBqqrG3hPgpQTJdB",
                              "LBSTZxNSXy0WjP17", "LB7RsNd6PCq7Vlj4", "LBwYp4cjYPR8zLPG"),
+        },
+        "ld_privacy": {
+            "headHide": ["LBgqQ2DRSdjZ3HhH", "LBsX0lk088yjJ03f", "LB5n30pfrHjqPhHn"],
+            "open": dict(legal_open(["LBMjQWhxdM5Htx2m", "LB8bPPbCPvdzv9Nm", "LBRSk6FcPWjHbDGQ"], "LBYWLFplWKGNJbh7"), bg={"none": True, "color": "#f5f3ee"}),
+            "c1": {"bg": {"none": True, "color": "#f5f3ee"}, "pad": "24px 0", "gap": 12},
+            "c2": {"bg": {"none": True, "color": "#f5f3ee"}, "pad": "24px 0", "gap": 12},
+            "c3": {"bg": {"none": True, "color": "#f5f3ee"}, "pad": "24px 0 0", "blocks": [
+                {"items": ["LBFx0LQxlY54sVvT", "LBZtYvMTQGXCZN7n", "LBNDC5R9xpYPfK6K", "LBQ9NlFD1VYBlCFS", "LB5FqMkTbbVYSLgt", "LBcVmJgbXQQLzZv9", "LBZ8Fc4fpWqMDc42", "LBqyKqw8MVSN0qgm"], "gap": 12},
+                {"band": [664, 352, 1328, 760], "img": True, "w": 330, "cls": "nudge"}]},
+            "closing": {"bg": {"none": True, "color": "#f5f3ee"}, "pad": "0 0 48px", "blocks": [
+                {"items": [{"ref": "LBZyVHpSDdyyc0VC", "fs": 20}, "LBKc7fhmkL0gfZVq", "LBh3vhntpkWzhGc5"], "cls": "card", "gap": 10}]},
+            "footer": footer("LBdX1d6BSBTZXP7c", "LBSmC8LSTzL20dbW", "LBjc3fsqrybJdjys", "LBHR7RcngMJ2WJs2", "LBhlbLTgzvdYLmrD",
+                             "LB5LmCDDhkhbGzp1", "LByFvSgC7g8wfyPr", "LBFFmH9g4LPQHWkj", band=(0, 0, 1440, 560)),
         },
     },
 }

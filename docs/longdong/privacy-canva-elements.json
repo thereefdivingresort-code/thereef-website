@@ -1,0 +1,1376 @@
+{
+ "_說明": "龍洞館設計稿 DAHcCqbH_rg（{'page': 5, 'pageId': 'PBMbxtJXtRJkmpHp'}）。2026-12-06 從 Canva 讀一次，只留產生器用得到的欄位（scripts/longdong/privacy_elements.py 產生）。",
+ "source": {
+  "design": "DAHcCqbH_rg",
+  "page": 5,
+  "pageId": "PBMbxtJXtRJkmpHp"
+ },
+ "presenter_notes": "隱私權｜預訂與聯絡表單的資料使用說明。待確認：個資受理窗口待補",
+ "design_content": {
+  "pages": [
+   {
+    "dimensions": {
+     "width": 1440,
+     "height": 3800
+    },
+    "elements": [
+     {
+      "id": "LBk10FdLNGQy5bQr",
+      "type": "shape",
+      "left": 1115.4897174528016,
+      "top": 557.839011001973,
+      "width": 212.0437534328507,
+      "height": 525.0607227861065,
+      "opacity": 1,
+      "paths": [
+       {
+        "fill": {
+         "color": {
+          "type": "solid",
+          "color": "#ffffff"
+         }
+        },
+        "cornerRounding": 18.095238095238095
+       }
+      ]
+     },
+     {
+      "id": "LBqLjyyGH1tDg3Rc",
+      "type": "shape",
+      "left": 1139.7232892736984,
+      "top": 961.7318746835932,
+      "width": 163.57660979105617,
+      "height": 8.077857273632379,
+      "opacity": 0.5,
+      "paths": [
+       {
+        "fill": {
+         "color": {
+          "type": "solid",
+          "color": "#d9d2c3"
+         }
+        },
+        "cornerRounding": 0
+       }
+      ]
+     },
+     {
+      "id": "LByPWcWvtZbtnntc",
+      "type": "shape",
+      "left": 184.51666666666665,
+      "top": 2647.984580554358,
+      "width": 1143.0168042189857,
+      "height": 171.65446706468867,
+      "opacity": 1,
+      "paths": [
+       {
+        "fill": {
+         "color": {
+          "type": "solid",
+          "color": "#ffffff"
+         }
+        },
+        "cornerRounding": 18.095238095238095
+       }
+      ]
+     },
+     {
+      "id": "LBkkkB5d05gLtPlC",
+      "type": "rect",
+      "left": 1255.8424875821643,
+      "top": 535.6249034994839,
+      "width": 94.91482296518078,
+      "height": 94.91482296518078,
+      "rotation": 0,
+      "alt": "海星（目錄卡右上）"
+     },
+     {
+      "id": "LBXvszWMZTpRkTqP",
+      "type": "rect",
+      "left": 664.9946661660074,
+      "top": 2232.086332884021,
+      "width": 662.5388047196449,
+      "height": 406.6992563157674,
+      "rotation": 0,
+      "alt": "珊瑚插圖"
+     },
+     {
+      "id": "LBMjQWhxdM5Htx2m",
+      "type": "text",
+      "left": 184.51666666666682,
+      "top": 224.62739846463612,
+      "width": 706.8125114428354,
+      "height": 20,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "PRIVACY　·　隱私權政策",
+        "formatting": {
+         "fontSize": 20.194643184081013,
+         "fontWeight": "bold",
+         "color": "#2a8a9a",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.4,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LBYWLFplWKGNJbh7",
+      "type": "text",
+      "left": 184.51666666666677,
+      "top": 265.016684832798,
+      "width": 1110.705375124456,
+      "height": 87,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "隱私權政策",
+        "formatting": {
+         "fontSize": 72.70071546269166,
+         "fontWeight": "bold",
+         "color": "#12355b",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.2,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LB8bPPbCPvdzv9Nm",
+      "type": "text",
+      "left": 184.5166666666667,
+      "top": 365.9899007532032,
+      "width": 868.3696569154837,
+      "height": 20,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "龍洞館政策草案",
+        "formatting": {
+         "fontSize": 18.175178865672915,
+         "fontWeight": "normal",
+         "color": "#7a6a55",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.4,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LBRSk6FcPWjHbDGQ",
+      "type": "text",
+      "left": 184.5166666666667,
+      "top": 416.4765087134058,
+      "width": 868.3696569154837,
+      "height": 20,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "綠芙只蒐集「提供服務所需」的資料，並妥善保管，這一頁將說明細節。",
+        "formatting": {
+         "fontSize": 22.21410750248912,
+         "fontWeight": "normal",
+         "color": "#12355b",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.7,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LBk2x0fFSGl84G1r",
+      "type": "text",
+      "left": 184.5166666666667,
+      "top": 557.839011001973,
+      "width": 868.3696569154837,
+      "height": 28.5,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "1　適用範圍",
+        "formatting": {
+         "fontSize": 24.23357182089722,
+         "fontWeight": "bold",
+         "color": "#12355b",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.4,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LBm1gC2l1WgRSSj0",
+      "type": "text",
+      "left": 184.5166666666667,
+      "top": 604.2866903253594,
+      "width": 868.3696569154837,
+      "height": 91.5,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "本政策說明潛伴有限公司（綠芙 The Reef，以下稱「綠芙」）如何蒐集、使用和保護你的個人資料。適用於本網站、線上預訂、留言表單，以及你透過電話、Email 或 LINE 官方帳號和我們聯絡時提供的資料。",
+        "formatting": {
+         "fontSize": 19.184911024876968,
+         "fontWeight": "normal",
+         "color": "#12355b",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.8,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LBGxQZPdvFpFV18L",
+      "type": "text",
+      "left": 184.5166666666667,
+      "top": 772.5080680487542,
+      "width": 868.3696569154837,
+      "height": 28.5,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "2　我們蒐集的資料",
+        "formatting": {
+         "fontSize": 24.23357182089722,
+         "fontWeight": "bold",
+         "color": "#12355b",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.4,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LB0lYq8kQggb90dj",
+      "type": "text",
+      "left": 184.5166666666667,
+      "top": 818.9557473721404,
+      "width": 868.3696569154837,
+      "height": 160,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "・預訂與聯絡：姓名、手機、Email、出生年月日、緊急聯絡人姓名與電話。\n・活動安全：PADI 健康問卷內容、潛水證照與經驗、近視度數、飲食需求。健康資料屬於個人資料保護法規定的特種資料，我們只在你勾選同意後，為了活動安全使用。\n・付款：付款由 PAYUNi 統一金流處理，我們只收到付款結果和交易編號，不會取得你的完整卡號。\n・瀏覽紀錄：Cookie、IP 位址、瀏覽器類型和瀏覽的頁面。",
+        "formatting": {
+         "fontSize": 19.184911024876968,
+         "fontWeight": "normal",
+         "color": "#12355b",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.8,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LBCNc38Lc6Nsd8D1",
+      "type": "text",
+      "left": 184.5166666666667,
+      "top": 1055.8389119214107,
+      "width": 868.3696569154837,
+      "height": 28.5,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "3　使用目的",
+        "formatting": {
+         "fontSize": 24.23357182089722,
+         "fontWeight": "bold",
+         "color": "#12355b",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.4,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LBnFmpYZd7KlGXsN",
+      "type": "text",
+      "left": 184.5166666666667,
+      "top": 1102.2865912447974,
+      "width": 868.3696569154837,
+      "height": 57,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "提供和管理你預訂的課程與潛水活動；辦理保險；申請 PADI 潛水證照；聯絡與客服；記帳；分析網站使用狀況、改善服務。",
+        "formatting": {
+         "fontSize": 19.184911024876968,
+         "fontWeight": "normal",
+         "color": "#12355b",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.8,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LBD3fpfZsvBlyv8k",
+      "type": "text",
+      "left": 184.5166666666667,
+      "top": 1236.1770755552545,
+      "width": 868.3696569154837,
+      "height": 28.5,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "4　利用期間、地區、對象與方式",
+        "formatting": {
+         "fontSize": 24.23357182089722,
+         "fontWeight": "bold",
+         "color": "#12355b",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.4,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LBfx0T3Z2MjSdMmS",
+      "type": "text",
+      "left": 184.5166666666667,
+      "top": 1282.6247548786405,
+      "width": 868.3696569154837,
+      "height": 160,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "・期間：服務提供期間，以及法律或會計規定需要保存的期間。\n・地區：中華民國境內，以及下列合作單位提供服務的地區（例如 PADI 證照系統位於國外）。\n・對象：綠芙，以及為了提供服務需要的合作單位：保險公司、PADI（證照申請）、PAYUNi 統一金流（付款）。\n・方式：以電子或紙本方式，在上述目的範圍內使用。",
+        "formatting": {
+         "fontSize": 19.184911024876968,
+         "fontWeight": "normal",
+         "color": "#12355b",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.8,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LB0jQ6B84YyRGv77",
+      "type": "text",
+      "left": 184.5166666666667,
+      "top": 1519.507919427911,
+      "width": 868.3696569154837,
+      "height": 28.5,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "5　你的權利",
+        "formatting": {
+         "fontSize": 24.23357182089722,
+         "fontWeight": "bold",
+         "color": "#12355b",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.4,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LBglWss09rNQmx0z",
+      "type": "text",
+      "left": 184.5166666666667,
+      "top": 1565.9555987512972,
+      "width": 868.3696569154837,
+      "height": 91.5,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "依個人資料保護法第 3 條，你可以向我們：查詢或請求閱覽、請求製給複製本、請求補充或更正、請求停止蒐集處理或利用、請求刪除。請用本頁的聯絡方式提出。法律規定必須保存的資料（例如交易與會計紀錄），可能無法立即刪除。",
+        "formatting": {
+         "fontSize": 19.184911024876968,
+         "fontWeight": "normal",
+         "color": "#12355b",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.8,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LBZzBdk3GbY7yZF6",
+      "type": "text",
+      "left": 184.5166666666667,
+      "top": 1734.1769764746923,
+      "width": 868.3696569154837,
+      "height": 28.5,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "6　不提供資料的影響",
+        "formatting": {
+         "fontSize": 24.23357182089722,
+         "fontWeight": "bold",
+         "color": "#12355b",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.4,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LBkw4Q6XdVKysQBs",
+      "type": "text",
+      "left": 184.5166666666667,
+      "top": 1780.6246557980787,
+      "width": 868.3696569154837,
+      "height": 57,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "你可以自由選擇是否提供資料。但缺少必要資料（例如姓名、聯絡方式、出生年月日、健康問卷）時，我們可能無法完成預訂、辦理保險或安排下水。",
+        "formatting": {
+         "fontSize": 19.184911024876968,
+         "fontWeight": "normal",
+         "color": "#12355b",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.8,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LBFx0LQxlY54sVvT",
+      "type": "text",
+      "left": 184.5166666666667,
+      "top": 1914.5151401085357,
+      "width": 868.3696569154837,
+      "height": 28.5,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "7　Cookie",
+        "formatting": {
+         "fontSize": 24.23357182089722,
+         "fontWeight": "bold",
+         "color": "#12355b",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.4,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LBZtYvMTQGXCZN7n",
+      "type": "text",
+      "left": 184.5166666666667,
+      "top": 1960.9628194319216,
+      "width": 868.3696569154837,
+      "height": 57,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "網站使用 Cookie 記住你的設定、分析流量。你可以在瀏覽器設定拒絕 Cookie，但部分功能（例如預訂流程）可能無法正常使用。",
+        "formatting": {
+         "fontSize": 19.184911024876968,
+         "fontWeight": "normal",
+         "color": "#12355b",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.8,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LBNDC5R9xpYPfK6K",
+      "type": "text",
+      "left": 184.5166666666667,
+      "top": 2094.8533037423786,
+      "width": 868.3696569154837,
+      "height": 28.5,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "8　資料安全",
+        "formatting": {
+         "fontSize": 24.23357182089722,
+         "fontWeight": "bold",
+         "color": "#12355b",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.4,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LBQ9NlFD1VYBlCFS",
+      "type": "text",
+      "left": 184.5166666666667,
+      "top": 2141.3009830657656,
+      "width": 868.3696569154837,
+      "height": 57,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "我們以合理的技術和管理方式保護你的資料，只有處理訂單的人員可以查看。付款資料由 PAYUNi 統一金流加密處理。",
+        "formatting": {
+         "fontSize": 19.184911024876968,
+         "fontWeight": "normal",
+         "color": "#12355b",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.8,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LB5FqMkTbbVYSLgt",
+      "type": "text",
+      "left": 184.5166666666667,
+      "top": 2275.191467376223,
+      "width": 868.3696569154837,
+      "height": 28.5,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "9　政策修改",
+        "formatting": {
+         "fontSize": 24.23357182089722,
+         "fontWeight": "bold",
+         "color": "#12355b",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.4,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LBcVmJgbXQQLzZv9",
+      "type": "text",
+      "left": 184.5166666666667,
+      "top": 2321.6391466996092,
+      "width": 868.3696569154837,
+      "height": 22,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "本政策更新時，會公布在本頁並標示更新日期。",
+        "formatting": {
+         "fontSize": 19.184911024876968,
+         "fontWeight": "normal",
+         "color": "#12355b",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.8,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LBZ8Fc4fpWqMDc42",
+      "type": "text",
+      "left": 184.5166666666667,
+      "top": 2421.1987375971275,
+      "width": 868.3696569154837,
+      "height": 28.5,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "10　聯絡窗口",
+        "formatting": {
+         "fontSize": 24.23357182089722,
+         "fontWeight": "bold",
+         "color": "#12355b",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.4,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LBqyKqw8MVSN0qgm",
+      "type": "text",
+      "left": 184.5166666666667,
+      "top": 2467.6464169205146,
+      "width": 868.3696569154837,
+      "height": 91.5,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "潛伴有限公司\n電話：0936-871-525　信箱：thereef.divingresort@gmail.com\n地址：新北市貢寮區和美村龍洞街 62-7 號",
+        "formatting": {
+         "fontSize": 19.184911024876968,
+         "fontWeight": "normal",
+         "color": "#12355b",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.8,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LB8NWbyYsbrtL29s",
+      "type": "text",
+      "left": 1139.7232892736986,
+      "top": 590.1504400965024,
+      "width": 171.65446706468867,
+      "height": 20,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "本頁目錄",
+        "formatting": {
+         "fontSize": 18.17517886567292,
+         "fontWeight": "bold",
+         "color": "#12355b",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.4,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LB5TNH63Slqs5pZS",
+      "type": "text",
+      "left": 1139.7232892736986,
+      "top": 630.5397264646648,
+      "width": 171.65446706468867,
+      "height": 291.6,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "1 適用範圍\n2 我們蒐集的資料\n3 使用目的\n4 利用期間與對象\n5 你的權利\n6 不提供的影響\n7 Cookie\n8 資料安全\n9 政策修改\n10 聯絡窗口",
+        "formatting": {
+         "fontSize": 16.155714547264818,
+         "fontWeight": "normal",
+         "color": "#12355b",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.9,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LB18MXWy1VlFYYpx",
+      "type": "text",
+      "left": 1139.7232892736986,
+      "top": 987.9849108228985,
+      "width": 171.65446706468867,
+      "height": 20,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "＋LINE｜籌備中",
+        "formatting": {
+         "fontSize": 16.155714547264818,
+         "fontWeight": "bold",
+         "color": "#12355b",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.7,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LBZyVHpSDdyyc0VC",
+      "type": "text",
+      "left": 224.90595303482866,
+      "top": 2686.354402604112,
+      "width": 646.2285818905924,
+      "height": 20,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "想查詢或刪除你的資料？",
+        "formatting": {
+         "fontSize": 26.25303613930532,
+         "fontWeight": "bold",
+         "color": "#12355b",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.4,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LBh3vhntpkWzhGc5",
+      "type": "text",
+      "left": 974.1272151642343,
+      "top": 2688.3738669225204,
+      "width": 313.0169693532558,
+      "height": 59,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "服務條款 →\n退款與改期政策 →",
+        "formatting": {
+         "fontSize": 19.184911024876968,
+         "fontWeight": "bold",
+         "color": "#ec6c0c",
+         "textAlign": "end",
+         "decoration": "underline",
+         "lineHeight": 1.9,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LBKc7fhmkL0gfZVq",
+      "type": "text",
+      "left": 224.9059530348286,
+      "top": 2751.4541531075965,
+      "width": 683.162726007256,
+      "height": 20,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "請",
+        "formatting": {
+         "fontSize": 18.543,
+         "fontWeight": "normal",
+         "color": "#12355b",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.4,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       },
+       {
+        "characters": "＋LINE",
+        "formatting": {
+         "fontSize": 18.543,
+         "fontWeight": "bold",
+         "color": "#ec6c0c",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.4,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       },
+       {
+        "characters": "，或寄信到 thereef.divingresort@gmail.com",
+        "formatting": {
+         "fontSize": 18.543,
+         "fontWeight": "normal",
+         "color": "#12355b",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.4,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LBTldmxBCfc3hjzb",
+      "type": "group",
+      "left": -52.9981406582267,
+      "top": 2797.2959931354617,
+      "width": 0,
+      "height": 0,
+      "children": [
+       {
+        "id": "LBqhwT4gzvryWHQP",
+        "type": "shape",
+        "left": -52.9981406582267,
+        "top": 3424.412763186883,
+        "width": 1585.7349897742429,
+        "height": 529.9965812125168,
+        "opacity": 1,
+        "paths": [
+         {
+          "fill": {
+           "color": {
+            "type": "solid",
+            "color": "#0b3051"
+           }
+          },
+          "cornerRounding": 0
+         }
+        ]
+       },
+       {
+        "id": "LBDShP13M7Kyj4yf",
+        "type": "shape",
+        "left": 78.80276085663218,
+        "top": 3494.9712021611335,
+        "width": 1316.0434288030447,
+        "height": 11.480477738859232,
+        "opacity": 0.2,
+        "paths": [
+         {
+          "fill": {
+           "color": {
+            "type": "solid",
+            "color": "#ffffff"
+           }
+          },
+          "cornerRounding": 0
+         }
+        ]
+       },
+       {
+        "id": "LBffhg8cjpJSsCZ7",
+        "type": "rect",
+        "left": -0.2660765901190416,
+        "top": 2797.2959931354617,
+        "width": 1455.6438443798493,
+        "height": 681.5129443374142,
+        "rotation": 0,
+        "alt": "龍洞岩岸藍白版畫"
+       },
+       {
+        "id": "LBdX1d6BSBTZXP7c",
+        "type": "text",
+        "left": 123.81472202550037,
+        "top": 3404.9310709608467,
+        "width": 940.031020573603,
+        "height": 59,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "準備好下水了嗎？",
+          "formatting": {
+           "fontSize": 49.34653746493864,
+           "fontWeight": "bold",
+           "color": "#efe8da",
+           "textAlign": "start",
+           "decoration": "none",
+           "lineHeight": 1.4,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LBSmC8LSTzL20dbW",
+        "type": "shape",
+        "left": 583.9407550498294,
+        "top": 3397.0090922437894,
+        "width": 258.50853065774277,
+        "height": 69.89981220933302,
+        "opacity": 1,
+        "paths": [
+         {
+          "fill": {
+           "color": {
+            "type": "solid",
+            "color": "#ec6b0c"
+           }
+          },
+          "cornerRounding": 30
+         }
+        ]
+       },
+       {
+        "id": "LBWSNTthPSm4K49h",
+        "type": "text",
+        "left": 578.2469359726927,
+        "top": 3415.018633417155,
+        "width": 258.5085306577409,
+        "height": 20,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "預訂課程",
+          "formatting": {
+           "fontSize": 22.134940532955294,
+           "fontWeight": "bold",
+           "color": "#ffffff",
+           "textAlign": "center",
+           "decoration": "none",
+           "lineHeight": 1.4,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LBjc3fsqrybJdjys",
+        "type": "shape",
+        "left": 858.3933232856862,
+        "top": 3397.0090922437885,
+        "width": 211.50697962906062,
+        "height": 69.89981220933251,
+        "opacity": 1,
+        "paths": [
+         {
+          "fill": {
+           "color": {
+            "type": "solid",
+            "color": "#0a1c2e"
+           }
+          },
+          "cornerRounding": 30,
+          "stroke": {
+           "weight": 2,
+           "color": {
+            "type": "solid",
+            "color": "#efe8da"
+           }
+          }
+         }
+        ]
+       },
+       {
+        "id": "LB8vPKQGBbTzZ2Dp",
+        "type": "text",
+        "left": 858.3933232856862,
+        "top": 3415.018633417155,
+        "width": 211.50697962906062,
+        "height": 20,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "聯絡我們",
+          "formatting": {
+           "fontSize": 22.13494053295529,
+           "fontWeight": "bold",
+           "color": "#efe8da",
+           "textAlign": "center",
+           "decoration": "none",
+           "lineHeight": 1.4,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LBHR7RcngMJ2WJs2",
+        "type": "text",
+        "left": 130.28477172075148,
+        "top": 3538.970969680165,
+        "width": 470.01551028680143,
+        "height": 20,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "The Reef 綠芙｜",
+          "formatting": {
+           "fontSize": 25.629897831677518,
+           "fontWeight": "bold",
+           "color": "#efe8da",
+           "textAlign": "start",
+           "decoration": "none",
+           "lineHeight": 1.4,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         },
+         {
+          "characters": "龍洞館",
+          "formatting": {
+           "fontSize": 25.629897831677518,
+           "fontWeight": "bold",
+           "color": "#ec6c0c",
+           "textAlign": "start",
+           "decoration": "none",
+           "lineHeight": 1.4,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LBhlbLTgzvdYLmrD",
+        "type": "text",
+        "left": 130.2847717207518,
+        "top": 3597.220813187943,
+        "width": 705.0232654302024,
+        "height": 55,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "潛伴有限公司　統一編號 83201186\nInstagram　@pioneerdiver",
+          "formatting": {
+           "fontSize": 18.55699613935692,
+           "fontWeight": "normal",
+           "color": "#efe8da",
+           "textAlign": "start",
+           "decoration": "none",
+           "lineHeight": 1.8,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LB5LmCDDhkhbGzp1",
+        "type": "text",
+        "left": 857.6939946018504,
+        "top": 3597.220813187943,
+        "width": 258.5085306577408,
+        "height": 87,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "服務條款\n隱私權政策\n退款與改期政策",
+          "formatting": {
+           "fontSize": 18.639949922488665,
+           "fontWeight": "normal",
+           "color": "#efe8da",
+           "textAlign": "start",
+           "decoration": "underline",
+           "lineHeight": 1.8,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LByFvSgC7g8wfyPr",
+        "type": "text",
+        "left": 1211.166810574753,
+        "top": 3629.8407255522975,
+        "width": 235.00775514340066,
+        "height": 54,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "Instagram\nLINE 尚未開通",
+          "formatting": {
+           "fontSize": 18.63994992248866,
+           "fontWeight": "normal",
+           "color": "#efe8da",
+           "textAlign": "start",
+           "decoration": "none",
+           "lineHeight": 1.8,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LBFFmH9g4LPQHWkj",
+        "type": "text",
+        "left": 130.28477172075148,
+        "top": 3713.3691801085224,
+        "width": 470.01551028680143,
+        "height": 20,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "© 2026 The Reef Diving",
+          "formatting": {
+           "fontSize": 13.393939891256506,
+           "fontWeight": "normal",
+           "color": "#8fa3b8",
+           "textAlign": "start",
+           "decoration": "none",
+           "lineHeight": 1.4,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "LBgMLwtgYRJtxR3J",
+      "type": "group",
+      "left": 0,
+      "top": 0,
+      "width": 0,
+      "height": 0,
+      "children": [
+       {
+        "id": "LBd8DPTSYrJRyxx8",
+        "type": "shape",
+        "left": 0,
+        "top": 0,
+        "width": 1440,
+        "height": 137.85678668236912,
+        "opacity": 1,
+        "paths": [
+         {
+          "fill": {
+           "color": {
+            "type": "solid",
+            "color": "#0b3051"
+           }
+          },
+          "cornerRounding": 0
+         }
+        ]
+       },
+       {
+        "id": "LBBpSwCRbx5fy8r2",
+        "type": "shape",
+        "left": 1195.7035602804247,
+        "top": 57.24528664374327,
+        "width": 137.85678668236903,
+        "height": 47.265184005383674,
+        "opacity": 1,
+        "paths": [
+         {
+          "fill": {
+           "color": {
+            "type": "solid",
+            "color": "#ec6b0c"
+           }
+          },
+          "cornerRounding": 24
+         }
+        ]
+       },
+       {
+        "id": "LBNmbdXq7TN25Cb0",
+        "type": "rect",
+        "left": 40.323288195641055,
+        "top": 15.149230809519231,
+        "width": 301.1554720542838,
+        "height": 111.12547391668294,
+        "rotation": 0,
+        "alt": "logo"
+       },
+       {
+        "id": "LBtcJt7JkHc5jHL9",
+        "type": "text",
+        "left": 633.0227804403316,
+        "top": 66.8646155265564,
+        "width": 557.9772195596684,
+        "height": 20,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "課程　關於　中｜EN",
+          "formatting": {
+           "fontSize": 21.885,
+           "fontWeight": "normal",
+           "color": "#ffffff",
+           "textAlign": "start",
+           "decoration": "none",
+           "lineHeight": 1.4,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LBNJS4SJxTf3q9l5",
+        "type": "text",
+        "left": 1195.7035602804247,
+        "top": 69.06158264508917,
+        "width": 137.85678668236903,
+        "height": 20,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "預訂",
+          "formatting": {
+           "fontSize": 17.724444002018874,
+           "fontWeight": "bold",
+           "color": "#ffffff",
+           "textAlign": "center",
+           "decoration": "none",
+           "lineHeight": 1.4,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "LBgmQ7vd4P8QPHzJ",
+      "type": "group",
+      "left": 880,
+      "top": 58,
+      "width": 0,
+      "height": 0,
+      "children": [
+       {
+        "id": "LBgqQ2DRSdjZ3HhH",
+        "type": "shape",
+        "left": 880,
+        "top": 58,
+        "width": 250,
+        "height": 46,
+        "opacity": 1,
+        "paths": [
+         {
+          "fill": {
+           "color": {
+            "type": "solid",
+            "color": "#0b3051"
+           }
+          },
+          "cornerRounding": 23,
+          "stroke": {
+           "weight": 2,
+           "color": {
+            "type": "solid",
+            "color": "#efe8da"
+           }
+          }
+         }
+        ]
+       },
+       {
+        "id": "LBsX0lk088yjJ03f",
+        "type": "text",
+        "left": 905.1335825850783,
+        "top": 70.3,
+        "width": 70,
+        "height": 20,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "綠島館",
+          "formatting": {
+           "fontSize": 18,
+           "fontWeight": "normal",
+           "color": "#8fa3b8",
+           "textAlign": "center",
+           "decoration": "none",
+           "lineHeight": 1.4,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LBYvYzqFvDgscC0c",
+        "type": "text",
+        "left": 990.0000000000001,
+        "top": 70.3,
+        "width": 30,
+        "height": 20,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "⇄",
+          "formatting": {
+           "fontSize": 18,
+           "fontWeight": "normal",
+           "color": "#efe8da",
+           "textAlign": "center",
+           "decoration": "none",
+           "lineHeight": 1.4,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LB5n30pfrHjqPhHn",
+        "type": "text",
+        "left": 1030.2172768352016,
+        "top": 70.3,
+        "width": 80,
+        "height": 20,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "龍洞館",
+          "formatting": {
+           "fontSize": 18,
+           "fontWeight": "bold",
+           "color": "#ffffff",
+           "textAlign": "center",
+           "decoration": "none",
+           "lineHeight": 1.4,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

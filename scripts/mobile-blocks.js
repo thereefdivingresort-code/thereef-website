@@ -76,7 +76,7 @@ module.exports = function mBlocks(s, pageKey, home, mobile, imgDir, prefix, secs
   }
   // self（龍洞館 ld_mobile.json）：每頁用自己的頁首（開場段 y < 140）、頁尾（footer 段），不從首頁拿
   const selfHF = !!mobile.self;
-  const headHide = new Set((mobile.header || {}).hide || []); // 頁首裡手機上不顯示的元素（例如館別切換鈕，手機改放選單裡）
+  const headHide = new Set([...((mobile.header || {}).hide || []), ...((((mobile.pages || {})[pageKey]) || {}).headHide || [])]); // 頁首裡手機上不顯示的元素（例如館別切換鈕，手機改放選單裡）
   const isHomeOpen = (pageKey === "home" || selfHF) && s.key === "open";
   const isHead = (e) => !headHide.has(e.key) && (e.from === "open" || (isHomeOpen && e.it.y < 140));
   const isFooter = !!footerShift || ((pageKey === "home" || selfHF) && s.key === "footer");

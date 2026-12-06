@@ -12,4 +12,5 @@
 }
 @media (max-width: 768px) {
   .hc-page-ld_terms .hc-stickywrap { background: #2699d1; } /* 目錄卡左右：接上下兩段的藍 */
+  .hc-page-ld_privacy .hc-stickywrap, .hc-page-ld_refund .hc-stickywrap { background: #f5f3ee; }
 }

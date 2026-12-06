@@ -84,4 +84,48 @@ def _terms():
     }
 
 
-LD_PAGES = {"ld_terms": _terms()}
+def _privacy():
+    pairs, ov = head_footer("LBtcJt7JkHc5jHL9", ("LBBpSwCRbx5fy8r2", "LBNJS4SJxTf3q9l5"), ("LBgqQ2DRSdjZ3HhH", "LBsX0lk088yjJ03f"),
+                            {"book": ("LBSmC8LSTzL20dbW", "LBWSNTthPSm4K49h"), "contact": ("LBjc3fsqrybJdjys", "LB8vPKQGBbTzZ2Dp"),
+                             "legal": "LB5LmCDDhkhbGzp1", "social": ("LByFvSgC7g8wfyPr", "LINE 尚未開通")})
+    N = "#12355b"
+    ov.update({
+        "LB5TNH63Slqs5pZS": {"lh": 1.9 / 0.9, "spans": toc_spans(["1 適用範圍", "2 我們蒐集的資料", "3 使用目的", "4 利用期間與對象", "5 你的權利",
+                                                               "6 不提供的影響", "7 Cookie", "8 資料安全", "9 政策修改", "10 聯絡窗口"], N)},
+        "LBh3vhntpkWzhGc5": {"spans": [{"t": "服務條款 →", "c": "#ec6c0c", "href": LD + "/terms/"}, {"t": "\n", "c": "#ec6c0c"},
+                                       {"t": "退款與改期政策 →", "c": "#ec6c0c", "href": LD + "/refund/"}]},
+        "LBKc7fhmkL0gfZVq": {"spans": [{"t": "請", "c": N}, {"t": "＋LINE", "c": "#ec6c0c", "fw": 700, "href": LINE, "newTab": True},
+                                       {"t": "，或寄信到 ", "c": N}, {"t": "thereef.divingresort@gmail.com", "c": N, "href": MAIL}]},
+        "LBqyKqw8MVSN0qgm": {"spans": [{"t": "潛伴有限公司\n電話：", "c": N}, {"t": "0936-871-525", "c": N, "href": "tel:+886936871525"}, {"t": "　信箱：", "c": N},
+                                       {"t": "thereef.divingresort@gmail.com", "c": N, "href": MAIL}, {"t": "\n地址：新北市貢寮區和美村龍洞街 62-7 號", "c": N}]},
+    })
+    return {
+        "canva": "longdong/privacy-canva-elements.json",
+        "title": "隱私權政策｜龍洞館",
+        "active": None,
+        "homeUrl": LD + "/",
+        "css": "/assets/css/longdong.css",
+        "buttonIds": True,
+        "textScale": 0.9,
+        "sections": [
+            ("open", "開場", 0, 520),
+            ("c1", "第 1–3 條", 520, 1210),
+            ("c2", "第 4–6 條", 1210, 1880),
+            ("c3", "第 7–10 條", 1880, 2640),
+            ("closing", "想查詢或刪除你的資料？", 2640, 2840),
+            ("footer", "頁尾", 2840, 3800),
+        ],
+        "anchors": {f"t{i + 1}": round(y - 40) for i, y in enumerate([557.8, 772.5, 1055.8, 1236.2, 1519.5, 1734.2, 1914.5, 2094.9, 2275.2, 2421.2])},
+        "pairs": pairs + [("LBgqQ2DRSdjZ3HhH", "LBYvYzqFvDgscC0c", "/")],
+        "autoLinks": LD_LEGAL_LINKS,
+        "sticky": [{
+            "id": "toc", "label": "本頁目錄", "box": "LBk10FdLNGQy5bQr", "lines": ["LBqLjyyGH1tDg3Rc"],
+            "imgs": [{"id": "LBkkkB5d05gLtPlC", "file": "privacy_star", "alt": "", "box": [1255, 535, 96, 96]}],
+            "members": ["LB8NWbyYsbrtL29s", "LB5TNH63Slqs5pZS", "LB18MXWy1VlFYYpx"],
+            "until": 2215, "top": 79,
+        }],
+        "overrides": ov,
+    }
+
+
+LD_PAGES = {"ld_terms": _terms(), "ld_privacy": _privacy()}

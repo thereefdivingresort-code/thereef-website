@@ -1,0 +1,950 @@
+{
+ "_說明": "隱私權政策｜龍洞館頁（電腦版 1440 寬）每段的文字、按鈕座標，由 scripts/build-canvas-data.py 從 Canva 產生（設定在 scripts/canvas_pages.py）。座標單位＝px，以 1440 寬為準。頁首、頁尾用首頁（home.json）的元素。",
+ "width": 1440,
+ "height": 3800,
+ "imgDir": "ld_privacy",
+ "active": null,
+ "sections": [
+  {
+   "key": "open",
+   "name": "開場",
+   "top": 0,
+   "height": 520,
+   "img": "ld_privacy_s_open.webp",
+   "items": [
+    {
+     "kind": "text",
+     "id": "LBMjQWhxdM5Htx2m",
+     "x": 184.5,
+     "y": 222.8,
+     "w": 710.8,
+     "fs": 18.2,
+     "fw": 700,
+     "color": "#2a8a9a",
+     "lh": 1.4,
+     "align": "left",
+     "text": "PRIVACY　·　隱私權政策"
+    },
+    {
+     "kind": "text",
+     "id": "LBYWLFplWKGNJbh7",
+     "x": 184.5,
+     "y": 265.0,
+     "w": 1114.7,
+     "fs": 65.4,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.2,
+     "align": "left",
+     "text": "隱私權政策"
+    },
+    {
+     "kind": "text",
+     "id": "LB8bPPbCPvdzv9Nm",
+     "x": 184.5,
+     "y": 364.4,
+     "w": 872.4,
+     "fs": 16.4,
+     "fw": 400,
+     "color": "#7a6a55",
+     "lh": 1.4,
+     "align": "left",
+     "text": "龍洞館政策草案"
+    },
+    {
+     "kind": "text",
+     "id": "LBRSk6FcPWjHbDGQ",
+     "x": 184.5,
+     "y": 411.5,
+     "w": 872.4,
+     "fs": 20.0,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.7,
+     "align": "left",
+     "text": "綠芙只蒐集「提供服務所需」的資料，並妥善保管，這一頁將說明細節。"
+    },
+    {
+     "kind": "button",
+     "x": 1195.7,
+     "y": 57.2,
+     "w": 137.9,
+     "h": 47.3,
+     "radius": 24,
+     "bg": "#ec6b0c",
+     "label": "預訂",
+     "fs": 16.0,
+     "fw": 700,
+     "color": "#ffffff",
+     "href": "/longdong/booking/",
+     "id": "LBBpSwCRbx5fy8r2"
+    },
+    {
+     "kind": "text",
+     "id": "LBtcJt7JkHc5jHL9",
+     "x": 633.0,
+     "y": 64.9,
+     "w": 562.0,
+     "fs": 19.7,
+     "fw": 400,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "left",
+     "text": "課程　關於　中｜EN",
+     "links": [
+      [
+       "課程",
+       "/longdong/courses/"
+      ],
+      [
+       "　",
+       null
+      ],
+      [
+       "關於",
+       "/longdong/about/"
+      ],
+      [
+       "　",
+       null
+      ],
+      [
+       "中｜",
+       null
+      ],
+      [
+       "EN",
+       null
+      ],
+      [
+       "綠島館 ⇄ 龍洞館",
+       "/",
+       "switch"
+      ]
+     ]
+    },
+    {
+     "kind": "button",
+     "x": 880,
+     "y": 58,
+     "w": 250,
+     "h": 46,
+     "radius": 23,
+     "bg": "#0b3051",
+     "label": "⇄",
+     "fs": 16.2,
+     "fw": 700,
+     "color": "#efe8da",
+     "href": "/",
+     "bw": 2,
+     "bc": "#efe8da",
+     "id": "LBgqQ2DRSdjZ3HhH"
+    },
+    {
+     "kind": "text",
+     "id": "LBsX0lk088yjJ03f",
+     "x": 905.1,
+     "y": 68.7,
+     "w": 74,
+     "fs": 16.2,
+     "fw": 400,
+     "color": "#8fa3b8",
+     "lh": 1.4,
+     "align": "center",
+     "spans": [
+      {
+       "t": "綠島館",
+       "c": "#8fa3b8",
+       "href": "/"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LB5n30pfrHjqPhHn",
+     "x": 1030.2,
+     "y": 68.7,
+     "w": 84,
+     "fs": 16.2,
+     "fw": 700,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "center",
+     "text": "龍洞館"
+    }
+   ]
+  },
+  {
+   "key": "c1",
+   "name": "第 1–3 條",
+   "top": 520,
+   "height": 690,
+   "img": "ld_privacy_s_c1.webp",
+   "items": [
+    {
+     "kind": "text",
+     "id": "LBk2x0fFSGl84G1r",
+     "x": 184.5,
+     "y": 35.7,
+     "w": 872.4,
+     "fs": 21.8,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "1　適用範圍"
+    },
+    {
+     "kind": "text",
+     "id": "LBm1gC2l1WgRSSj0",
+     "x": 184.5,
+     "y": 79.1,
+     "w": 872.4,
+     "fs": 17.3,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.8,
+     "align": "left",
+     "text": "本政策說明潛伴有限公司（綠芙 The Reef，以下稱「綠芙」）如何蒐集、使用和保護你的個人資料。適用於本網站、線上預訂、留言表單，以及你透過電話、Email 或 LINE 官方帳號和我們聯絡時提供的資料。"
+    },
+    {
+     "kind": "text",
+     "id": "LBGxQZPdvFpFV18L",
+     "x": 184.5,
+     "y": 250.3,
+     "w": 872.4,
+     "fs": 21.8,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "2　我們蒐集的資料"
+    },
+    {
+     "kind": "text",
+     "id": "LB0lYq8kQggb90dj",
+     "x": 184.5,
+     "y": 293.8,
+     "w": 872.4,
+     "fs": 17.3,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.8,
+     "align": "left",
+     "text": "・預訂與聯絡：姓名、手機、Email、出生年月日、緊急聯絡人姓名與電話。\n・活動安全：PADI 健康問卷內容、潛水證照與經驗、近視度數、飲食需求。健康資料屬於個人資料保護法規定的特種資料，我們只在你勾選同意後，為了活動安全使用。\n・付款：付款由 PAYUNi 統一金流處理，我們只收到付款結果和交易編號，不會取得你的完整卡號。\n・瀏覽紀錄：Cookie、IP 位址、瀏覽器類型和瀏覽的頁面。"
+    },
+    {
+     "kind": "text",
+     "id": "LBCNc38Lc6Nsd8D1",
+     "x": 184.5,
+     "y": 533.7,
+     "w": 872.4,
+     "fs": 21.8,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "3　使用目的"
+    },
+    {
+     "kind": "text",
+     "id": "LBnFmpYZd7KlGXsN",
+     "x": 184.5,
+     "y": 577.1,
+     "w": 872.4,
+     "fs": 17.3,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.8,
+     "align": "left",
+     "text": "提供和管理你預訂的課程與潛水活動；辦理保險；申請 PADI 潛水證照；聯絡與客服；記帳；分析網站使用狀況、改善服務。"
+    }
+   ]
+  },
+  {
+   "key": "c2",
+   "name": "第 4–6 條",
+   "top": 1210,
+   "height": 670,
+   "img": "ld_privacy_s_c2.webp",
+   "items": [
+    {
+     "kind": "text",
+     "id": "LBD3fpfZsvBlyv8k",
+     "x": 184.5,
+     "y": 24.0,
+     "w": 872.4,
+     "fs": 21.8,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "4　利用期間、地區、對象與方式"
+    },
+    {
+     "kind": "text",
+     "id": "LBfx0T3Z2MjSdMmS",
+     "x": 184.5,
+     "y": 67.4,
+     "w": 872.4,
+     "fs": 17.3,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.8,
+     "align": "left",
+     "text": "・期間：服務提供期間，以及法律或會計規定需要保存的期間。\n・地區：中華民國境內，以及下列合作單位提供服務的地區（例如 PADI 證照系統位於國外）。\n・對象：綠芙，以及為了提供服務需要的合作單位：保險公司、PADI（證照申請）、PAYUNi 統一金流（付款）。\n・方式：以電子或紙本方式，在上述目的範圍內使用。"
+    },
+    {
+     "kind": "text",
+     "id": "LB0jQ6B84YyRGv77",
+     "x": 184.5,
+     "y": 307.3,
+     "w": 872.4,
+     "fs": 21.8,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "5　你的權利"
+    },
+    {
+     "kind": "text",
+     "id": "LBglWss09rNQmx0z",
+     "x": 184.5,
+     "y": 350.8,
+     "w": 872.4,
+     "fs": 17.3,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.8,
+     "align": "left",
+     "text": "依個人資料保護法第 3 條，你可以向我們：查詢或請求閱覽、請求製給複製本、請求補充或更正、請求停止蒐集處理或利用、請求刪除。請用本頁的聯絡方式提出。法律規定必須保存的資料（例如交易與會計紀錄），可能無法立即刪除。"
+    },
+    {
+     "kind": "text",
+     "id": "LBZzBdk3GbY7yZF6",
+     "x": 184.5,
+     "y": 522.0,
+     "w": 872.4,
+     "fs": 21.8,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "6　不提供資料的影響"
+    },
+    {
+     "kind": "text",
+     "id": "LBkw4Q6XdVKysQBs",
+     "x": 184.5,
+     "y": 565.4,
+     "w": 872.4,
+     "fs": 17.3,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.8,
+     "align": "left",
+     "text": "你可以自由選擇是否提供資料。但缺少必要資料（例如姓名、聯絡方式、出生年月日、健康問卷）時，我們可能無法完成預訂、辦理保險或安排下水。"
+    }
+   ]
+  },
+  {
+   "key": "c3",
+   "name": "第 7–10 條",
+   "top": 1880,
+   "height": 760,
+   "img": "ld_privacy_s_c3.webp",
+   "items": [
+    {
+     "kind": "text",
+     "id": "LBFx0LQxlY54sVvT",
+     "x": 184.5,
+     "y": 32.3,
+     "w": 872.4,
+     "fs": 21.8,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "7　Cookie"
+    },
+    {
+     "kind": "text",
+     "id": "LBZtYvMTQGXCZN7n",
+     "x": 184.5,
+     "y": 75.8,
+     "w": 872.4,
+     "fs": 17.3,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.8,
+     "align": "left",
+     "text": "網站使用 Cookie 記住你的設定、分析流量。你可以在瀏覽器設定拒絕 Cookie，但部分功能（例如預訂流程）可能無法正常使用。"
+    },
+    {
+     "kind": "text",
+     "id": "LBNDC5R9xpYPfK6K",
+     "x": 184.5,
+     "y": 212.7,
+     "w": 872.4,
+     "fs": 21.8,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "8　資料安全"
+    },
+    {
+     "kind": "text",
+     "id": "LBQ9NlFD1VYBlCFS",
+     "x": 184.5,
+     "y": 256.1,
+     "w": 872.4,
+     "fs": 17.3,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.8,
+     "align": "left",
+     "text": "我們以合理的技術和管理方式保護你的資料，只有處理訂單的人員可以查看。付款資料由 PAYUNi 統一金流加密處理。"
+    },
+    {
+     "kind": "text",
+     "id": "LB5FqMkTbbVYSLgt",
+     "x": 184.5,
+     "y": 393.0,
+     "w": 872.4,
+     "fs": 21.8,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "9　政策修改"
+    },
+    {
+     "kind": "text",
+     "id": "LBcVmJgbXQQLzZv9",
+     "x": 184.5,
+     "y": 436.5,
+     "w": 872.4,
+     "fs": 17.3,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.8,
+     "align": "left",
+     "text": "本政策更新時，會公布在本頁並標示更新日期。"
+    },
+    {
+     "kind": "text",
+     "id": "LBZ8Fc4fpWqMDc42",
+     "x": 184.5,
+     "y": 539.0,
+     "w": 872.4,
+     "fs": 21.8,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "10　聯絡窗口"
+    },
+    {
+     "kind": "text",
+     "id": "LBqyKqw8MVSN0qgm",
+     "x": 184.5,
+     "y": 582.5,
+     "w": 872.4,
+     "fs": 17.3,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.8,
+     "align": "left",
+     "spans": [
+      {
+       "t": "潛伴有限公司\n電話：",
+       "c": "#12355b"
+      },
+      {
+       "t": "0936-871-525",
+       "c": "#12355b",
+       "href": "tel:+886936871525"
+      },
+      {
+       "t": "　信箱：",
+       "c": "#12355b"
+      },
+      {
+       "t": "thereef.divingresort@gmail.com",
+       "c": "#12355b",
+       "href": "mailto:thereef.divingresort@gmail.com"
+      },
+      {
+       "t": "\n地址：新北市貢寮區和美村龍洞街 62-7 號",
+       "c": "#12355b"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "closing",
+   "name": "想查詢或刪除你的資料？",
+   "top": 2640,
+   "height": 200,
+   "img": "ld_privacy_s_closing.webp",
+   "items": [
+    {
+     "kind": "text",
+     "id": "LBZyVHpSDdyyc0VC",
+     "x": 224.9,
+     "y": 44.0,
+     "w": 650.2,
+     "fs": 23.6,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "想查詢或刪除你的資料？"
+    },
+    {
+     "kind": "text",
+     "id": "LBh3vhntpkWzhGc5",
+     "x": 974.1,
+     "y": 42.3,
+     "w": 317.0,
+     "fs": 17.3,
+     "fw": 700,
+     "color": "#ec6c0c",
+     "lh": 1.9,
+     "align": "right",
+     "ul": true,
+     "spans": [
+      {
+       "t": "服務條款 →",
+       "c": "#ec6c0c",
+       "href": "/longdong/terms/"
+      },
+      {
+       "t": "\n",
+       "c": "#ec6c0c"
+      },
+      {
+       "t": "退款與改期政策 →",
+       "c": "#ec6c0c",
+       "href": "/longdong/refund/"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LBKc7fhmkL0gfZVq",
+     "x": 224.9,
+     "y": 109.8,
+     "w": 687.2,
+     "fs": 16.7,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "spans": [
+      {
+       "t": "請",
+       "c": "#12355b"
+      },
+      {
+       "t": "＋LINE",
+       "c": "#ec6c0c",
+       "fw": 700,
+       "href": "https://line.me/R/ti/p/@011adpiv",
+       "newTab": true
+      },
+      {
+       "t": "，或寄信到 ",
+       "c": "#12355b"
+      },
+      {
+       "t": "thereef.divingresort@gmail.com",
+       "c": "#12355b",
+       "href": "mailto:thereef.divingresort@gmail.com"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "footer",
+   "name": "頁尾",
+   "top": 2840,
+   "height": 960,
+   "img": "ld_privacy_s_footer.webp",
+   "items": [
+    {
+     "kind": "text",
+     "id": "LBdX1d6BSBTZXP7c",
+     "x": 123.8,
+     "y": 560.5,
+     "w": 944.0,
+     "fs": 44.4,
+     "fw": 700,
+     "color": "#efe8da",
+     "lh": 1.4,
+     "align": "left",
+     "text": "準備好下水了嗎？"
+    },
+    {
+     "kind": "button",
+     "x": 583.9,
+     "y": 557.0,
+     "w": 258.5,
+     "h": 69.9,
+     "radius": 30,
+     "bg": "#ec6b0c",
+     "label": "預訂課程",
+     "fs": 19.9,
+     "fw": 700,
+     "color": "#ffffff",
+     "href": "/longdong/booking/",
+     "id": "LBSmC8LSTzL20dbW"
+    },
+    {
+     "kind": "button",
+     "x": 858.4,
+     "y": 557.0,
+     "w": 211.5,
+     "h": 69.9,
+     "radius": 30,
+     "bg": "#0a1c2e",
+     "label": "聯絡我們",
+     "fs": 19.9,
+     "fw": 700,
+     "color": "#efe8da",
+     "href": "/longdong/about/#contact",
+     "bw": 2,
+     "bc": "#efe8da",
+     "id": "LBjc3fsqrybJdjys"
+    },
+    {
+     "kind": "text",
+     "id": "LBHR7RcngMJ2WJs2",
+     "x": 130.3,
+     "y": 696.7,
+     "w": 474.0,
+     "fs": 23.1,
+     "fw": 700,
+     "color": "#efe8da",
+     "lh": 1.4,
+     "align": "left",
+     "spans": [
+      {
+       "t": "The Reef 綠芙｜",
+       "c": "#efe8da"
+      },
+      {
+       "t": "龍洞館",
+       "c": "#ec6c0c"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LBhlbLTgzvdYLmrD",
+     "x": 130.3,
+     "y": 752.2,
+     "w": 709.0,
+     "fs": 16.7,
+     "fw": 400,
+     "color": "#efe8da",
+     "lh": 1.8,
+     "align": "left",
+     "text": "潛伴有限公司　統一編號 83201186\nInstagram　@pioneerdiver"
+    },
+    {
+     "kind": "text",
+     "id": "LB5LmCDDhkhbGzp1",
+     "x": 857.7,
+     "y": 752.2,
+     "w": 262.5,
+     "fs": 16.8,
+     "fw": 400,
+     "color": "#efe8da",
+     "lh": 1.8,
+     "align": "left",
+     "ul": true,
+     "spans": [
+      {
+       "t": "服務條款",
+       "c": "#efe8da",
+       "href": "/longdong/terms/"
+      },
+      {
+       "t": "\n",
+       "c": "#efe8da"
+      },
+      {
+       "t": "隱私權政策",
+       "c": "#efe8da",
+       "href": "/longdong/privacy/"
+      },
+      {
+       "t": "\n",
+       "c": "#efe8da"
+      },
+      {
+       "t": "退款與改期政策",
+       "c": "#efe8da",
+       "href": "/longdong/refund/"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LByFvSgC7g8wfyPr",
+     "x": 1211.2,
+     "y": 784.8,
+     "w": 239.0,
+     "fs": 16.8,
+     "fw": 400,
+     "color": "#efe8da",
+     "lh": 1.8,
+     "align": "left",
+     "spans": [
+      {
+       "t": "Instagram",
+       "c": "#efe8da",
+       "href": "https://www.instagram.com/pioneerdiver/",
+       "newTab": true
+      },
+      {
+       "t": "\nLINE 尚未開通",
+       "c": "#efe8da"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LBFFmH9g4LPQHWkj",
+     "x": 130.3,
+     "y": 872.2,
+     "w": 474.0,
+     "fs": 12.1,
+     "fw": 400,
+     "color": "#8fa3b8",
+     "lh": 1.4,
+     "align": "left",
+     "text": "© 2026 The Reef Diving"
+    }
+   ]
+  }
+ ],
+ "homeUrl": "/longdong/",
+ "anchors": [
+  {
+   "id": "t1",
+   "y": 518
+  },
+  {
+   "id": "t2",
+   "y": 732
+  },
+  {
+   "id": "t3",
+   "y": 1016
+  },
+  {
+   "id": "t4",
+   "y": 1196
+  },
+  {
+   "id": "t5",
+   "y": 1480
+  },
+  {
+   "id": "t6",
+   "y": 1694
+  },
+  {
+   "id": "t7",
+   "y": 1874
+  },
+  {
+   "id": "t8",
+   "y": 2055
+  },
+  {
+   "id": "t9",
+   "y": 2235
+  },
+  {
+   "id": "t10",
+   "y": 2381
+  }
+ ],
+ "stickies": [
+  {
+   "id": "toc",
+   "label": "本頁目錄",
+   "x": 1115.5,
+   "y": 535,
+   "w": 235.5,
+   "h": 547.9,
+   "until": 2215,
+   "top": 79,
+   "card": {
+    "x": 0.0,
+    "y": 22.8,
+    "w": 212.0,
+    "h": 525.1,
+    "radius": 18.1,
+    "bg": "#ffffff",
+    "op": 1
+   },
+   "lines": [
+    {
+     "x": 24.2,
+     "y": 426.7,
+     "w": 163.6,
+     "h": 8.1,
+     "bg": "#d9d2c3",
+     "op": 0.5
+    }
+   ],
+   "imgs": [
+    {
+     "file": "privacy_star",
+     "alt": "",
+     "x": 139.5,
+     "y": 0,
+     "w": 96,
+     "h": 96
+    }
+   ],
+   "items": [
+    {
+     "kind": "text",
+     "id": "LB8NWbyYsbrtL29s",
+     "x": 24.2,
+     "y": 53.5,
+     "w": 175.7,
+     "fs": 16.4,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "本頁目錄"
+    },
+    {
+     "kind": "text",
+     "id": "LB5TNH63Slqs5pZS",
+     "x": 24.2,
+     "y": 90.5,
+     "w": 175.7,
+     "fs": 14.5,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 2.111111111111111,
+     "align": "left",
+     "spans": [
+      {
+       "t": "1 適用範圍",
+       "c": "#12355b",
+       "href": "#t1"
+      },
+      {
+       "t": "\n",
+       "c": "#12355b"
+      },
+      {
+       "t": "2 我們蒐集的資料",
+       "c": "#12355b",
+       "href": "#t2"
+      },
+      {
+       "t": "\n",
+       "c": "#12355b"
+      },
+      {
+       "t": "3 使用目的",
+       "c": "#12355b",
+       "href": "#t3"
+      },
+      {
+       "t": "\n",
+       "c": "#12355b"
+      },
+      {
+       "t": "4 利用期間與對象",
+       "c": "#12355b",
+       "href": "#t4"
+      },
+      {
+       "t": "\n",
+       "c": "#12355b"
+      },
+      {
+       "t": "5 你的權利",
+       "c": "#12355b",
+       "href": "#t5"
+      },
+      {
+       "t": "\n",
+       "c": "#12355b"
+      },
+      {
+       "t": "6 不提供的影響",
+       "c": "#12355b",
+       "href": "#t6"
+      },
+      {
+       "t": "\n",
+       "c": "#12355b"
+      },
+      {
+       "t": "7 Cookie",
+       "c": "#12355b",
+       "href": "#t7"
+      },
+      {
+       "t": "\n",
+       "c": "#12355b"
+      },
+      {
+       "t": "8 資料安全",
+       "c": "#12355b",
+       "href": "#t8"
+      },
+      {
+       "t": "\n",
+       "c": "#12355b"
+      },
+      {
+       "t": "9 政策修改",
+       "c": "#12355b",
+       "href": "#t9"
+      },
+      {
+       "t": "\n",
+       "c": "#12355b"
+      },
+      {
+       "t": "10 聯絡窗口",
+       "c": "#12355b",
+       "href": "#t10"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LB18MXWy1VlFYYpx",
+     "x": 24.2,
+     "y": 449.3,
+     "w": 175.7,
+     "fs": 14.5,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.7,
+     "align": "left",
+     "text": "＋LINE｜籌備中"
+    }
+   ]
+  }
+ ],
+ "css": "/assets/css/longdong.css"
+}

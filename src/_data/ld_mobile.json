@@ -8,15 +8,15 @@
    15,
    341,
    126
-  ],
-  "hide": [
-   "LB7YjyKrMgnzV9qs",
-   "LBPZg1pdw04gsSRP",
-   "LB07MYlZ2Knt038L"
   ]
  },
  "pages": {
   "ld_terms": {
+   "headHide": [
+    "LB7YjyKrMgnzV9qs",
+    "LBPZg1pdw04gsSRP",
+    "LB07MYlZ2Knt038L"
+   ],
    "open": {
     "pad": "0 0 24px",
     "blocks": [
@@ -137,6 +137,166 @@
       "items": [
        {
         "ref": "LBwYp4cjYPR8zLPG",
+        "fs": 14
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "ld_privacy": {
+   "headHide": [
+    "LBgqQ2DRSdjZ3HhH",
+    "LBsX0lk088yjJ03f",
+    "LB5n30pfrHjqPhHn"
+   ],
+   "open": {
+    "pad": "0 0 24px",
+    "blocks": [
+     {
+      "items": [
+       "LBMjQWhxdM5Htx2m",
+       {
+        "ref": "LBYWLFplWKGNJbh7",
+        "fs": 36
+       },
+       "LB8bPPbCPvdzv9Nm",
+       "LBRSk6FcPWjHbDGQ"
+      ],
+      "pad": "36px 22px 0",
+      "gap": 10
+     }
+    ],
+    "bg": {
+     "none": true,
+     "color": "#f5f3ee"
+    }
+   },
+   "c1": {
+    "bg": {
+     "none": true,
+     "color": "#f5f3ee"
+    },
+    "pad": "24px 0",
+    "gap": 12
+   },
+   "c2": {
+    "bg": {
+     "none": true,
+     "color": "#f5f3ee"
+    },
+    "pad": "24px 0",
+    "gap": 12
+   },
+   "c3": {
+    "bg": {
+     "none": true,
+     "color": "#f5f3ee"
+    },
+    "pad": "24px 0 0",
+    "blocks": [
+     {
+      "items": [
+       "LBFx0LQxlY54sVvT",
+       "LBZtYvMTQGXCZN7n",
+       "LBNDC5R9xpYPfK6K",
+       "LBQ9NlFD1VYBlCFS",
+       "LB5FqMkTbbVYSLgt",
+       "LBcVmJgbXQQLzZv9",
+       "LBZ8Fc4fpWqMDc42",
+       "LBqyKqw8MVSN0qgm"
+      ],
+      "gap": 12
+     },
+     {
+      "band": [
+       664,
+       352,
+       1328,
+       760
+      ],
+      "img": true,
+      "w": 330,
+      "cls": "nudge"
+     }
+    ]
+   },
+   "closing": {
+    "bg": {
+     "none": true,
+     "color": "#f5f3ee"
+    },
+    "pad": "0 0 48px",
+    "blocks": [
+     {
+      "items": [
+       {
+        "ref": "LBZyVHpSDdyyc0VC",
+        "fs": 20
+       },
+       "LBKc7fhmkL0gfZVq",
+       "LBh3vhntpkWzhGc5"
+      ],
+      "cls": "card",
+      "gap": 10
+     }
+    ]
+   },
+   "footer": {
+    "bg": {
+     "none": true,
+     "color": "#0b3051"
+    },
+    "pad": "0 0 40px",
+    "blocks": [
+     {
+      "band": [
+       0,
+       0,
+       1440,
+       560
+      ],
+      "fish": false,
+      "img": true
+     },
+     {
+      "items": [
+       {
+        "ref": "LBdX1d6BSBTZXP7c",
+        "fs": 28
+       }
+      ],
+      "pad": "4px 22px 0"
+     },
+     {
+      "items": [
+       "LBSmC8LSTzL20dbW",
+       "LBjc3fsqrybJdjys"
+      ],
+      "cls": "btns"
+     },
+     {
+      "items": [
+       {
+        "ref": "LBHR7RcngMJ2WJs2",
+        "fs": 19
+       },
+       "LBhlbLTgzvdYLmrD"
+      ],
+      "cls": "rule",
+      "gap": 10
+     },
+     {
+      "items": [
+       "LB5LmCDDhkhbGzp1",
+       "LByFvSgC7g8wfyPr"
+      ],
+      "cls": "row top"
+     },
+     {
+      "items": [
+       {
+        "ref": "LBFFmH9g4LPQHWkj",
         "fs": 14
        }
       ]
