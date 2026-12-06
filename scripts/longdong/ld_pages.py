@@ -5,6 +5,7 @@ LD_LEGAL_LINKS = {"〈服務條款〉": LD + "/terms/", "〈隱私權政策〉":
 LINE = "https://line.me/R/ti/p/@011adpiv"
 MAIL = "mailto:thereef.divingresort@gmail.com"
 IG = "https://www.instagram.com/pioneerdiver/"
+MAP = "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%8C%97%E5%B8%82%E8%B2%A2%E5%AF%AE%E5%8D%80%E5%92%8C%E7%BE%8E%E6%9D%91%E9%BE%8D%E6%B4%9E%E8%A1%9762-7%E8%99%9F"
 
 
 def toc_spans(lines, color):
@@ -172,4 +173,84 @@ def _refund():
     }
 
 
-LD_PAGES = {"ld_terms": _terms(), "ld_privacy": _privacy(), "ld_refund": _refund()}
+def _about():
+    pairs, ov = head_footer("LB2hHtQBxddkKcfS", ("LBCvnzXrT4p9D6hl", "LBcSRN08ZKpPZHBd"), ("LBjb2LpTnDKkRtns", "LBW9lRVlfBTMfpVL"),
+                            {"book": ("LBzpssyvvCpJnyN2", "LBNRB7PV8cNMzFyX"), "contact": ("LBjxTM7zTKF3ntN4", "LBQCFQgk9K7vLwSg"),
+                             "legal": "LBzDDlrgJRvbDV06", "social": ("LB8tQ0lCdNCmg4jx", "LINE 尚未開通")})
+    N, O = "#12355b", "#ec6c0c"
+    ov.update({
+        # 三欄連結
+        "LB1S56djqfVDVq1s": {"href": "#access"},
+        "LBTxQK6n243Bg8b1": {"href": LD + "/courses/"},
+        "LBlC8FflrSWSBMMK": {"href": LD + "/courses/#plans"},
+        # 「＋LINE」大標：可以點（12/07 Ambre：LINE 全部統一成可以點）
+        "LBFFRz9rTRkD8Bnh": {"spans": [{"t": "＋LINE", "c": N, "href": LINE, "newTab": True}]},
+        "LBvLYlBjLxcsn20J": {"spans": [{"t": "電話｜", "c": N}, {"t": "0936-871-525", "c": N, "href": "tel:+886936871525"},
+                                       {"t": "\n信箱｜", "c": N}, {"t": "thereef.divingresort@gmail.com", "c": N, "href": MAIL},
+                                       {"t": "\nLINE 官方帳號｜", "c": N}, {"t": "@011adpiv", "c": N, "href": LINE, "newTab": True},
+                                       {"t": "\n客服時間｜9:00–18:00\n綠芙登記地址｜台東縣綠島鄉公館村柴口 172 號之 2", "c": N}]},
+        # Google 地圖：龍洞館地址；公車時刻表：開首頁的公車時刻表視窗（/longdong/#bus）
+        "LB4kmtqNfW9GCtjj": {"spans": [{"t": "在 Google 地圖開啟 →", "c": O, "href": MAP, "newTab": True, "ul": True}, {"t": "　　", "c": O},
+                                       {"t": "查看公車時刻表 →", "c": O, "href": LD + "/#bus", "ul": True}]},
+        "LBmtSX0gzC0MwkJK": {"text": "留言給我們 or KEN"},
+        # KEN 條列：最後一行照 Canva 換行（同綠島館）
+        "LBsBjfLDLS4xKdG9": {"text": "從小在關島長大\n在菲律賓及澳洲長期教學\n\n中英台語多聲道\n30年以上的潛水教學資歷\n水下兇巴巴只是怕你會危險\n水上不正經基本是他的常態\n想去世界各地的潛點問他沒錯\n他是活字典。"},
+        "LB6Dhd125hKlWVjf": {"spans": [{"t": "我已閱讀並同意", "c": N}, {"t": "〈隱私權政策〉", "c": N, "href": LD + "/privacy/", "newTab": True},
+                                       {"t": "，同意綠芙用這些資料回覆我。", "c": N}]},
+    })
+    return {
+        "canva": "longdong/about-canva-elements.json",
+        "title": "關於與聯絡｜龍洞館",
+        "active": LD + "/about/",
+        "homeUrl": LD + "/",
+        "css": "/assets/css/longdong.css",
+        "buttonIds": True,
+        "textScale": 0.9,
+        "sections": [
+            ("open", "開場", 0, 960),
+            ("links", "交通／潛水／Fun Dive", 960, 1260),
+            ("contact", "聯絡我們", 1260, 1940),
+            ("form", "留言表單", 1940, 2880),
+            ("footer", "頁尾", 2880, 3900),
+        ],
+        "anchors": {"contact": 1250, "access": 1590},
+        # 插圖（同綠島館關於頁）：潛水員與海龜慢慢浮現＋輕輕晃；海豚與潛水女孩上下浮動
+        "illustrations": {
+            "LBt1wtYq4mySLyfV": {"code": "K1", "file": "ld_about_turtle", "name": "潛水員與海龜",
+                                 "anim": {"dx": 0, "dy": 24, "dur": 2.8, "delay": 0, "float": 0, "wobble": 7}},
+            "LBDvg8x35fBSFp5J": {"code": "M1", "file": "ld_about_dolphin", "name": "海豚與潛水女孩",
+                                 "anim": {"dx": 0, "dy": 0, "dur": 1.2, "delay": 0, "float": 0, "bob": 5.5, "amp": 6}},
+        },
+        "pairs": pairs + [("LBjb2LpTnDKkRtns", "LBvbPTsJqV6fPzQ3", "/")],
+        "form": {
+            "id": "contact-form",
+            "fields": [
+                ("LBsjPPsZsJCgvMC7", "LB7hGsbkKCj9WQbK", "LB7fSDKfrJ0dkMSv", {"tag": "input", "type": "text", "name": "name", "required": True, "autocomplete": "name"}),
+                ("LBvc5YCljYkJGnzX", "LB0qp4kQmtQtgV5F", "LBND0dTZvJN0PwS4", {"tag": "input", "type": "tel", "name": "phone", "required": True, "autocomplete": "tel"}),
+                ("LBt6jpq6KB7Gt615", "LB0tpXnjCh7vGJGj", "LBTxCp2r0XRhnJGY", {"tag": "input", "type": "email", "name": "email", "required": True, "autocomplete": "email"}),
+                # 選項照設計稿提示字（改期／退訂／其他）
+                ("LBLq8VGsWc12FKnR", "LBmDSnPv8hfsc3Ht", "LBWW19RLHV2Lv8bx", {"tag": "select", "name": "plan", "required": True, "options": ["改期", "退訂", "其他"]}),
+                ("LBlL6hr2lrlRjxbQ", "LBPbf1fdtDxRlMVZ", "LBFZBRb7m67QjmSc", {"tag": "textarea", "name": "message", "required": True}),
+            ],
+            "check": ("LBsnwcfVqZVXVm63", "LB6Dhd125hKlWVjf", "agree"),
+            "submit": ("LB1sRDyM0rrMKr6X", "LBw3JKkCPrrD3KmH"),
+            "msg": {"x": 403.4, "w": 830},
+        },
+        "autoLinks": LD_LEGAL_LINKS,
+        "overrides": ov,
+    }
+
+
+LD_PAGES = {"ld_terms": _terms(), "ld_privacy": _privacy(), "ld_refund": _refund(), "ld_about": _about()}
+
+
+# 其他頁各自一個檔（scripts/longdong/ld_cfg_<頁>.py，裡面 def page(): return {...}），有就併進來
+import importlib as _il
+for _n in ["home", "courses", "booking"]:
+    try:
+        _m = _il.import_module("ld_cfg_" + _n)
+    except ModuleNotFoundError as _e:
+        if _e.name != "ld_cfg_" + _n:
+            raise
+        continue
+    LD_PAGES["ld_" + _n] = _m.page()

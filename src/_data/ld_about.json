@@ -1,0 +1,975 @@
+{
+ "_說明": "關於與聯絡｜龍洞館頁（電腦版 1440 寬）每段的文字、按鈕座標，由 scripts/build-canvas-data.py 從 Canva 產生（設定在 scripts/canvas_pages.py）。座標單位＝px，以 1440 寬為準。頁首、頁尾用首頁（home.json）的元素。",
+ "width": 1440,
+ "height": 3900,
+ "imgDir": "ld_about",
+ "active": "/longdong/about/",
+ "sections": [
+  {
+   "key": "open",
+   "name": "開場",
+   "top": 0,
+   "height": 960,
+   "img": "ld_about_s_open.webp",
+   "items": [
+    {
+     "kind": "text",
+     "id": "LBM9q4b68V36LKd4",
+     "x": 154,
+     "y": 220.2,
+     "w": 704,
+     "fs": 18.0,
+     "fw": 700,
+     "color": "#2a8a9a",
+     "lh": 1.4,
+     "align": "left",
+     "text": "ABOUT　·　關於綠芙"
+    },
+    {
+     "kind": "text",
+     "id": "LBYrxgC3Mzxxzjb4",
+     "x": 136.0,
+     "y": 277.9,
+     "w": 826.9,
+     "fs": 64.8,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.2,
+     "align": "left",
+     "text": "關於綠芙與 KEN"
+    },
+    {
+     "kind": "text",
+     "id": "LBwr58bwNXNxXnKg",
+     "x": 150.0,
+     "y": 384.2,
+     "w": 733.3,
+     "fs": 23.4,
+     "fw": 700,
+     "color": "#ec6c0c",
+     "lh": 1.7,
+     "align": "left",
+     "spans": [
+      {
+       "t": "綠芙The Reef 是由一位叫做KEN的元老級潛水教練所創立 ",
+       "c": "#ec6c0c"
+      },
+      {
+       "t": "\n",
+       "c": "#12355b"
+      },
+      {
+       "t": "他是一個60+老屁孩，關於大海的故事，絕對是你能遇過最豐富最多的人，畢竟有點年紀了，還想趁潛不動以前，再去一次世界各地探望以前那些厲害的潛點，所以他不一定會在島上（想他要預約）但一定在某個地方吐泡泡。",
+       "c": "#12355b"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LBsBjfLDLS4xKdG9",
+     "x": 562.4,
+     "y": 608.0,
+     "w": 246.7,
+     "fs": 16.0,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.7,
+     "align": "left",
+     "text": "從小在關島長大\n在菲律賓及澳洲長期教學\n\n中英台語多聲道\n30年以上的潛水教學資歷\n水下兇巴巴只是怕你會危險\n水上不正經基本是他的常態\n想去世界各地的潛點問他沒錯\n他是活字典。"
+    },
+    {
+     "kind": "button",
+     "x": 1195.7,
+     "y": 57.2,
+     "w": 137.9,
+     "h": 47.3,
+     "radius": 24,
+     "bg": "#ec6b0c",
+     "label": "預訂",
+     "fs": 16.0,
+     "fw": 700,
+     "color": "#ffffff",
+     "href": "/longdong/booking/",
+     "id": "LBCvnzXrT4p9D6hl"
+    },
+    {
+     "kind": "text",
+     "id": "LB2hHtQBxddkKcfS",
+     "x": 633.0,
+     "y": 64.9,
+     "w": 562.0,
+     "fs": 19.7,
+     "fw": 400,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "left",
+     "text": "課程　關於　中｜EN",
+     "links": [
+      [
+       "課程",
+       "/longdong/courses/"
+      ],
+      [
+       "　",
+       null
+      ],
+      [
+       "關於",
+       "/longdong/about/"
+      ],
+      [
+       "　",
+       null
+      ],
+      [
+       "中｜",
+       null
+      ],
+      [
+       "EN",
+       null
+      ],
+      [
+       "綠島館 ⇄ 龍洞館",
+       "/",
+       "switch"
+      ]
+     ]
+    },
+    {
+     "kind": "button",
+     "x": 880,
+     "y": 58,
+     "w": 250,
+     "h": 46,
+     "radius": 23,
+     "bg": "#0b3051",
+     "label": "⇄",
+     "fs": 16.2,
+     "fw": 700,
+     "color": "#efe8da",
+     "href": "/",
+     "bw": 2,
+     "bc": "#efe8da",
+     "id": "LBjb2LpTnDKkRtns"
+    },
+    {
+     "kind": "text",
+     "id": "LBW9lRVlfBTMfpVL",
+     "x": 905.1,
+     "y": 68.7,
+     "w": 74,
+     "fs": 16.2,
+     "fw": 400,
+     "color": "#8fa3b8",
+     "lh": 1.4,
+     "align": "center",
+     "spans": [
+      {
+       "t": "綠島館",
+       "c": "#8fa3b8",
+       "href": "/"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LBMb34DFs8jWZZfq",
+     "x": 1030.2,
+     "y": 68.7,
+     "w": 84,
+     "fs": 16.2,
+     "fw": 700,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "center",
+     "text": "龍洞館"
+    },
+    {
+     "kind": "fish",
+     "code": "K1",
+     "file": "ld_about_turtle",
+     "name": "潛水員與海龜",
+     "anim": {
+      "dx": 0,
+      "dy": 24,
+      "dur": 2.8,
+      "delay": 0,
+      "float": 0,
+      "wobble": 7
+     },
+     "x": 834,
+     "y": 299,
+     "w": 606,
+     "h": 558,
+     "rot": 0
+    }
+   ]
+  },
+  {
+   "key": "links",
+   "name": "交通／潛水／Fun Dive",
+   "top": 960,
+   "height": 300,
+   "img": "ld_about_s_links.webp",
+   "items": [
+    {
+     "kind": "text",
+     "id": "LBCfr0fLds3B3CG7",
+     "x": 154,
+     "y": 62.5,
+     "w": 354,
+     "fs": 25.2,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "Access　交通"
+    },
+    {
+     "kind": "text",
+     "id": "LBcBRLgLWqls1nMF",
+     "x": 545,
+     "y": 62.5,
+     "w": 354,
+     "fs": 25.2,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "Scuba　潛水"
+    },
+    {
+     "kind": "text",
+     "id": "LB9x9RXRW0fKcqCx",
+     "x": 936,
+     "y": 62.5,
+     "w": 354,
+     "fs": 25.2,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "Fun Dive　持證潛水"
+    },
+    {
+     "kind": "text",
+     "id": "LBfQH1hkSt5cmx8j",
+     "x": 154,
+     "y": 115.5,
+     "w": 344,
+     "fs": 18.0,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.7,
+     "align": "left",
+     "text": "台北開車約 1 小時；\n搭台鐵轉 886／791 公車也能到。"
+    },
+    {
+     "kind": "text",
+     "id": "LBqKfWB4H4x54JRY",
+     "x": 545,
+     "y": 115.5,
+     "w": 344,
+     "fs": 18.0,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.7,
+     "align": "left",
+     "text": "PADI OW、AOW、\n雙證聯報與進修課程。"
+    },
+    {
+     "kind": "text",
+     "id": "LBMSsgY2ZS8lMDSS",
+     "x": 936,
+     "y": 115.5,
+     "w": 344,
+     "fs": 18.0,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.7,
+     "align": "left",
+     "text": "岸潛、船潛 Fun Dive，一人也能約。"
+    },
+    {
+     "kind": "text",
+     "id": "LB1S56djqfVDVq1s",
+     "x": 154,
+     "y": 228.2,
+     "w": 304,
+     "fs": 18.0,
+     "fw": 700,
+     "color": "#ec6c0c",
+     "lh": 1.4,
+     "align": "left",
+     "ul": true,
+     "text": "看交通方式 →",
+     "href": "#access"
+    },
+    {
+     "kind": "text",
+     "id": "LBTxQK6n243Bg8b1",
+     "x": 545,
+     "y": 228.2,
+     "w": 304,
+     "fs": 18.0,
+     "fw": 700,
+     "color": "#ec6c0c",
+     "lh": 1.4,
+     "align": "left",
+     "ul": true,
+     "text": "看課程 →",
+     "href": "/longdong/courses/"
+    },
+    {
+     "kind": "text",
+     "id": "LBlC8FflrSWSBMMK",
+     "x": 936,
+     "y": 228.2,
+     "w": 304,
+     "fs": 18.0,
+     "fw": 700,
+     "color": "#ec6c0c",
+     "lh": 1.4,
+     "align": "left",
+     "ul": true,
+     "text": "看 Fun Dive 方案 →",
+     "href": "/longdong/courses/#plans"
+    }
+   ]
+  },
+  {
+   "key": "contact",
+   "name": "聯絡我們",
+   "top": 1260,
+   "height": 680,
+   "img": "ld_about_s_contact.webp",
+   "items": [
+    {
+     "kind": "text",
+     "id": "LBFFRz9rTRkD8Bnh",
+     "x": 154,
+     "y": 46.0,
+     "w": 564,
+     "fs": 40.5,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "spans": [
+      {
+       "t": "＋LINE",
+       "c": "#12355b",
+       "href": "https://line.me/R/ti/p/@011adpiv",
+       "newTab": true
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LBvLYlBjLxcsn20J",
+     "x": 154,
+     "y": 128.4,
+     "w": 584,
+     "fs": 18.9,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.9,
+     "align": "left",
+     "spans": [
+      {
+       "t": "電話｜",
+       "c": "#12355b"
+      },
+      {
+       "t": "0936-871-525",
+       "c": "#12355b",
+       "href": "tel:+886936871525"
+      },
+      {
+       "t": "\n信箱｜",
+       "c": "#12355b"
+      },
+      {
+       "t": "thereef.divingresort@gmail.com",
+       "c": "#12355b",
+       "href": "mailto:thereef.divingresort@gmail.com"
+      },
+      {
+       "t": "\nLINE 官方帳號｜",
+       "c": "#12355b"
+      },
+      {
+       "t": "@011adpiv",
+       "c": "#12355b",
+       "href": "https://line.me/R/ti/p/@011adpiv",
+       "newTab": true
+      },
+      {
+       "t": "\n客服時間｜9:00–18:00\n綠芙登記地址｜台東縣綠島鄉公館村柴口 172 號之 2",
+       "c": "#12355b"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LBTyD5Bs2x1bm85H",
+     "x": 154,
+     "y": 366.6,
+     "w": 564,
+     "fs": 19.5,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.7,
+     "align": "left",
+     "spans": [
+      {
+       "t": "龍洞館店址與集合點｜",
+       "c": "#12355b"
+      },
+      {
+       "t": "新北市貢寮區和美村龍洞街 62-7 號",
+       "c": "#ec6b0c"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LBcCC7wlQWGnxHjr",
+     "x": 154,
+     "y": 433.7,
+     "w": 564,
+     "fs": 15.3,
+     "fw": 400,
+     "color": "#7a6a55",
+     "lh": 1.8,
+     "align": "left",
+     "text": "No. 62-7, Longdong St., Gongliao Dist., New Taipei City, Taiwan\n開車｜國道 1 號接台 62 線，瑞濱下，接台 2 線往宜蘭方向，約 1 小時\n公車｜台鐵瑞芳站轉 886，或台鐵基隆站轉 791，「龍洞灣海洋公園」下車"
+    },
+    {
+     "kind": "text",
+     "id": "LB4kmtqNfW9GCtjj",
+     "x": 150.0,
+     "y": 548.2,
+     "w": 564,
+     "fs": 18.9,
+     "fw": 700,
+     "color": "#ec6c0c",
+     "lh": 1.4,
+     "align": "left",
+     "spans": [
+      {
+       "t": "在 Google 地圖開啟 →",
+       "c": "#ec6c0c",
+       "href": "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%8C%97%E5%B8%82%E8%B2%A2%E5%AF%AE%E5%8D%80%E5%92%8C%E7%BE%8E%E6%9D%91%E9%BE%8D%E6%B4%9E%E8%A1%9762-7%E8%99%9F",
+       "newTab": true,
+       "ul": true
+      },
+      {
+       "t": "　　",
+       "c": "#ec6c0c"
+      },
+      {
+       "t": "查看公車時刻表 →",
+       "c": "#ec6c0c",
+       "href": "/longdong/#bus",
+       "ul": true
+      }
+     ]
+    },
+    {
+     "kind": "fish",
+     "code": "M1",
+     "file": "ld_about_dolphin",
+     "name": "海豚與潛水女孩",
+     "anim": {
+      "dx": 0,
+      "dy": 0,
+      "dur": 1.2,
+      "delay": 0,
+      "float": 0,
+      "bob": 5.5,
+      "amp": 6
+     },
+     "x": 838,
+     "y": 16,
+     "w": 565,
+     "h": 840,
+     "rot": 0
+    }
+   ]
+  },
+  {
+   "key": "form",
+   "name": "留言表單",
+   "top": 1940,
+   "height": 940,
+   "img": "ld_about_s_form.webp",
+   "items": [
+    {
+     "kind": "text",
+     "id": "LBmtSX0gzC0MwkJK",
+     "x": 154,
+     "y": 39.4,
+     "w": 704,
+     "fs": 25.2,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "留言給我們 or KEN"
+    },
+    {
+     "kind": "text",
+     "id": "LB69mdFh5L7c08Xf",
+     "x": 154,
+     "y": 95.2,
+     "w": 1004,
+     "fs": 17.1,
+     "fw": 400,
+     "color": "#7a6a55",
+     "lh": 1.4,
+     "align": "left",
+     "text": "請留下聯絡方式與想詢問的方案。"
+    },
+    {
+     "kind": "text",
+     "id": "LB7fSDKfrJ0dkMSv",
+     "x": 179.4,
+     "y": 242.6,
+     "w": 504,
+     "fs": 16.2,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "姓名",
+     "labelFor": "contact-form-name"
+    },
+    {
+     "kind": "text",
+     "id": "LBND0dTZvJN0PwS4",
+     "x": 731.4,
+     "y": 242.6,
+     "w": 504,
+     "fs": 16.2,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "手機",
+     "labelFor": "contact-form-phone"
+    },
+    {
+     "kind": "text",
+     "id": "LBTxCp2r0XRhnJGY",
+     "x": 179.4,
+     "y": 362.6,
+     "w": 504,
+     "fs": 16.2,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "Email",
+     "labelFor": "contact-form-email"
+    },
+    {
+     "kind": "text",
+     "id": "LBWW19RLHV2Lv8bx",
+     "x": 731.4,
+     "y": 362.6,
+     "w": 504,
+     "fs": 16.2,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "想問的問題",
+     "labelFor": "contact-form-plan-btn"
+    },
+    {
+     "kind": "text",
+     "id": "LBFZBRb7m67QjmSc",
+     "x": 179.4,
+     "y": 482.6,
+     "w": 504,
+     "fs": 16.2,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "想問的事",
+     "labelFor": "contact-form-message"
+    },
+    {
+     "kind": "text",
+     "id": "LB6Dhd125hKlWVjf",
+     "x": 217.4,
+     "y": 746.6,
+     "w": 1004,
+     "fs": 16.2,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "spans": [
+      {
+       "t": "我已閱讀並同意",
+       "c": "#12355b"
+      },
+      {
+       "t": "〈隱私權政策〉",
+       "c": "#12355b",
+       "href": "/longdong/privacy/",
+       "newTab": true
+      },
+      {
+       "t": "，同意綠芙用這些資料回覆我。",
+       "c": "#12355b"
+      }
+     ],
+     "labelFor": "contact-form-agree"
+    },
+    {
+     "kind": "form",
+     "id": "contact-form",
+     "x": 0,
+     "y": 276.2,
+     "w": 0,
+     "h": 0
+    },
+    {
+     "kind": "field",
+     "form": "contact-form",
+     "fid": "contact-form-name",
+     "x": 179.4,
+     "y": 276.2,
+     "w": 500,
+     "h": 56,
+     "radius": 10,
+     "padL": 20.0,
+     "padT": 14.4,
+     "fs": 16.2,
+     "lh": 1.4,
+     "phColor": "#a39b8b",
+     "ph": "你的名字",
+     "padB": 18.9,
+     "tag": "input",
+     "type": "text",
+     "name": "name",
+     "required": true,
+     "autocomplete": "name"
+    },
+    {
+     "kind": "field",
+     "form": "contact-form",
+     "fid": "contact-form-phone",
+     "x": 731.4,
+     "y": 276.2,
+     "w": 500,
+     "h": 56,
+     "radius": 10,
+     "padL": 20.0,
+     "padT": 14.4,
+     "fs": 16.2,
+     "lh": 1.4,
+     "phColor": "#a39b8b",
+     "ph": "09xx-xxx-xxx",
+     "padB": 18.9,
+     "tag": "input",
+     "type": "tel",
+     "name": "phone",
+     "required": true,
+     "autocomplete": "tel"
+    },
+    {
+     "kind": "field",
+     "form": "contact-form",
+     "fid": "contact-form-email",
+     "x": 179.4,
+     "y": 396.2,
+     "w": 500,
+     "h": 56,
+     "radius": 10,
+     "padL": 20.0,
+     "padT": 14.4,
+     "fs": 16.2,
+     "lh": 1.4,
+     "phColor": "#a39b8b",
+     "ph": "name@example.com",
+     "padB": 18.9,
+     "tag": "input",
+     "type": "email",
+     "name": "email",
+     "required": true,
+     "autocomplete": "email"
+    },
+    {
+     "kind": "field",
+     "form": "contact-form",
+     "fid": "contact-form-plan",
+     "x": 731.4,
+     "y": 396.2,
+     "w": 500,
+     "h": 56,
+     "radius": 10,
+     "padL": 20.0,
+     "padT": 14.4,
+     "fs": 16.2,
+     "lh": 1.4,
+     "phColor": "#a39b8b",
+     "ph": "請選擇（改期／退訂／其他）",
+     "padB": 18.9,
+     "tag": "select",
+     "name": "plan",
+     "required": true,
+     "options": [
+      "改期",
+      "退訂",
+      "其他"
+     ],
+     "arrowX": 247.5
+    },
+    {
+     "kind": "field",
+     "form": "contact-form",
+     "fid": "contact-form-message",
+     "x": 179.4,
+     "y": 516.2,
+     "w": 1052,
+     "h": 200,
+     "radius": 10,
+     "padL": 20.0,
+     "padT": 18.4,
+     "fs": 16.2,
+     "lh": 1.4,
+     "phColor": "#a39b8b",
+     "ph": "例如：想跟Ken打打屁，聊聊天...等。",
+     "tag": "textarea",
+     "name": "message",
+     "required": true
+    },
+    {
+     "kind": "check",
+     "form": "contact-form",
+     "fid": "contact-form-agree",
+     "name": "agree",
+     "required": true,
+     "x": 179.4,
+     "y": 750.2,
+     "w": 24,
+     "h": 24,
+     "radius": 4,
+     "bc": "#12355b"
+    },
+    {
+     "kind": "submit",
+     "x": 179.4,
+     "y": 814.2,
+     "w": 200,
+     "h": 56,
+     "radius": 28,
+     "bg": "#ec6b0c",
+     "label": "送出",
+     "fs": 18.0,
+     "fw": 700,
+     "color": "#ffffff",
+     "form": "contact-form"
+    },
+    {
+     "kind": "formmsg",
+     "form": "contact-form",
+     "x": 403.4,
+     "y": 830.9,
+     "w": 830,
+     "fs": 16.2,
+     "color": "#12355b"
+    }
+   ]
+  },
+  {
+   "key": "footer",
+   "name": "頁尾",
+   "top": 2880,
+   "height": 1020,
+   "img": "ld_about_s_footer.webp",
+   "items": [
+    {
+     "kind": "text",
+     "id": "LBB8JMZ5KxVtJrHv",
+     "x": 119.3,
+     "y": 568.0,
+     "w": 941.9,
+     "fs": 44.3,
+     "fw": 700,
+     "color": "#efe8da",
+     "lh": 1.4,
+     "align": "left",
+     "text": "準備好下水了嗎？"
+    },
+    {
+     "kind": "button",
+     "x": 578.4,
+     "y": 564.6,
+     "w": 257.9,
+     "h": 69.7,
+     "radius": 30,
+     "bg": "#ec6b0c",
+     "label": "預訂課程",
+     "fs": 19.9,
+     "fw": 700,
+     "color": "#ffffff",
+     "href": "/longdong/booking/",
+     "id": "LBzpssyvvCpJnyN2"
+    },
+    {
+     "kind": "button",
+     "x": 852.3,
+     "y": 564.6,
+     "w": 211.0,
+     "h": 69.7,
+     "radius": 30,
+     "bg": "#0a1c2e",
+     "label": "聯絡我們",
+     "fs": 19.9,
+     "fw": 700,
+     "color": "#efe8da",
+     "href": "/longdong/about/#contact",
+     "bw": 2,
+     "bc": "#efe8da",
+     "id": "LBjxTM7zTKF3ntN4"
+    },
+    {
+     "kind": "text",
+     "id": "LBKTKnp0WVhXG3db",
+     "x": 125.8,
+     "y": 703.9,
+     "w": 473.0,
+     "fs": 23.0,
+     "fw": 700,
+     "color": "#efe8da",
+     "lh": 1.4,
+     "align": "left",
+     "spans": [
+      {
+       "t": "The Reef 綠芙｜",
+       "c": "#efe8da"
+      },
+      {
+       "t": "龍洞館",
+       "c": "#ec6c0c"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LB9s65T50khF8VVy",
+     "x": 125.8,
+     "y": 759.3,
+     "w": 707.5,
+     "fs": 16.7,
+     "fw": 400,
+     "color": "#efe8da",
+     "lh": 1.8,
+     "align": "left",
+     "text": "潛伴有限公司　統一編號 83201186\nInstagram　@pioneerdiver"
+    },
+    {
+     "kind": "text",
+     "id": "LBzDDlrgJRvbDV06",
+     "x": 851.6,
+     "y": 759.3,
+     "w": 261.9,
+     "fs": 16.7,
+     "fw": 400,
+     "color": "#efe8da",
+     "lh": 1.8,
+     "align": "left",
+     "ul": true,
+     "spans": [
+      {
+       "t": "服務條款",
+       "c": "#efe8da",
+       "href": "/longdong/terms/"
+      },
+      {
+       "t": "\n",
+       "c": "#efe8da"
+      },
+      {
+       "t": "隱私權政策",
+       "c": "#efe8da",
+       "href": "/longdong/privacy/"
+      },
+      {
+       "t": "\n",
+       "c": "#efe8da"
+      },
+      {
+       "t": "退款與改期政策",
+       "c": "#efe8da",
+       "href": "/longdong/refund/"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LB8tQ0lCdNCmg4jx",
+     "x": 1204.3,
+     "y": 791.9,
+     "w": 238.5,
+     "fs": 16.7,
+     "fw": 400,
+     "color": "#efe8da",
+     "lh": 1.8,
+     "align": "left",
+     "spans": [
+      {
+       "t": "Instagram",
+       "c": "#efe8da",
+       "href": "https://www.instagram.com/pioneerdiver/",
+       "newTab": true
+      },
+      {
+       "t": "\n",
+       "c": "#efe8da"
+      },
+      {
+       "t": "LINE 官方帳號",
+       "c": "#efe8da",
+       "href": "https://line.me/R/ti/p/@011adpiv",
+       "newTab": true
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LBdPc7YsdpJrgLCW",
+     "x": 125.8,
+     "y": 879.0,
+     "w": 473.0,
+     "fs": 12.0,
+     "fw": 400,
+     "color": "#8fa3b8",
+     "lh": 1.4,
+     "align": "left",
+     "text": "© 2026 The Reef Diving"
+    }
+   ]
+  }
+ ],
+ "homeUrl": "/longdong/",
+ "anchors": [
+  {
+   "id": "contact",
+   "y": 1250
+  },
+  {
+   "id": "access",
+   "y": 1590
+  }
+ ],
+ "form": "contact-form",
+ "css": "/assets/css/longdong.css"
+}

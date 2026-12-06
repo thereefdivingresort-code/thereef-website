@@ -68,7 +68,41 @@ D = {
             "footer": footer("LB8Fw5Qn8rSQnHyK", "LBY8nnHS9488mnGr", "LB2k7w5s08XLxMXc", "LB1gGyqcbZxQj0bK", "LBHK5lcMnGPJx04C",
                              "LB78HPZM60sVpp4J", "LB4lmtByZJhCkwSR", "LB1mCddBk4YnCM97", band=(0, 0, 1440, 600)),
         },
+        "ld_about": {
+            "headHide": ["LBjb2LpTnDKkRtns", "LBW9lRVlfBTMfpVL", "LBMb34DFs8jWZZfq"],
+            "open": {"bg": {"none": True, "color": "#f5f3ee"}, "pad": "0 0 32px", "blocks": [
+                {"items": ["LBM9q4b68V36LKd4", {"ref": "LBYrxgC3Mzxxzjb4", "fs": 34}, "LBwr58bwNXNxXnKg"], "pad": "40px 22px 0", "gap": 12},
+                {"band": [834, 299, 1440, 857], "w": 340},
+                {"band": [147, 588, 501, 942], "fish": False, "img": True, "w": 200},
+                {"items": [{"ref": "LBsBjfLDLS4xKdG9", "cls": "m-center"}], "cls": "center"}]},
+            "links": {"bg": {"none": True, "color": "#f5f3ee"}, "pad": "8px 0 24px", "msgap": 22, "blocks": [
+                {"items": [{"ref": "LBCfr0fLds3B3CG7", "fs": 20}, "LBfQH1hkSt5cmx8j", "LB1S56djqfVDVq1s"], "cls": "tline", "gap": 8},
+                {"items": [{"ref": "LBcBRLgLWqls1nMF", "fs": 20}, "LBqKfWB4H4x54JRY", "LBTxQK6n243Bg8b1"], "cls": "tline", "gap": 8},
+                {"items": [{"ref": "LB9x9RXRW0fKcqCx", "fs": 20}, "LBMSsgY2ZS8lMDSS", "LBlC8FflrSWSBMMK"], "cls": "tline", "gap": 8}]},
+            "contact": {"bg": {"none": True, "color": "#f5f3ee"}, "pad": "24px 0", "blocks": [
+                {"items": [{"ref": "LBFFRz9rTRkD8Bnh", "fs": 30}], "pad": "0 22px"},
+                {"items": ["LBvLYlBjLxcsn20J", "LBTyD5Bs2x1bm85H", "LBcCC7wlQWGnxHjr", "LB4kmtqNfW9GCtjj"], "gap": 14},
+                {"band": [838, 16, 1403, 856], "w": 240}]},
+            "form": {"bg": {"none": True, "color": "#f5f3ee"}, "pad": "24px 0 40px", "msgap": 0, "blocks": [
+                {"items": [{"ref": "LBmtSX0gzC0MwkJK", "fs": 22}, "LB69mdFh5L7c08Xf"], "gap": 10, "pad": "0 22px 20px"},
+                {"items": ["LB7fSDKfrJ0dkMSv", "#9", "LBND0dTZvJN0PwS4", "#10", "LBTxCp2r0XRhnJGY", "#11", "LBWW19RLHV2Lv8bx", "#12", "LBFZBRb7m67QjmSc", "#13"], "cls": "card ctop flat", "gap": 8},
+                {"items": ["#14", "LB6Dhd125hKlWVjf"], "cls": "check card cmid flat"},
+                {"items": ["#15", "#16"], "cls": "card cbot flat", "gap": 12}]},
+            "footer": footer("LBB8JMZ5KxVtJrHv", "LBzpssyvvCpJnyN2", "LBjxTM7zTKF3ntN4", "LBKTKnp0WVhXG3db", "LB9s65T50khF8VVy",
+                             "LBzDDlrgJRvbDV06", "LB8tQ0lCdNCmg4jx", "LBdPc7YsdpJrgLCW", band=(0, 0, 1440, 560)),
+        },
     },
 }
+# 其他頁各自一個檔（scripts/longdong/ld_mobile_<頁>.py，裡面 def page(footer, legal_open): return {...}），有就併進來
+import sys, importlib
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+for n in ["home", "courses", "booking"]:
+    try:
+        m = importlib.import_module("ld_mobile_" + n)
+    except ModuleNotFoundError as e:
+        if e.name != "ld_mobile_" + n:
+            raise
+        continue
+    D["pages"]["ld_" + n] = m.page(footer, legal_open)
 json.dump(D, open(os.path.join(ROOT, "src", "_data", "ld_mobile.json"), "w"), ensure_ascii=False, indent=1)
 print("寫入 ld_mobile.json")

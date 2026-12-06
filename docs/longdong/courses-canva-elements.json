@@ -1,0 +1,1542 @@
+{
+ "_說明": "龍洞館設計稿 DAHcCqbH_rg（{'page': 2, 'pageId': 'PB8cW1JJX0ncF3NZ'}）。2026-12-06 從 Canva 讀一次，只留產生器用得到的欄位（scripts/longdong/courses_elements.py 產生）。",
+ "source": {
+  "design": "DAHcCqbH_rg",
+  "page": 2,
+  "pageId": "PB8cW1JJX0ncF3NZ"
+ },
+ "presenter_notes": "課程\n\n| 積木順序 | 積木名稱 | 中文文案 | 英文文案 | 圖片／插圖需求 | 資料來源 | 待確認 |\n|---|---|---|---|---|---|---|\n| 1 | OW／AOW | 單科 15,000，五支氣瓶、一晚住宿。 | Each course is NT$15,000 and includes five tanks and one dorm night. | 教學照片 | 拓荒者價目與房型!A10:D12 | 課表、費用明細待補 |\n| 2 | 其他方案卡 | 雙證聯報 30,000，十支氣瓶、三晚住宿。 | Take both courses for NT$30,000, with ten tanks and three dorm nights. | 同原卡 | 拓荒者價目與房型!A13:D13 | Fun Dive 價格待補 |\n| 3 | 下水前請先看 | 集合時間及參加資格請於報名前確認。 | Check the meeting time and entry requirements before booking. | 沿用原版 | 業主 11/27；潛水課程＋套裝行程!A81:B89 | 龍洞適用規則待核 |\n\n",
+ "design_content": {
+  "pages": [
+   {
+    "dimensions": {
+     "width": 1440,
+     "height": 6000
+    },
+    "elements": [
+     {
+      "id": "LBDfr1CsbSDtCBjx",
+      "type": "rect",
+      "left": -3.185000000000173,
+      "top": 123.3674410060753,
+      "width": 1460.4200000000003,
+      "height": 1853.1325589939247,
+      "rotation": 0,
+      "alt": "潛水員與扇珊瑚（背景照片）"
+     },
+     {
+      "id": "LBmXl0g12Vx5gR6R",
+      "type": "rect",
+      "left": -14.75500000000011,
+      "top": 1971.9999999999998,
+      "width": 1460.4200000000003,
+      "height": 1676.0000000000005,
+      "rotation": 0,
+      "alt": "水下洞穴（背景照片）"
+     },
+     {
+      "id": "LBQvc6XmtyrwtVF5",
+      "type": "shape",
+      "left": 71,
+      "top": 1210,
+      "width": 5.000000000000004,
+      "height": 2000.000000000001,
+      "opacity": 0.6,
+      "paths": [
+       {
+        "fill": {
+         "color": {
+          "type": "solid",
+          "color": "#ffffff"
+         }
+        },
+        "cornerRounding": 0
+       }
+      ]
+     },
+     {
+      "id": "LBGrxqbs9qBRJJpq",
+      "type": "text",
+      "left": 76.00000000000006,
+      "top": 649,
+      "width": 700.0000000000001,
+      "height": 23.999999999999993,
+      "opacity": 1,
+      "textRegions": []
+     },
+     {
+      "id": "LBF5BZtD71qdxyk7",
+      "type": "group",
+      "left": 76,
+      "top": 567.0000000000001,
+      "width": 0,
+      "height": 0,
+      "children": [
+       {
+        "id": "LBK34Ffk1wym4njp",
+        "type": "text",
+        "left": 76,
+        "top": 567.0000000000001,
+        "width": 1100.0000000000002,
+        "height": 172.00000000000003,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "在海裡待了短短幾十分鐘，\n卻經歷了完全不同的世界。",
+          "formatting": {
+           "fontSize": 72.00000000000001,
+           "fontWeight": "bold",
+           "color": "#ffffff",
+           "textAlign": "start",
+           "decoration": "none",
+           "lineHeight": 1.2,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LBTF9ZqDRPp3Bccg",
+        "type": "text",
+        "left": 76.00000000000006,
+        "top": 762.9999999999999,
+        "width": 781.5649999999998,
+        "height": 25.999999999999993,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "第一次考照從 OW 開始，已有 OW 的潛友可選 AOW；兩種方案均可一人成行。",
+          "formatting": {
+           "fontSize": 22.000000000000004,
+           "fontWeight": "normal",
+           "color": "#ffffff",
+           "textAlign": "start",
+           "decoration": "none",
+           "lineHeight": 1.7,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "LBXkLzZsvm67J2CD",
+      "type": "text",
+      "left": 88,
+      "top": 1890.0000000000002,
+      "width": 60,
+      "height": 23.999999999999925,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "18 m",
+        "formatting": {
+         "fontSize": 20,
+         "fontWeight": "bold",
+         "color": "#ffffff",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.4,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LBnPq4dRvr0bS8By",
+      "type": "text",
+      "left": 88,
+      "top": 2560,
+      "width": 60,
+      "height": 23.999999999999925,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "30 m",
+        "formatting": {
+         "fontSize": 20,
+         "fontWeight": "bold",
+         "color": "#ffffff",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.4,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LBfMrKRWkVkbPnQQ",
+      "type": "group",
+      "left": 233.07730111600284,
+      "top": 1566.6713590598895,
+      "width": 0,
+      "height": 0,
+      "children": [
+       {
+        "id": "LB4dFDYjTymRqYGs",
+        "type": "text",
+        "left": 233.07730111600284,
+        "top": 1566.6713590598895,
+        "width": 937.6345892438068,
+        "height": 23.999999999999925,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "OPEN WATER · 初級",
+          "formatting": {
+           "fontSize": 20,
+           "fontWeight": "bold",
+           "color": "#81f7f7",
+           "textAlign": "start",
+           "decoration": "none",
+           "lineHeight": 1.4,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LBpDrKF6rYYkrScm",
+        "type": "text",
+        "left": 233.07730111600284,
+        "top": 1606.6713590598895,
+        "width": 937.6345892438068,
+        "height": 52.999999999999915,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "PADI OW 初級證照",
+          "formatting": {
+           "fontSize": 45,
+           "fontWeight": "bold",
+           "color": "#ffffff",
+           "textAlign": "start",
+           "decoration": "none",
+           "lineHeight": 1.4,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LBS9sYJrtNRlqlsv",
+        "type": "text",
+        "left": 233.07730111600284,
+        "top": 1686.6713590598893,
+        "width": 904.1476396279564,
+        "height": 27.500000000000025,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "從線上預習開始，再到龍洞學習水下技巧。",
+          "formatting": {
+           "fontSize": 23,
+           "fontWeight": "normal",
+           "color": "#ffffff",
+           "textAlign": "start",
+           "decoration": "none",
+           "lineHeight": 1.7,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LBSMnYmQPTXft8nz",
+        "type": "text",
+        "left": 233.077301116003,
+        "top": 1752.6713590598895,
+        "width": 971.1215388596568,
+        "height": 24.400000000000027,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "2 天完成，可拆成兩次上；平日在家上完線上學科，週末到龍洞下水。",
+          "formatting": {
+           "fontSize": 20.999999999999996,
+           "fontWeight": "bold",
+           "color": "#ffffff",
+           "textAlign": "start",
+           "decoration": "none",
+           "lineHeight": 1.8,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LB9w52YDrv2bxhsS",
+        "type": "text",
+        "left": 233.07730111600284,
+        "top": 1852.67135905989,
+        "width": 904.1476396279564,
+        "height": 24.599999999999994,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "含線上學科、五支氣瓶、所有輕重裝備和電腦錶，一人就能成行。",
+          "formatting": {
+           "fontSize": 21,
+           "fontWeight": "normal",
+           "color": "#81f7f7",
+           "textAlign": "start",
+           "decoration": "none",
+           "lineHeight": 1.6,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LB4GCPSk47y4dWtQ",
+        "type": "text",
+        "left": 743.675,
+        "top": 2011.671359059889,
+        "width": 340.50296716479966,
+        "height": 30.000000000000114,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "NT$ 15,000 ／人",
+          "formatting": {
+           "fontSize": 25,
+           "fontWeight": "bold",
+           "color": "#efe8da",
+           "textAlign": "start",
+           "decoration": "none",
+           "lineHeight": 1.4,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LBW9DByfgLdJbDbC",
+        "type": "shape",
+        "left": 977.2249407439592,
+        "top": 2001.6713590598895,
+        "width": 160,
+        "height": 52.00000000000007,
+        "opacity": 1,
+        "paths": [
+         {
+          "fill": {
+           "color": {
+            "type": "solid",
+            "color": "#ec6b0c"
+           }
+          },
+          "cornerRounding": 26.000000000000018
+         }
+        ]
+       },
+       {
+        "id": "LBnkhhHTbMQqzLln",
+        "type": "text",
+        "left": 977.2249407439592,
+        "top": 2015.6713590598893,
+        "width": 160,
+        "height": 21.400000000000098,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "預訂",
+          "formatting": {
+           "fontSize": 18,
+           "fontWeight": "bold",
+           "color": "#ffffff",
+           "textAlign": "center",
+           "decoration": "none",
+           "lineHeight": 1.4,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "LBZr97VcQ3JNW10S",
+      "type": "text",
+      "left": 233.0773011160029,
+      "top": 2626.0000000000014,
+      "width": 937.6345892438067,
+      "height": 23.999999999999925,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "ADVANCED OPEN WATER · 進階",
+        "formatting": {
+         "fontSize": 20,
+         "fontWeight": "bold",
+         "color": "#81f7f7",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.4,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LBcHGR4zFWkf0Tnv",
+      "type": "text",
+      "left": 233.0773011160029,
+      "top": 2666.0000000000014,
+      "width": 937.6345892438067,
+      "height": 52.999999999999915,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "AOW 進階證照",
+        "formatting": {
+         "fontSize": 45,
+         "fontWeight": "bold",
+         "color": "#ffffff",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.4,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LBBrNRJny4y0hpyq",
+      "type": "text",
+      "left": 233.0773011160029,
+      "top": 2746.000000000001,
+      "width": 904.1476396279563,
+      "height": 66.49999999999994,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "給已有初級證照的海洋『初癮』者（不限協會）。\n讓自己成為頂尖中性浮力、水中導航、夜潛和電腦錶使用、方位辨別的好手。",
+        "formatting": {
+         "fontSize": 23,
+         "fontWeight": "normal",
+         "color": "#ffffff",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.7,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LBwxGPkFSRSHBxC5",
+      "type": "text",
+      "left": 233.077301116003,
+      "top": 2871.0500000000006,
+      "width": 971.1215388596568,
+      "height": 98.40000000000012,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "第 1 天 8:00–20:00｜2 支日潛＋1 支夜潛\n第 2 天 8:00–11:30｜2 支日潛，結業\n（可拆成兩個不同週末，但限三個月內訓練完畢）",
+        "formatting": {
+         "fontSize": 21,
+         "fontWeight": "bold",
+         "color": "#ffffff",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.8,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LB3nhVNPB8jDwxhv",
+      "type": "text",
+      "left": 233.0773011160029,
+      "top": 2991.0000000000014,
+      "width": 904.1476396279563,
+      "height": 24.599999999999984,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "含線上學科、五支氣瓶、所有輕重裝備和電腦錶，一人就能成行。",
+        "formatting": {
+         "fontSize": 21,
+         "fontWeight": "normal",
+         "color": "#81f7f7",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.6,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LBSKWpShyNBCtr7C",
+      "type": "text",
+      "left": 743.675,
+      "top": 3169.000000000001,
+      "width": 227.77999999999997,
+      "height": 29.999999999999844,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "NT$ 15,000 ／人",
+        "formatting": {
+         "fontSize": 25,
+         "fontWeight": "bold",
+         "color": "#efe8da",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.4,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LBbwD0v3Qn0f6glt",
+      "type": "group",
+      "left": 977.2249407439592,
+      "top": 3158.0000000000014,
+      "width": 0,
+      "height": 0,
+      "children": [
+       {
+        "id": "LByPtgxF7KZ4NhBn",
+        "type": "shape",
+        "left": 977.2249407439592,
+        "top": 3158.0000000000014,
+        "width": 160,
+        "height": 52.00000000000007,
+        "opacity": 1,
+        "paths": [
+         {
+          "fill": {
+           "color": {
+            "type": "solid",
+            "color": "#ec6b0c"
+           }
+          },
+          "cornerRounding": 26.000000000000018
+         }
+        ]
+       },
+       {
+        "id": "LB0nHPskQW1kXtSN",
+        "type": "text",
+        "left": 977.2249407439592,
+        "top": 3172.000000000001,
+        "width": 160,
+        "height": 21.400000000000098,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "預訂",
+          "formatting": {
+           "fontSize": 18,
+           "fontWeight": "bold",
+           "color": "#ffffff",
+           "textAlign": "center",
+           "decoration": "none",
+           "lineHeight": 1.4,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "LBcR3bvMCJTLTXz2",
+      "type": "rect",
+      "left": -53.54500000000007,
+      "top": 3916.000000000002,
+      "width": 1489.0000000000002,
+      "height": 700.0000000000001,
+      "rotation": 0,
+      "alt": "深海往下漸暗"
+     },
+     {
+      "id": "LB2pdmXqDGCqR8Wf",
+      "type": "shape",
+      "left": -4.545000000000073,
+      "top": 4776.000000000002,
+      "width": 1440.0000000000002,
+      "height": 619.9999999999999,
+      "opacity": 1,
+      "paths": [
+       {
+        "fill": {
+         "color": {
+          "type": "solid",
+          "color": "#f5f3ee"
+         }
+        },
+        "cornerRounding": 0
+       }
+      ]
+     },
+     {
+      "id": "LB0Xksjh4CdqgF2j",
+      "type": "rect",
+      "left": -7.9551008155868885,
+      "top": 3629.12828913689,
+      "width": 1446.8202016311739,
+      "height": 1608.551710863112,
+      "rotation": 0,
+      "alt": "洞口透光（背景照片）"
+     },
+     {
+      "id": "LBf0B4GDcG7QPns0",
+      "type": "group",
+      "left": 156.45499999999993,
+      "top": 3782.003887836627,
+      "width": 0,
+      "height": 0,
+      "children": [
+       {
+        "id": "LBd2tNF8MfhlHWFl",
+        "type": "shape",
+        "left": 156.45499999999996,
+        "top": 3922.003887836627,
+        "width": 370.00000000000006,
+        "height": 472.4000000000004,
+        "opacity": 0.6,
+        "paths": [
+         {
+          "fill": {
+           "color": {
+            "type": "solid",
+            "color": "#0a1c2e"
+           }
+          },
+          "cornerRounding": 20.000000000000004
+         }
+        ]
+       },
+       {
+        "id": "LBn0NHNWGcFhjXyp",
+        "type": "shape",
+        "left": 547.4549999999999,
+        "top": 3922.003887836627,
+        "width": 369.99999999999994,
+        "height": 472.4000000000004,
+        "opacity": 0.6,
+        "paths": [
+         {
+          "fill": {
+           "color": {
+            "type": "solid",
+            "color": "#0a1c2e"
+           }
+          },
+          "cornerRounding": 20
+         }
+        ]
+       },
+       {
+        "id": "LBdGL45qWyHxVRzf",
+        "type": "shape",
+        "left": 938.4550000000002,
+        "top": 3922.003887836627,
+        "width": 370.00000000000006,
+        "height": 472.4000000000004,
+        "opacity": 0.6,
+        "paths": [
+         {
+          "fill": {
+           "color": {
+            "type": "solid",
+            "color": "#0a1c2e"
+           }
+          },
+          "cornerRounding": 20.000000000000004
+         }
+        ]
+       },
+       {
+        "id": "LBwzRl8blK0pfpBB",
+        "type": "shape",
+        "left": 188.45499999999993,
+        "top": 4292.003887836627,
+        "width": 160.00000000000003,
+        "height": 51.999999999999794,
+        "opacity": 1,
+        "paths": [
+         {
+          "fill": {
+           "color": {
+            "type": "solid",
+            "color": "#ec6b0c"
+           }
+          },
+          "cornerRounding": 25.99999999999995
+         }
+        ]
+       },
+       {
+        "id": "LBdCxCGZtfRQr3bJ",
+        "type": "text",
+        "left": 156.45499999999998,
+        "top": 3782.003887836627,
+        "width": 700.0000000000001,
+        "height": 53.000000000000185,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "其他方案",
+          "formatting": {
+           "fontSize": 45.00000000000001,
+           "fontWeight": "bold",
+           "color": "#ffffff",
+           "textAlign": "start",
+           "decoration": "none",
+           "lineHeight": 1.4,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LBrGd87fNLSQyHsJ",
+        "type": "text",
+        "left": 156.45499999999993,
+        "top": 3857.003887836627,
+        "width": 1000,
+        "height": 25.999999999999897,
+        "opacity": 1,
+        "textRegions": []
+       },
+       {
+        "id": "LBRCGtLSPGTqjpCD",
+        "type": "text",
+        "left": 188.45499999999993,
+        "top": 3958.003887836627,
+        "width": 310,
+        "height": 33.4000000000002,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "OW＋AOW 一次考完",
+          "formatting": {
+           "fontSize": 28,
+           "fontWeight": "bold",
+           "color": "#ffffff",
+           "textAlign": "start",
+           "decoration": "none",
+           "lineHeight": 1.4,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LBB4hrrzvgfwls16",
+        "type": "text",
+        "left": 188.45499999999993,
+        "top": 4012.003887836627,
+        "width": 310,
+        "height": 82.3999999999999,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "10 支潛水、線上學科、所有輕重裝備和電腦錶。\n適合想一次考完兩張證照的你。",
+          "formatting": {
+           "fontSize": 19,
+           "fontWeight": "normal",
+           "color": "#bfe3ee",
+           "textAlign": "start",
+           "decoration": "none",
+           "lineHeight": 1.6,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LBrgWm24vYF2HLxy",
+        "type": "text",
+        "left": 188.45499999999993,
+        "top": 4232.003887836627,
+        "width": 310,
+        "height": 29.999999999999844,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "NT$ 30,000 ／人",
+          "formatting": {
+           "fontSize": 25,
+           "fontWeight": "bold",
+           "color": "#efe8da",
+           "textAlign": "start",
+           "decoration": "none",
+           "lineHeight": 1.4,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LB0BzxqSd4V96Fy2",
+        "type": "text",
+        "left": 579.4549999999999,
+        "top": 3958.003887836627,
+        "width": 310.00000000000006,
+        "height": 33.4000000000002,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "Fun Dive 歡樂潛水",
+          "formatting": {
+           "fontSize": 28.000000000000007,
+           "fontWeight": "bold",
+           "color": "#ffffff",
+           "textAlign": "start",
+           "decoration": "none",
+           "lineHeight": 1.4,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LByVKHPrSlyJMX2x",
+        "type": "text",
+        "left": 579.4549999999999,
+        "top": 4012.0038878366277,
+        "width": 319.99999999999994,
+        "height": 382.40000000000003,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "已有證照，岸潛和船潛都能約。\n岸潛 1 支\n1 對 1 NT$1,950／人\n1 對 2 NT$1,450／人\n1 對 3 NT$1,250／人\n1 對 4（含以上）NT$1,150／人\n\n船潛 1 支\n1 對 1 NT$4,900／人\n1 對 2 NT$3,900／人\n1 對 3 NT$3,500／人\n1 對 4（含以上）NT$3,300／人\n",
+          "formatting": {
+           "fontSize": 18.999999999999996,
+           "fontWeight": "normal",
+           "color": "#bfe3ee",
+           "textAlign": "start",
+           "decoration": "none",
+           "lineHeight": 1.6,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LBWF1NvwGwrfDk7q",
+        "type": "text",
+        "left": 970.4549999999999,
+        "top": 3958.003887836627,
+        "width": 310,
+        "height": 33.4000000000002,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "進修課程",
+          "formatting": {
+           "fontSize": 28,
+           "fontWeight": "bold",
+           "color": "#ffffff",
+           "textAlign": "start",
+           "decoration": "none",
+           "lineHeight": 1.4,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LB7r24kvJmhl6gZ5",
+        "type": "text",
+        "left": 970.4549999999999,
+        "top": 4012.003887836627,
+        "width": 310,
+        "height": 232.40000000000015,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "複習 Re-active　NT$5,000／人\n高氧 EAN　NT$5,000／人\n緊急反應 EFR　NT$4,500／人\n救援 Rescue　NT$8,000／人\n潛水長 DM　NT$38,000／人\n\n\n進階課程請私訊我們獲取近一步資訊",
+          "formatting": {
+           "fontSize": 19,
+           "fontWeight": "normal",
+           "color": "#bfe3ee",
+           "textAlign": "start",
+           "decoration": "none",
+           "lineHeight": 1.6,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "LBDSkc1Mm5qzXFJd",
+      "type": "text",
+      "left": 188.45499999999993,
+      "top": 4306.003887836628,
+      "width": 160.00000000000003,
+      "height": 21.39999999999983,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "預訂",
+        "formatting": {
+         "fontSize": 18.000000000000004,
+         "fontWeight": "bold",
+         "color": "#ffffff",
+         "textAlign": "center",
+         "decoration": "none",
+         "lineHeight": 1.4,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LB9sHLZFhWPSG8v8",
+      "type": "text",
+      "left": 188.45499999999987,
+      "top": 4692.000000000002,
+      "width": 700.0000000000001,
+      "height": 53.000000000000185,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "下水前請先看",
+        "formatting": {
+         "fontSize": 45.00000000000001,
+         "fontWeight": "bold",
+         "color": "#ffffff",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.4,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LBT2FyWs0X1KLS0R",
+      "type": "text",
+      "left": 156.45499999999987,
+      "top": 4842.10632557429,
+      "width": 791.5000000000001,
+      "height": 246.39999999999995,
+      "opacity": 1,
+      "textRegions": [
+       {
+        "characters": "・有心臟病、高血壓、糖尿病、癲癇、氣喘、肺部疾病、耳鼻喉問題、\n    近期動過手術或懷孕，不建議潛水，或需先經醫師評估。\n ",
+        "formatting": {
+         "fontSize": 21.000000000000004,
+         "fontWeight": "normal",
+         "color": "#ffffff",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.8,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       },
+       {
+        "characters": "   報名時會請你填 PADI 健康問卷。",
+        "formatting": {
+         "fontSize": 21.000000000000004,
+         "fontWeight": "normal",
+         "color": "#edc40f",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.8,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       },
+       {
+        "characters": "\n・潛水後至少間隔 12–18 小時再搭飛機。\n・潛水前 8–12 小時不喝酒；前一晚睡飽，感冒鼻塞請改期。\n・天候或海況不佳時，教練會以安全為優先調整或取消，\n    退款方式請見〈退款與改期政策〉。",
+        "formatting": {
+         "fontSize": 21.000000000000004,
+         "fontWeight": "normal",
+         "color": "#ffffff",
+         "textAlign": "start",
+         "decoration": "none",
+         "lineHeight": 1.8,
+         "letterSpacing": 0,
+         "link": ""
+        }
+       }
+      ]
+     },
+     {
+      "id": "LBBSSwQHrgxhb4Dm",
+      "type": "group",
+      "left": -4.545000000000073,
+      "top": 5028.50632557429,
+      "width": 0,
+      "height": 0,
+      "children": [
+       {
+        "id": "LBcDp3Bp6FKZ0GSb",
+        "type": "shape",
+        "left": 73.67408247881167,
+        "top": 5724.632710376415,
+        "width": 1301.8998739240092,
+        "height": 11.454991320838646,
+        "opacity": 0.19999999999999996,
+        "paths": [
+         {
+          "fill": {
+           "color": {
+            "type": "solid",
+            "color": "#ffffff"
+           }
+          },
+          "cornerRounding": 0
+         }
+        ]
+       },
+       {
+        "id": "LBkvqG7yH8W7qXrz",
+        "type": "rect",
+        "left": -4.545000000000073,
+        "top": 5028.50632557429,
+        "width": 1440.0000000000014,
+        "height": 679.9999999999993,
+        "rotation": 0,
+        "alt": "龍洞岩岸藍白版畫銜接深藍聯絡資訊區"
+       },
+       {
+        "id": "LB7C3BnPHHPZtdBJ",
+        "type": "text",
+        "left": 118.20229886458867,
+        "top": 5634.792466365024,
+        "width": 929.928481374292,
+        "height": 58.882550086159725,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "準備好下水了嗎？",
+          "formatting": {
+           "fontSize": 49.23698919436075,
+           "fontWeight": "bold",
+           "color": "#efe8da",
+           "textAlign": "start",
+           "decoration": "none",
+           "lineHeight": 1.4,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LBF8T9QsNGmTMlTV",
+        "type": "shape",
+        "left": 573.3833447730506,
+        "top": 5626.888074273343,
+        "width": 255.73033237793223,
+        "height": 69.74463610307242,
+        "opacity": 1,
+        "paths": [
+         {
+          "fill": {
+           "color": {
+            "type": "solid",
+            "color": "#ec6b0c"
+           }
+          },
+          "cornerRounding": 30
+         }
+        ]
+       },
+       {
+        "id": "LBr6dWc7BJY1KZ97",
+        "type": "text",
+        "left": 567.7507173259364,
+        "top": 5644.857634645809,
+        "width": 255.73033237793035,
+        "height": 25.805515358136606,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "預訂課程",
+          "formatting": {
+           "fontSize": 22.08580143263944,
+           "fontWeight": "bold",
+           "color": "#ffffff",
+           "textAlign": "center",
+           "decoration": "none",
+           "lineHeight": 1.4,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LBHgJW3TGgB2cX65",
+        "type": "shape",
+        "left": 844.8863637192867,
+        "top": 5626.888074273342,
+        "width": 209.23390830921574,
+        "height": 69.74463610307191,
+        "opacity": 1,
+        "paths": [
+         {
+          "fill": {
+           "color": {
+            "type": "solid",
+            "color": "#0a1c2e"
+           }
+          },
+          "cornerRounding": 30,
+          "stroke": {
+           "weight": 2,
+           "color": {
+            "type": "solid",
+            "color": "#efe8da"
+           }
+          }
+         }
+        ]
+       },
+       {
+        "id": "LB91g58TgHvWcRw7",
+        "type": "text",
+        "left": 844.8863637192867,
+        "top": 5644.857634645809,
+        "width": 209.23390830921574,
+        "height": 25.805515358136606,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "聯絡我們",
+          "formatting": {
+           "fontSize": 22.08580143263944,
+           "fontWeight": "bold",
+           "color": "#efe8da",
+           "textAlign": "center",
+           "decoration": "none",
+           "lineHeight": 1.4,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LBQxRF3sx3fHzvDY",
+        "type": "text",
+        "left": 124.60281475804248,
+        "top": 5768.534799341183,
+        "width": 464.964240687146,
+        "height": 29.8854,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "The Reef 綠芙｜",
+          "formatting": {
+           "fontSize": 25.573,
+           "fontWeight": "bold",
+           "color": "#efe8da",
+           "textAlign": "start",
+           "decoration": "none",
+           "lineHeight": 1.4,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         },
+         {
+          "characters": "龍洞館",
+          "formatting": {
+           "fontSize": 25.573,
+           "fontWeight": "bold",
+           "color": "#ec6c0c",
+           "textAlign": "start",
+           "decoration": "none",
+           "lineHeight": 1.4,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LBSDGFj4DsFtwGsX",
+        "type": "text",
+        "left": 124.60281475804283,
+        "top": 5826.655329427076,
+        "width": 697.4463610307191,
+        "height": 54.89052,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "潛伴有限公司　統一編號 83201186\nInstagram　@pioneerdiver",
+          "formatting": {
+           "fontSize": 18.5158,
+           "fontWeight": "normal",
+           "color": "#efe8da",
+           "textAlign": "start",
+           "decoration": "none",
+           "lineHeight": 1.8,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LBR0SVpKRG7RDq9k",
+        "type": "text",
+        "left": 844.1945507400254,
+        "top": 5826.655329427076,
+        "width": 255.73033237793035,
+        "height": 86.48334876780918,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "服務條款\n隱私權政策\n退款與改期政策",
+          "formatting": {
+           "fontSize": 18.598569627485844,
+           "fontWeight": "normal",
+           "color": "#efe8da",
+           "textAlign": "start",
+           "decoration": "underline",
+           "lineHeight": 1.8,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LBCbWRdqV2zcq1ml",
+        "type": "text",
+        "left": 1193.8685846503129,
+        "top": 5859.202826275176,
+        "width": 232.482120343573,
+        "height": 53.93585191970895,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "Instagram\nLINE 尚未開通",
+          "formatting": {
+           "fontSize": 18.59856962748584,
+           "fontWeight": "normal",
+           "color": "#efe8da",
+           "textAlign": "start",
+           "decoration": "none",
+           "lineHeight": 1.8,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LBx7FT2CTcfdfk73",
+        "type": "text",
+        "left": 124.60281475804248,
+        "top": 5942.545849427076,
+        "width": 464.964240687146,
+        "height": 15.146099711376621,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "© 2026 The Reef Diving",
+          "formatting": {
+           "fontSize": 13.364205627685251,
+           "fontWeight": "normal",
+           "color": "#8fa3b8",
+           "textAlign": "start",
+           "decoration": "none",
+           "lineHeight": 1.4,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "LBdMqtRX1zc13zCQ",
+      "type": "group",
+      "left": -1.1368683772161603e-13,
+      "top": 0,
+      "width": 0,
+      "height": 0,
+      "children": [
+       {
+        "id": "LBDl1Mgq1NK7BPsg",
+        "type": "shape",
+        "left": -1.1368683772161603e-13,
+        "top": 0,
+        "width": 1440.0000000000002,
+        "height": 137.85678668236912,
+        "opacity": 1,
+        "paths": [
+         {
+          "fill": {
+           "color": {
+            "type": "solid",
+            "color": "#0b3051"
+           }
+          },
+          "cornerRounding": 0
+         }
+        ]
+       },
+       {
+        "id": "LBpQ3lw4b8swn49T",
+        "type": "rect",
+        "left": 1287.8198798779824,
+        "top": 4.5721810227408355,
+        "width": 111.83704735962927,
+        "height": 137.22337099341019,
+        "rotation": 0,
+        "alt": "太陽"
+       },
+       {
+        "id": "LBVZ4PrWHpFcRjDr",
+        "type": "shape",
+        "left": 1195.7035602804247,
+        "top": 57.24528664374327,
+        "width": 137.85678668236903,
+        "height": 47.265184005383674,
+        "opacity": 1,
+        "paths": [
+         {
+          "fill": {
+           "color": {
+            "type": "solid",
+            "color": "#ec6b0c"
+           }
+          },
+          "cornerRounding": 24
+         }
+        ]
+       },
+       {
+        "id": "LB8PVq4yY07wwZp9",
+        "type": "rect",
+        "left": 473.7852220296784,
+        "top": 60.088151751363775,
+        "width": 72.42955594064334,
+        "height": 42.371290225276354,
+        "rotation": 0,
+        "alt": "潛水員圖示"
+       },
+       {
+        "id": "LBp8wHqtcRM41DzY",
+        "type": "rect",
+        "left": 1358.2043007842483,
+        "top": 34.10811623073117,
+        "width": 53.632955563235406,
+        "height": 45.31984745093391,
+        "rotation": 31.675453621958972,
+        "alt": "魚"
+       },
+       {
+        "id": "LBHYw4sbrsnT2s7p",
+        "type": "rect",
+        "left": 40.323288195641055,
+        "top": 15.149230809519231,
+        "width": 301.1554720542838,
+        "height": 111.12547391668294,
+        "rotation": 0,
+        "alt": "logo"
+       },
+       {
+        "id": "LB4SQj4X75G9bWTc",
+        "type": "text",
+        "left": 633.0227804403316,
+        "top": 66.8646155265564,
+        "width": 557.9772195596684,
+        "height": 25.623,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "課程　關於　中｜EN",
+          "formatting": {
+           "fontSize": 21.885,
+           "fontWeight": "normal",
+           "color": "#ffffff",
+           "textAlign": "start",
+           "decoration": "none",
+           "lineHeight": 1.4,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LBGf6bj4B3vMMKVd",
+        "type": "text",
+        "left": 1195.7035602804247,
+        "top": 69.06158264508917,
+        "width": 137.85678668236903,
+        "height": 21.072394535733554,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "預訂",
+          "formatting": {
+           "fontSize": 17.724444002018874,
+           "fontWeight": "bold",
+           "color": "#ffffff",
+           "textAlign": "center",
+           "decoration": "none",
+           "lineHeight": 1.4,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "LBNJWBtSKy8K8NmG",
+      "type": "group",
+      "left": 880,
+      "top": 58,
+      "width": 0,
+      "height": 0,
+      "children": [
+       {
+        "id": "LBxLZTB5NPSbv6Wz",
+        "type": "shape",
+        "left": 880,
+        "top": 58,
+        "width": 250,
+        "height": 46,
+        "opacity": 1,
+        "paths": [
+         {
+          "fill": {
+           "color": {
+            "type": "solid",
+            "color": "#0b3051"
+           }
+          },
+          "cornerRounding": 23,
+          "stroke": {
+           "weight": 2,
+           "color": {
+            "type": "solid",
+            "color": "#efe8da"
+           }
+          }
+         }
+        ]
+       },
+       {
+        "id": "LBQt20rgm2670t6p",
+        "type": "text",
+        "left": 905.1335825850783,
+        "top": 70.3,
+        "width": 70,
+        "height": 21.4,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "綠島館",
+          "formatting": {
+           "fontSize": 18,
+           "fontWeight": "normal",
+           "color": "#8fa3b8",
+           "textAlign": "center",
+           "decoration": "none",
+           "lineHeight": 1.4,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LBYHsfxq8bCMshfZ",
+        "type": "text",
+        "left": 990.0000000000001,
+        "top": 70.3,
+        "width": 30,
+        "height": 21.4,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "⇄",
+          "formatting": {
+           "fontSize": 18,
+           "fontWeight": "normal",
+           "color": "#efe8da",
+           "textAlign": "center",
+           "decoration": "none",
+           "lineHeight": 1.4,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       },
+       {
+        "id": "LBqCks79GRkvpk8d",
+        "type": "text",
+        "left": 1030.2172768352016,
+        "top": 70.3,
+        "width": 80,
+        "height": 21.4,
+        "opacity": 1,
+        "textRegions": [
+         {
+          "characters": "龍洞館",
+          "formatting": {
+           "fontSize": 18,
+           "fontWeight": "bold",
+           "color": "#ffffff",
+           "textAlign": "center",
+           "decoration": "none",
+           "lineHeight": 1.4,
+           "letterSpacing": 0,
+           "link": ""
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
