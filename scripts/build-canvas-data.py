@@ -321,6 +321,10 @@ def popup_groups(cfg, allel, items):
     點連到 #<id> 的連結、或網址帶 #<id> 時打開（src/assets/js/canvas-popup.js）。"""
     out = []
     for pp in cfg.get("popups", []):
+        if pp.get("from"):  # from＝另一頁的代號：沿用那一頁的同一個視窗（文字、連結、字級照那一頁的設定），只有位置用這頁的 at
+            g = popup_from(pp)
+            out.append(g)
+            continue
         box = allel[pp["box"]]
         x0, y0 = box["left"], box["top"]
         p = box["paths"][0]
@@ -342,6 +346,27 @@ def popup_groups(cfg, allel, items):
     return out
 
 
+def popup_from(pp):
+    """popups 的 from（opt-in）：例如龍洞館關於頁的公車時刻表＝首頁那個視窗。讀來源頁的設定和 Canva 元素檔，
+    照來源頁的方式做出視窗（元素經過同樣的 overrides、textScale、autoLinks），位置改成這頁的 at＝[x, y]（電腦版左上角）。"""
+    src = PAGES[pp["from"]]
+    d = json.load(open(os.path.join(ROOT, "docs", src["canva"])))
+    sall = {}
+
+    def index(es):
+        for e in es:
+            sall[e["id"]] = e
+            index(e.get("children") or [])
+    index(d["design_content"]["pages"][0]["elements"])
+    spp = next(x for x in src["popups"] if x["id"] == pp["id"])
+    sc = src.get("textScale", 1)
+    ids = list(spp["members"]) + [spp["close"]] if spp.get("close") else list(spp["members"])
+    items = [auto_links(text_item(sall[i], src.get("overrides", {}).get(i, {}), sc), src.get("autoLinks", {}), src.get("autoLinksUnderline", ())) for i in ids]
+    g = popup_groups({"popups": [spp]}, sall, items)[0]
+    g["x"], g["y"] = pp["at"]
+    return g
+
+
 def erase_base(im, rects):
     """baseErase（opt-in）：底圖上要拿掉的細長東西（例如 FAQ 分隔線，網頁自己畫）：每個範圍用上下兩列像素線性內插補掉。"""
     import numpy as np
@@ -352,6 +377,20 @@ def erase_base(im, rects):
         for k, y in enumerate(range(y0, y1)):
             t = (k + 1) / n
             a[y, x0:x1] = top * (1 - t) + bot * t
+    return Image.fromarray(a.round().astype("uint8"), "RGB")
+
+
+def erase_cols(im, rects):
+    """直的細線用左右兩欄像素線性內插補掉（erase_base 是上下內插，給橫線用）。"""
+    import numpy as np
+    a = np.array(im).astype(float)
+    for x0, y0, x1, y1 in rects:
+        y0, y1 = max(0, y0), min(a.shape[0], y1)
+        left, right = a[y0:y1, x0 - 1], a[y0:y1, x1]
+        n = x1 - x0 + 1
+        for k, x in enumerate(range(x0, x1)):
+            t = (k + 1) / n
+            a[y0:y1, x] = left * (1 - t) + right * t
     return Image.fromarray(a.round().astype("uint8"), "RGB")
 
 
@@ -523,6 +562,11 @@ def main():
         out["sections"].append(sec)
         if not json_only:
             im.crop((0, a, 1440, b)).save(os.path.join(imgdir, sec["img"]), "WEBP", quality=88, method=6)
+            # mobileErase（opt-in）：{段: [[x0, y0, x1, y1], ...]（整頁座標）} → 另存手機用的修圖版 <頁>_s_<段>_m.webp
+            #   （例如龍洞館首頁開場：手機插圖窗只到海平面，底圖上往下延伸的直線剩一小截，拿掉；電腦版底圖不變）
+            if k in cfg.get("mobileErase", {}):
+                mim = erase_cols(im.crop((0, a, 1440, b)), [[x0, y0 - a, x1, y1 - a] for x0, y0, x1, y1 in cfg["mobileErase"][k]])
+                mim.save(os.path.join(imgdir, f"{key}_s_{k}_m.webp"), "WEBP", quality=88, method=6)
     json.dump(out, open(os.path.join(ROOT, "src", "_data", key + ".json"), "w"), ensure_ascii=False, indent=1)
     print("寫入", key, [(s["key"], len(s["items"])) for s in out["sections"]])
 

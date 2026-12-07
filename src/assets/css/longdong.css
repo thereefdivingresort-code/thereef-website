@@ -117,3 +117,12 @@
 /* ===== 課程頁（ld_courses） ===== */
 /* 開場「向下捲動」（資料檔 cls hc-dscroll）：照綠島館首頁電腦版，字下面一條 2px 白色細線（綠島館的線在底圖裡，這裡用 CSS 畫） */
 .hc-t.hc-dscroll::after { content: ""; position: absolute; left: 50%; top: calc(100% + 5px); width: 2px; height: 36px; margin-left: -1px; background: #fff; }
+
+/* ===== 首頁手機開場：「0 m 海平面」貼在海平面上（照片窗只到海平面，字不被切掉） ===== */
+@media (max-width: 768px) {
+  .hc-page-ld_home .hc-mband > .hc-mbt[data-id="LBhcj7Bkrq4Blz0H"] { top: auto !important; bottom: 8px; }
+}
+/* 首頁手機「我們在哪裡」：「查看公車時刻表 →」自己一行（接在公車那行下面、跟「都在…」對齊），不在連結中間換行；電腦版照 Canva 接在「下車」後面 */
+@media (max-width: 768px) {
+  .hc-page-ld_home [data-id="LBygdyKXRkLWnQtv"] > a[href="#bus"] { display: block; width: fit-content; margin-left: 3em; white-space: nowrap; }
+}

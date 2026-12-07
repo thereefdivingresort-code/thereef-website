@@ -11,7 +11,8 @@ def page(footer, legal_open):
         "open": {"bg": {"none": True, "color": "#0b3051", "shade": "linear-gradient(#0b3051, #3f6f97)"}, "pad": "0 0 0", "blocks": [
             {"items": ["LB5vsHgKZQkpGxlf", {"ref": "LBXw4DS2Ym8kwQpn", "fs": 44}, "LBMGD4nPQP3T40Rd"], "pad": "40px 22px 0", "gap": 12},
             {"items": ["LBPg3KYnPBRDwWJ9", "LB6VdhyY18qZJWWk"], "cls": "btns"},
-            {"band": [0, 140, 1440, 1000], "img": True, "fish": False, "cls": "fade", "texts": ["LBhcj7Bkrq4Blz0H"]},
+            # 照片窗只到海平面（y 921）：水面下的淺藍直接接下一段的底圖，不會有兩種比例的淺藍色帶；直線用修圖版拿掉；「0 m 海平面」貼在水面上（longdong.css）
+            {"band": [0, 140, 1440, 921], "img": True, "fish": False, "cls": "fade", "texts": ["LBhcj7Bkrq4Blz0H"], "src": "ld_home_s_open_m.webp"},
             ],
             "hide": ["LBVd2TLRvYsrsLvf"]},
         "intro": {"bg": {"x": 30}, "pad": "40px 0 8px", "blocks": [

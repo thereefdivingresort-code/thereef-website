@@ -796,14 +796,15 @@
        0,
        140,
        1440,
-       1000
+       921
       ],
       "img": true,
       "fish": false,
       "cls": "fade",
       "texts": [
        "LBhcj7Bkrq4Blz0H"
-      ]
+      ],
+      "src": "ld_home_s_open_m.webp"
      }
     ],
     "hide": [

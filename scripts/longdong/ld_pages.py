@@ -226,9 +226,9 @@ def _about():
                                        {"t": "\n信箱｜", "c": N}, {"t": "thereef.divingresort@gmail.com", "c": N, "href": MAIL},
                                        {"t": "\nLINE 官方帳號｜", "c": N}, {"t": "@011adpiv", "c": N, "href": LINE, "newTab": True},
                                        {"t": "\n客服時間｜9:00–18:00\n綠芙登記地址｜台東縣綠島鄉公館村柴口 172 號之 2", "c": N}]},
-        # Google 地圖：龍洞館地址；公車時刻表：開首頁的公車時刻表視窗（/longdong/#bus）
+        # Google 地圖：龍洞館地址；公車時刻表：在這頁打開公車時刻表視窗（同首頁那個，見下方 popups；不跳到首頁）
         "LB4kmtqNfW9GCtjj": {"spans": [{"t": "在 Google 地圖開啟 →", "c": O, "href": MAP, "newTab": True, "ul": True}, {"t": "　　", "c": O},
-                                       {"t": "查看公車時刻表 →", "c": O, "href": LD + "/#bus", "ul": True}]},
+                                       {"t": "查看公車時刻表 →", "c": O, "href": "#bus", "ul": True}]},
         "LBmtSX0gzC0MwkJK": {"text": "留言給我們 or KEN"},
         # KEN 條列：最後一行照 Canva 換行（同綠島館）
         "LBsBjfLDLS4xKdG9": {"text": "從小在關島長大\n在菲律賓及澳洲長期教學\n\n中英台語多聲道\n30年以上的潛水教學資歷\n水下兇巴巴只是怕你會危險\n水上不正經基本是他的常態\n想去世界各地的潛點問他沒錯\n他是活字典。"},
@@ -276,6 +276,10 @@ def _about():
             "submit": ("LB1sRDyM0rrMKr6X", "LBw3JKkCPrrD3KmH"),
             "msg": {"x": 403.4, "w": 830},
         },
+        # 公車時刻表視窗：內容、連結沿用首頁（ld_cfg_home.py popups，文字照 home-canva-elements.json）；
+        #   電腦版放在「聯絡我們」右邊插圖上（下緣約在「查看公車時刻表 →」那行），手機版同首頁是畫面正中間的卡片
+        "popups": [{"id": "bus", "from": "ld_home", "at": [760, 1370]}],
+        "scripts": ["/assets/js/canvas-popup.js"],
         "autoLinks": LD_LEGAL_LINKS,
         "overrides": ov,
     }
