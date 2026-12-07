@@ -240,6 +240,67 @@ def form_items(fm, allel, items, sc):
     return out
 
 
+def faq_item(fq, allel, sc):
+    """faq（opt-in）：Canva 的 FAQ（題目文字＋答案文字＋／－記號）→ 版型的 kind "faq"（details/summary 手風琴，同綠島館首頁）。
+    q＝題目 id（由上往下）；a＝{題目 id: 答案 id}（Canva 沒有答案的題目顯示 missing，預設「答案待補」，FAQ 結構化標記會略過）；
+    sign＝一個＋／－記號的 id（取顏色、字級）；open＝預設展開第幾題（預設 [0]）；w／rowH／lineH／lineOp＝寬、每題高、分隔線粗細與透明度。"""
+    qs = [allel[i] for i in fq["q"]]
+    f0 = qs[1 if len(qs) > 1 else 0]["textRegions"][0]["formatting"]  # 收合題目的樣式（第一題展開＝粗體）
+    a0 = allel[next(iter(fq["a"].values()))]
+    fa = a0["textRegions"][0]["formatting"]
+    sg = allel[fq["sign"]]["textRegions"][0]["formatting"]
+    rows = []
+    for i, q in enumerate(qs):
+        aid = fq["a"].get(q["id"])
+        a = "".join(g["characters"] for g in allel[aid]["textRegions"]).rstrip("\n") if aid else fq.get("missing", "答案待補")
+        rows.append({"q": "".join(g["characters"] for g in q["textRegions"]).rstrip("\n"), "a": a, "open": i in fq.get("open", [0])})
+    return {"kind": "faq", "x": r(qs[0]["left"]), "y": r(qs[0]["top"]), "w": fq.get("w", 1120),
+            "rowH": fq.get("rowH", 80), "lineH": fq.get("lineH", 8), "lineOp": fq.get("lineOp", 0.25),
+            "q": {"fs": r(f0["fontSize"] * sc), "color": f0["color"], "lh": f0["lineHeight"]},
+            "a": {"fs": r(fa["fontSize"] * sc), "color": fa["color"], "lh": fa["lineHeight"], "w": r(a0["width"])},
+            "sign": {"fs": r(sg["fontSize"]), "color": sg["color"]}, "items": rows}
+
+
+def popup_groups(cfg, allel, items):
+    """popups（opt-in）：設計稿畫在頁面上的彈出視窗（例如公車時刻表）。box＝視窗底的形狀（位置、圓角、底色、框線照 Canva），
+    members＝視窗裡的文字，close＝「✕」文字（變成關閉按鈕）。成員從段落拿出來，座標換成相對視窗左上角；網頁預設隱藏，
+    點連到 #<id> 的連結、或網址帶 #<id> 時打開（src/assets/js/canvas-popup.js）。"""
+    out = []
+    for pp in cfg.get("popups", []):
+        box = allel[pp["box"]]
+        x0, y0 = box["left"], box["top"]
+        p = box["paths"][0]
+        st = p.get("stroke") or {}
+        g = {"id": pp["id"], "label": pp["label"], "x": r(x0), "y": r(y0), "w": r(box["width"]), "h": r(box["height"]),
+             "radius": p["cornerRounding"], "bg": p["fill"]["color"]["color"], "op": r(box.get("opacity", 1), 2), "items": []}
+        if st.get("weight"):
+            g.update({"bw": st["weight"], "bc": st["color"]["color"]})
+        ids = set(pp["members"]) | {pp.get("close")}
+        for it in [i for i in items if i.get("id") in ids]:
+            items.remove(it)
+            it2 = dict(it)
+            it2["x"], it2["y"] = r(it["x"] - x0), r(it["y"] - y0)
+            if it["id"] == pp.get("close"):
+                g["close"] = it2
+            else:
+                g["items"].append(it2)
+        out.append(g)
+    return out
+
+
+def erase_base(im, rects):
+    """baseErase（opt-in）：底圖上要拿掉的細長東西（例如 FAQ 分隔線，網頁自己畫）：每個範圍用上下兩列像素線性內插補掉。"""
+    import numpy as np
+    a = np.array(im).astype(float)
+    for x0, y0, x1, y1 in rects:
+        top, bot = a[y0 - 1, x0:x1], a[y1, x0:x1]
+        n = y1 - y0 + 1
+        for k, y in enumerate(range(y0, y1)):
+            t = (k + 1) / n
+            a[y, x0:x1] = top * (1 - t) + bot * t
+    return Image.fromarray(a.round().astype("uint8"), "RGB")
+
+
 def main():
     key, base = sys.argv[1], sys.argv[2]
     cfg = PAGES[key]
@@ -261,6 +322,9 @@ def main():
         skip |= {ph for _, ph, _, _ in fm["fields"]} | {fm["submit"][1]}
     sc = cfg.get("textScale", 1)
     items = []
+    fq = cfg.get("faq")
+    if fq:  # FAQ：第一題的位置放整個手風琴；其他題目、答案、＋／－記號不另外放
+        skip |= set(fq["q"][1:]) | set(fq["a"].values()) | set(fq.get("skip", [])) | {fq["sign"]}
 
     def walk(e):
         if e["id"] in skip or e["id"] in pair_text:
@@ -271,6 +335,9 @@ def main():
             b = button(sh, tx, cfg["buttons"][e["id"]], sc)
             b["_gid"] = e["id"]
             items.append(b)
+            return
+        if fq and e["id"] == fq["q"][0]:
+            items.append(faq_item(fq, allel, sc))
             return
         if e["id"] in pair_shape:
             t, h = pair_shape[e["id"]]
@@ -308,6 +375,7 @@ def main():
 
     # 跟著捲動的卡片（右側目錄）：成員文字從段落裡拿出來，另外放在頁面層
     stickies = sticky_groups(cfg, allel, items, sc, key)
+    pops = popup_groups(cfg, allel, items)
 
     # 欄寬：參考段落的文字實際最右邊 → 其他段落縮到同寬（收在框內）
     texts = {i.get("id"): i for i in items if i["kind"] == "text"}
@@ -348,10 +416,16 @@ def main():
         out["form"] = fm["id"]
     if stickies:
         out["stickies"] = stickies
+    if pops:
+        out["popups"] = pops
     if cfg.get("css"):
         out["css"] = cfg["css"]
+    if cfg.get("scripts"):
+        out["scripts"] = cfg["scripts"]
     im = Image.open(base).convert("RGB")
     assert im.size == (1440, H), im.size
+    if cfg.get("baseErase"):
+        im = erase_base(im, cfg["baseErase"])
     for k, name, a, b in cfg["sections"]:
         sec = {"key": k, "name": name, "top": a, "height": b - a, "img": f"{key}_s_{k}.webp", "items": []}
         if k in cfg.get("shared", {}):

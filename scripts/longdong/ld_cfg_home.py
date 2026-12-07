@@ -1,0 +1,121 @@
+# 龍洞館 首頁（/longdong/，Canva DAHcCqbH_rg 第 1 頁，1440×8000）：ld_pages.py 會自動併進 PAGES（代號 ld_home）
+# 產生：python3 scripts/build-canvas-data.py ld_home /home/claude/canva/home_base.png /home/claude/canva/home_illus.png
+#   home_base.png＝去掉文字、按鈕、插圖、公車時刻表視窗的底圖；home_illus.png＝只留插圖的透明圖（位置跟 Canva 一樣）
+
+
+def _spans(eid):
+    """照 Canva 每一段的顏色、粗細做 spans（粗體的段加 fw 700）"""
+    import json, os
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    d = json.load(open(os.path.join(root, "docs", "longdong", "home-canva-elements.json")))
+
+    def find(es):
+        for e in es:
+            if e["id"] == eid:
+                return e
+            x = find(e.get("children") or [])
+            if x:
+                return x
+    out = []
+    for g in find(d["design_content"]["pages"][0]["elements"])["textRegions"]:
+        sp = {"t": g["characters"], "c": g["formatting"]["color"]}
+        if g["formatting"]["fontWeight"] == "bold":
+            sp["fw"] = 700
+        out.append(sp)
+    out[-1]["t"] = out[-1]["t"].rstrip("\n")
+    return out
+
+
+def page():
+    from ld_pages import head_footer, LD, LD_LEGAL_LINKS, MAP
+    pairs, ov = head_footer("LB6L33hH43gv4DFq", ("LBfPCS5VBfwyQGJg", "LB9QMFcsjcBSZ9yT"), ("LB7JJpqJ3ysvddwL", "LBhXYvK9q3tjk7PJ"),
+                            {"book": ("LBH0zXfcB7jRtkl1", "LBcYyZqJC2m7xtpq"), "contact": ("LB1QKTqsJyzJZxHz", "LBRb9X9bhQWSLs09"),
+                             "legal": "LB1cKmQkw3JM7PQc", "social": ("LB4Cv7tLfQr50ff8", "LINE 尚未開通")})
+    N, O = "#12355b", "#ec6b0c"
+    ov.update({
+        # 公車時刻表內文：Canva 是粗體路線＋一般字班次（產生器整段用第一段的粗細，這裡逐段照 Canva）
+        "LBXNPLJsc43L75ST": {"fw": 400, "spans": _spans("LBXNPLJsc43L75ST")},
+        # 連結
+        "LB6VdhyY18qZJWWk": {"href": LD + "/courses/"},           # 開場 選擇潛水課程 →
+        "LB8CyMjXdCfF19qP": {"href": LD + "/courses/#plans"},     # 30 m 看 Fun Dive 方案 →
+        "LBWKWdRbFGd47TtQ": {"href": "#top"},                     # 回到頂部（箭頭在底圖）
+        "LBD5StXp8FDM7N9d": {"spans": [{"t": "在 Google 地圖開啟 →", "c": N, "href": MAP, "newTab": True}, {"t": "　　　", "c": N},
+                                       {"t": "認識我們 →", "c": N, "href": LD + "/about/"}]},
+        # 「查看公車時刻表 →」：打開本頁的公車時刻表視窗（關於頁連 /longdong/#bus 也會打開）
+        "LBygdyKXRkLWnQtv": {"spans": [{"t": "地址｜新北市貢寮區和美村龍洞街 62-7 號\n開車｜國道 1 號接台 62 線，瑞濱下，接台 2 線往宜蘭方向\n公車｜台鐵瑞芳站轉 886，或台鐵基隆站轉 791，\n　　　都在「龍洞灣海洋公園」下車　", "c": N},
+                                       {"t": "查看公車時刻表\u00a0→", "c": O, "href": "#bus", "ul": True}]},
+        # 公車時刻表視窗：即時班次連結（Canva 文字本身帶的網址），開新分頁
+        "LBW5fm5Ml8T78BJx": {"spans": [{"t": "查看 886 即時班次 →", "c": O, "href": "https://pda5284.gov.taipei/MQS/routeinfo.jsp?rid=16565", "newTab": True}]},
+        "LBk0skK0RklvND93": {"spans": [{"t": "查看 791 即時班次 →", "c": O, "href": "https://ebus.gov.taipei/Route/RouteSchedule?routeid=0400079100", "newTab": True}]},
+        # 錯字：「聲變得」→「聲音變得」（其他字照 Canva）
+        "LBsGG1pMdKRPdRQk": {"text": "在水下聽不見平常的喧囂；呼吸器、氣泡和海水裡的聲音變得格外明顯，注意力從日常生活轉移到自己的呼吸與眼前的景色，絕對是最好的解憂特效藥。"},
+    })
+    return {
+        "canva": "longdong/home-canva-elements.json",
+        # LBym5MXyKMhd52zs「綠芙｜龍洞館」：地圖插畫上已經有同樣的字（底圖裡），這個文字框位置在地圖上緣，放了會重複
+        "skip": ["LBym5MXyKMhd52zs"],
+        "title": "龍洞館",
+        "active": None,
+        "homeUrl": LD + "/",
+        "css": "/assets/css/longdong.css",
+        "scripts": ["/assets/js/canvas-popup.js"],
+        "buttonIds": True,
+        "textScale": 0.9,
+        "sections": [
+            ("open", "開場", 0, 1000),
+            ("intro", "只要一小時就能抵達龍洞", 1000, 1460),
+            ("try", "體驗潛水", 1460, 1990),
+            ("reef12", "12 m", 1990, 2900),
+            ("ow", "18 m／OW", 2900, 3830),
+            ("aow", "30 m／AOW", 3830, 4700),
+            ("creatures", "龍洞生物", 4700, 5300),
+            ("faq", "FAQ", 5300, 6000),
+            ("location", "我們在哪裡", 6000, 7100),   # 「在 Google 地圖開啟 → 認識我們 →」在 y 7059，跟地址放同一段
+            ("footer", "頁尾", 7100, 8000),
+        ],
+        "pairs": pairs + [
+            ("LB7JJpqJ3ysvddwL", "LBslZJv1BBpDRTBg", "/"),                              # 館別切換鈕（⇄）
+            ("LBPg3KYnPBRDwWJ9", "LBgV70hMh7W9sdVw", LD + "/booking/"),                  # 開場 預訂課程
+            ("LBl2WB1N80GSt4Lf", "LB0V7WwqdRdbTzv9", LD + "/booking/?item=dsd"),         # 體驗潛水 預訂
+            ("LBHJbJ6YKh1rrHSw", "LBJwMJ26sSxPsmYp", LD + "/booking/?item=ow"),          # OW 預訂
+            ("LBGmhVjFGw9mj1TY", "LBWXlxzYGhVnMhVQ", LD + "/booking/?item=aow"),         # AOW 預訂
+        ],
+        # FAQ（同綠島館首頁：手風琴、第一題展開）。Canva 只有第一題有答案，其他題照 Canva 不補（顯示「答案待補」）
+        "faq": {
+            "q": ["LBlyNTmpkMLFZwFH", "LBJKw1StdGH9C1KV", "LBCVxL8C3BMs4R2p", "LBChn34LQH15l92X", "LB3m8JfJRDWJGtXX"],
+            "a": {"LBlyNTmpkMLFZwFH": "LBwFkWNkqVLp3hQs"},
+            "sign": "LBQLdDY36x1qM6Ty",
+            "skip": ["LBGqWR9FSDcXQgwm", "LB153ZGHf2Tr495v", "LBcP2zwKVvJK987y", "LBhK68v3bcrVLkWK"],
+            "w": 1120, "rowH": 80, "lineH": 8, "lineOp": 0.25,
+        },
+        # 底圖裡的 FAQ 分隔線（第一題展開的樣子）拿掉，改由網頁畫（展開別題時線才會跟著移動）
+        "baseErase": [[166, y - 1, 1291, y + 10] for y in (5554, 5624, 5704, 5784, 5864)],
+        # 公車時刻表視窗：照 Canva 位置（地址右邊）彈出；手機上是置中的卡片
+        "popups": [{
+            "id": "bus", "label": "搭公車到龍洞館", "box": "LBCRVL0YZ6mGcmBb", "close": "LBJmw5PMKb2QFTLg",
+            "members": ["LB86n9jNSgkG6y1s", "LBXNPLJsc43L75ST", "LBW5fm5Ml8T78BJx", "LBk0skK0RklvND93", "LBQm6bsq391cC7XD"],
+        }],
+        # 插圖（設計師動畫說明 B01–B08）：進場方向照說明，「整體上下飄動」＝float
+        "illustrations": {
+            "LBZ2684Qw3zH1sCt": {"code": "B01", "file": "ld_home_B01_boxfish", "name": "點斑箱魨幼魚",
+                                 "anim": {"dx": 80, "dy": 0, "dur": 1.0, "delay": 0, "float": 4.5}},
+            "LBcms39fn1gQPNZl": {"code": "B02", "file": "ld_home_B02_damselfish", "name": "藍色雀鯛魚群",
+                                 "anim": {"dx": -60, "dy": 0, "dur": 1.6, "delay": 0, "float": 0, "wobble": 8}},
+            "LBXHbsvK6Bpb7LDP": {"code": "B03", "file": "ld_home_B03_cuttlefish", "name": "圖氏後烏賊",
+                                 "anim": {"dx": -80, "dy": 0, "dur": 1.2, "delay": 0, "float": 5}},
+            "LB1fhqcqV0Bfc9kT": {"code": "B04", "file": "ld_home_B04_nudibranch", "name": "海蛞蝓",
+                                 "anim": {"dx": 60, "dy": 0, "dur": 1.0, "delay": 0.1, "float": 0}},
+            "LBdpLzCscW6NNYqH": {"code": "B05", "file": "ld_home_B05_squid", "name": "軟絲",
+                                 "anim": {"dx": -60, "dy": 0, "dur": 1.2, "delay": 0, "float": 5}},
+            "LBYTsnDG6GzmStXy": {"code": "B05b", "file": "ld_home_B05b_school", "name": "沿礁藍色小魚群",
+                                 "anim": {"dx": 0, "dy": 0, "dur": 1.4, "delay": 0.3, "float": 0, "wobble": 9}},
+            "LBrVN4JmPSnVFR8p": {"code": "B06", "file": "ld_home_B06_snappers", "name": "四線笛鯛", "with": ["LB8FNXxT5ZBGc8j6"],
+                                 "anim": {"dx": -80, "dy": 0, "dur": 1.0, "delay": 0, "float": 4.5}},
+            "LB2jNgVP8PfQJP4M": {"code": "B07", "file": "ld_home_B07_shrimp", "name": "油彩蠟膜蝦",
+                                 "anim": {"dx": 60, "dy": 0, "dur": 1.0, "delay": 0, "float": 0}},
+            "LBWgRgB22hGmHVyq": {"code": "B08", "file": "ld_home_B08_ghostpipefish", "name": "瑰麗剃刀魚",
+                                 "anim": {"dx": -60, "dy": 0, "dur": 1.2, "delay": 0.15, "float": 5}},
+        },
+        "autoLinks": LD_LEGAL_LINKS,
+        "overrides": ov,
+    }
