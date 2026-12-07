@@ -2,7 +2,7 @@
 # Canva 第 7 頁沒有頁首頁尾：scripts/longdong/booking_compose.py 把關於頁的頁首、頁尾接上去（預訂頁元素 y＋138、頁尾接在 1898）。
 # 產生：python3 scripts/longdong/booking_compose.py /home/claude/canva/about_base.png /home/claude/canva/booking_base.png /home/claude/canva/booking_page_base.png
 #       python3 scripts/build-canvas-data.py ld_booking /home/claude/canva/booking_page_base.png
-# 互動（選日期、選項目、算金額、「下一步」先請客人＋LINE）在 src/assets/js/ld-booking.js；第 2–4 步、金流還沒做（等 Ambre 確認）。
+# 互動（選日期、選項目、算金額）＋第 2–4 步（填資料、確認條款、付款；比照綠島館，12/07）在 src/assets/js/ld-booking.js；金流同綠島館還沒開通。
 
 
 def page():
@@ -39,7 +39,7 @@ def page():
             ("form", "選購＋訂單摘要", 498, 1898),
             ("footer", "頁尾", 1898, 2918),
         ],
-        # 「下一步：填資料」：沒有 JS 時直接開 LINE；有 JS 時 ld-booking.js 攔下來，記住選好的內容並顯示「第 2 步準備中」
+        # 「下一步：填資料」：沒有 JS 時直接開 LINE；有 JS 時 ld-booking.js 攔下來，進第 2 步（#step-2）
         "pairs": pairs + [("LBjb2LpTnDKkRtns", "LBvbPTsJqV6fPzQ3", "/"),
                           ("LBjsvv9lj01YtXR8", "LBRvwJ6vCW8tzdCl", LINE), ("LBVVHZh5JmbGnrw8", "LBXKGGSFnt0Z9vMm", LINE)],
         # 右側訂單摘要：跟著捲動（同條款頁目錄），停在合計列下緣
