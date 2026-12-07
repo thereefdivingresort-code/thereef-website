@@ -729,7 +729,7 @@
     {
      "kind": "text",
      "id": "LBB8JMZ5KxVtJrHv",
-     "x": 119.3,
+     "x": 121.7,
      "y": 568.0,
      "w": 941.9,
      "fs": 44.3,
@@ -741,42 +741,46 @@
     },
     {
      "kind": "button",
-     "x": 578.4,
-     "y": 564.6,
-     "w": 257.9,
-     "h": 69.7,
-     "radius": 30,
-     "bg": "#ec6b0c",
+     "x": 576.9,
+     "y": 571.5,
+     "w": 210,
+     "h": 56,
+     "radius": 28,
+     "bg": "#0a1c2e",
      "label": "預訂課程",
-     "fs": 19.9,
+     "fs": 16,
      "fw": 700,
-     "color": "#ffffff",
+     "color": "#efe8da",
      "href": "/longdong/booking/",
-     "id": "LBzpssyvvCpJnyN2"
+     "id": "LBzpssyvvCpJnyN2",
+     "bw": 2,
+     "bc": "#efe8da",
+     "cls": "hc-fbtn"
     },
     {
      "kind": "button",
-     "x": 852.3,
-     "y": 564.6,
-     "w": 211.0,
-     "h": 69.7,
-     "radius": 30,
+     "x": 802.9,
+     "y": 571.5,
+     "w": 210,
+     "h": 56,
+     "radius": 28,
      "bg": "#0a1c2e",
      "label": "聯絡我們",
-     "fs": 19.9,
+     "fs": 16,
      "fw": 700,
      "color": "#efe8da",
      "href": "/longdong/about/#contact",
      "bw": 2,
      "bc": "#efe8da",
-     "id": "LBjxTM7zTKF3ntN4"
+     "id": "LBjxTM7zTKF3ntN4",
+     "cls": "hc-fbtn"
     },
     {
      "kind": "text",
      "id": "LBKTKnp0WVhXG3db",
-     "x": 125.8,
+     "x": 128.1,
      "y": 703.9,
-     "w": 473.0,
+     "w": 469.0,
      "fs": 23.0,
      "fw": 700,
      "color": "#efe8da",
@@ -796,90 +800,106 @@
     {
      "kind": "text",
      "id": "LB9s65T50khF8VVy",
-     "x": 125.8,
+     "x": 128.1,
      "y": 759.3,
-     "w": 707.5,
+     "w": 701.4,
      "fs": 16.7,
      "fw": 400,
      "color": "#efe8da",
      "lh": 1.8,
      "align": "left",
-     "text": "潛伴有限公司　統一編號 83201186\nInstagram　@pioneerdiver"
+     "site": "companyLines",
+     "co": {
+      "address": "新北市貢寮區和美村龍洞街 62-7 號",
+      "instagramUrl": "https://www.instagram.com/pioneerdiver/",
+      "legalLinks": [
+       {
+        "label": "服務條款",
+        "href": "/longdong/terms/"
+       },
+       {
+        "label": "隱私權政策",
+        "href": "/longdong/privacy/"
+       },
+       {
+        "label": "退款與改期政策",
+        "href": "/longdong/refund/"
+       }
+      ]
+     },
+     "text": ""
     },
     {
      "kind": "text",
      "id": "LBzDDlrgJRvbDV06",
-     "x": 851.6,
+     "x": 847.7,
      "y": 759.3,
-     "w": 261.9,
+     "w": 259.7,
      "fs": 16.7,
      "fw": 400,
      "color": "#efe8da",
      "lh": 1.8,
      "align": "left",
      "ul": true,
-     "spans": [
-      {
-       "t": "服務條款",
-       "c": "#efe8da",
-       "href": "/longdong/terms/"
-      },
-      {
-       "t": "\n",
-       "c": "#efe8da"
-      },
-      {
-       "t": "隱私權政策",
-       "c": "#efe8da",
-       "href": "/longdong/privacy/"
-      },
-      {
-       "t": "\n",
-       "c": "#efe8da"
-      },
-      {
-       "t": "退款與改期政策",
-       "c": "#efe8da",
-       "href": "/longdong/refund/"
-      }
-     ]
+     "site": "legalLinks",
+     "co": {
+      "address": "新北市貢寮區和美村龍洞街 62-7 號",
+      "instagramUrl": "https://www.instagram.com/pioneerdiver/",
+      "legalLinks": [
+       {
+        "label": "服務條款",
+        "href": "/longdong/terms/"
+       },
+       {
+        "label": "隱私權政策",
+        "href": "/longdong/privacy/"
+       },
+       {
+        "label": "退款與改期政策",
+        "href": "/longdong/refund/"
+       }
+      ]
+     },
+     "text": ""
     },
     {
      "kind": "text",
      "id": "LB8tQ0lCdNCmg4jx",
-     "x": 1204.3,
+     "x": 1197.4,
      "y": 791.9,
-     "w": 238.5,
+     "w": 236.5,
      "fs": 16.7,
      "fw": 400,
      "color": "#efe8da",
      "lh": 1.8,
      "align": "left",
-     "spans": [
-      {
-       "t": "Instagram",
-       "c": "#efe8da",
-       "href": "https://www.instagram.com/pioneerdiver/",
-       "newTab": true
-      },
-      {
-       "t": "\n",
-       "c": "#efe8da"
-      },
-      {
-       "t": "LINE 官方帳號",
-       "c": "#efe8da",
-       "href": "https://line.me/R/ti/p/@011adpiv",
-       "newTab": true
-      }
-     ]
+     "site": "social",
+     "co": {
+      "address": "新北市貢寮區和美村龍洞街 62-7 號",
+      "instagramUrl": "https://www.instagram.com/pioneerdiver/",
+      "legalLinks": [
+       {
+        "label": "服務條款",
+        "href": "/longdong/terms/"
+       },
+       {
+        "label": "隱私權政策",
+        "href": "/longdong/privacy/"
+       },
+       {
+        "label": "退款與改期政策",
+        "href": "/longdong/refund/"
+       }
+      ]
+     },
+     "text": ""
     },
     {
      "kind": "text",
      "id": "LBdPc7YsdpJrgLCW",
-     "x": 125.8,
+     "x": 128.1,
      "y": 879.0,
-     "w": 473.0,
+     "w": 469.0,
      "fs": 12.0,
      "fw": 400,
      "color": "#8fa3b8",

@@ -174,3 +174,10 @@ label.hc-t { cursor: pointer; }
 .hc-nopoint { pointer-events: none; }
 /* 選單 links 第 3 欄（例 "switch"）＝只在手機 ☰ 選單出現的項目（例「綠島館 ⇄ 龍洞館」）；電腦版用頁首的館別切換鈕 */
 .hc-t a[data-m] { display: none; }
+/* 頁尾「預訂課程」「聯絡我們」（資料檔按鈕 cls "hc-fbtn"，綠島館、龍洞館都用；12/07 Ambre）：
+   平常＝深底淺框淺字（資料檔 bg／bw／bc），滑過／鍵盤選到＝橘底白字、框跟底同色（看不到框，大小不變）。手機沒有滑過，維持平常樣子 */
+.hc-btn.hc-fbtn { transition: background-color .2s, color .2s, border-color .2s; }
+.hc-btn.hc-fbtn:focus-visible { background: #ec6b0c !important; color: #fff !important; border-color: #ec6b0c !important; filter: none; }
+@media (hover: hover) {
+  .hc-btn.hc-fbtn:hover { background: #ec6b0c !important; color: #fff !important; border-color: #ec6b0c !important; filter: none; }
+}

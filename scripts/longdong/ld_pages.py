@@ -20,7 +20,6 @@ def toc_spans(lines, color):
 def head_footer(nav, book, sw, foot):
     """頁首（選單、預訂鈕、館別切換鈕）、頁尾（預訂課程、聯絡我們、條款連結、社群）共用設定。
     nav＝選單文字 id；book＝(形狀, 文字)；sw＝(切換鈕形狀, 綠島館文字)；foot＝dict(book, contact, legal, social)"""
-    C = "#efe8da"
     pairs = [(book[0], book[1], LD + "/booking/"), (foot["book"][0], foot["book"][1], LD + "/booking/"),
              (foot["contact"][0], foot["contact"][1], LD + "/about/#contact")]
     ov = {
@@ -28,15 +27,47 @@ def head_footer(nav, book, sw, foot):
         nav: {"links": [["課程", LD + "/courses/"], ["　", None], ["關於", LD + "/about/"], ["　", None], ["中｜", None], ["EN", None],
                         ["綠島館 ⇄ 龍洞館", "/", "switch"]]},
         sw[1]: {"spans": [{"t": "綠島館", "c": "#8fa3b8", "href": "/"}]},
-        foot["legal"]: {"spans": [{"t": "服務條款", "c": C, "href": LD + "/terms/"}, {"t": "\n", "c": C},
-                                  {"t": "隱私權政策", "c": C, "href": LD + "/privacy/"}, {"t": "\n", "c": C},
-                                  {"t": "退款與改期政策", "c": C, "href": LD + "/refund/"}]},
     }
-    if foot.get("social"):  # 12/07 Ambre：LINE 全部統一成可以點（設計稿寫「尚未開通」→ 改「LINE 官方帳號」）
-        sid = foot["social"][0] if isinstance(foot["social"], tuple) else foot["social"]
-        ov[sid] = {"spans": [{"t": "Instagram", "c": C, "href": IG, "newTab": True}, {"t": "\n", "c": C},
-                             {"t": "LINE 官方帳號", "c": C, "href": LINE, "newTab": True}]}
+    # 頁尾條款連結、社群、公司資訊、按鈕大小位置：照綠島館頁尾（見下面 FOOTER_GI／footer_relayout，檔案最後併進每頁）
     return pairs, ov
+
+
+# ===== 頁尾：照綠島館頁尾（12/07 Ambre：兩顆按鈕大小不一樣、資訊不對 → 版型、內容都跟綠島館一樣）=====
+# 綠島館頁尾元素位置（src/_data/home.json footer 段，段內座標）；龍洞館每頁的頁尾整組照這個排，
+#   上下位置跟著該頁「準備好下水了嗎？」（Canva 上每頁頁尾高度不同，分隔線在底圖、跟標題的距離每頁都一樣）
+# 跟綠島館不同的只有：品牌「The Reef 綠芙｜龍洞館」（照 Canva）、地址、條款連結（/longdong/…）、Instagram（@pioneerdiver）
+LD_CO = {"address": "新北市貢寮區和美村龍洞街 62-7 號", "instagramUrl": IG,
+         "legalLinks": [{"label": "服務條款", "href": LD + "/terms/"}, {"label": "隱私權政策", "href": LD + "/privacy/"},
+                        {"label": "退款與改期政策", "href": LD + "/refund/"}]}
+# 頁尾兩顆按鈕：平常＝深底淺框（原「聯絡我們」），滑過／鍵盤選到＝橘底白字（原「預訂課程」），樣式在 canvas-page.css .hc-fbtn
+FBTN = {"w": 210, "h": 56, "radius": 28, "fs": 16, "bg": "#0a1c2e", "color": "#efe8da", "bw": 2, "bc": "#efe8da", "cls": "hc-fbtn"}
+FOOTER_GI = {
+    "heading": {"x": 121.7, "y": 583.2, "fs": 44.3},
+    "book": dict(FBTN, x=576.9, y=586.7),
+    "contact": dict(FBTN, x=802.9, y=586.7),
+    "brand": {"x": 128.1, "y": 719.1, "w": 469.0, "fs": 23.0},
+    "company": {"x": 128.1, "y": 774.5, "w": 701.4, "fs": 16.7, "lh": 1.8, "site": "companyLines", "co": LD_CO, "text": ""},
+    "legal": {"x": 847.7, "y": 774.5, "w": 259.7, "fs": 16.7, "lh": 1.8, "ul": True, "site": "legalLinks", "co": LD_CO, "text": ""},
+    "social": {"x": 1197.4, "y": 807.1, "w": 236.5, "fs": 16.7, "lh": 1.8, "site": "social", "co": LD_CO, "text": ""},
+    "copy": {"x": 128.1, "y": 894.2, "w": 469.0, "fs": 12.0},
+}
+# 每頁頁尾元素 id（同 ld_mobile.py footer() 的順序）
+FOOTER_IDS = {
+    "ld_terms": ("LB0nYQT1PXyx6ymf", "LBg127SJxV0PWZf0", "LBmm5ywp9lRf3klN", "LBn54ZwSTbn8pXKX", "LBqqrG3hPgpQTJdB", "LBSTZxNSXy0WjP17", "LB7RsNd6PCq7Vlj4", "LBwYp4cjYPR8zLPG"),
+    "ld_privacy": ("LBdX1d6BSBTZXP7c", "LBSmC8LSTzL20dbW", "LBjc3fsqrybJdjys", "LBHR7RcngMJ2WJs2", "LBhlbLTgzvdYLmrD", "LB5LmCDDhkhbGzp1", "LByFvSgC7g8wfyPr", "LBFFmH9g4LPQHWkj"),
+    "ld_refund": ("LB8Fw5Qn8rSQnHyK", "LBY8nnHS9488mnGr", "LB2k7w5s08XLxMXc", "LB1gGyqcbZxQj0bK", "LBHK5lcMnGPJx04C", "LB78HPZM60sVpp4J", "LB4lmtByZJhCkwSR", "LB1mCddBk4YnCM97"),
+    "ld_about": ("LBB8JMZ5KxVtJrHv", "LBzpssyvvCpJnyN2", "LBjxTM7zTKF3ntN4", "LBKTKnp0WVhXG3db", "LB9s65T50khF8VVy", "LBzDDlrgJRvbDV06", "LB8tQ0lCdNCmg4jx", "LBdPc7YsdpJrgLCW"),
+    "ld_booking": ("LBB8JMZ5KxVtJrHv", "LBzpssyvvCpJnyN2", "LBjxTM7zTKF3ntN4", "LBKTKnp0WVhXG3db", "LB9s65T50khF8VVy", "LBzDDlrgJRvbDV06", "LB8tQ0lCdNCmg4jx", "LBdPc7YsdpJrgLCW"),
+    "ld_home": ("LB4C95M0zrP4DnVf", "LBH0zXfcB7jRtkl1", "LB1QKTqsJyzJZxHz", "LBQtSld2zgVqz6lY", "LBQfgnb8bd239LfV", "LB1cKmQkw3JM7PQc", "LB4Cv7tLfQr50ff8", "LB5TNVT7gTP4Jk72"),
+    "ld_courses": ("LB7C3BnPHHPZtdBJ", "LBF8T9QsNGmTMlTV", "LBHgJW3TGgB2cX65", "LBQxRF3sx3fHzvDY", "LBSDGFj4DsFtwGsX", "LBR0SVpKRG7RDq9k", "LBCbWRdqV2zcq1ml", "LBx7FT2CTcfdfk73"),
+}
+
+
+def footer_relayout(ids):
+    """build-canvas-data.py 的 relayout：頁尾整組照綠島館排。給綠島館頁尾段內座標，產生器以「準備好下水了嗎？」
+    （ids[0]）為基準算上下位移（＝這頁標題 y − 綠島館標題 y），整組一起移；x 照綠島館。"""
+    keys = ["heading", "book", "contact", "brand", "company", "legal", "social", "copy"]
+    return {"anchor": (ids[0], FOOTER_GI["heading"]["y"]), "items": {i: dict(FOOTER_GI[k]) for k, i in zip(keys, ids)}}
 
 
 def _terms():
@@ -263,3 +294,5 @@ for _n in ["home", "courses", "booking"]:
             raise
         continue
     LD_PAGES["ld_" + _n] = _m.page()
+for _k, _ids in FOOTER_IDS.items():
+    LD_PAGES[_k]["relayout"] = footer_relayout(_ids)

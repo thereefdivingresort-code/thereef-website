@@ -1245,7 +1245,13 @@
       ],
       "pad": "8px 22px 0",
       "gap": 14
+     },
+     {
+      "scroll": true
      }
+    ],
+    "hide": [
+     "LDcScrollHint"
     ]
    },
    "ow": {

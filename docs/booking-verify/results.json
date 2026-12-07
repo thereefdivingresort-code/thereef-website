@@ -1,5 +1,5 @@
 {
- "at": "2026-11-24T09:59:28.450Z",
+ "at": "2026-12-07T11:05:05.603Z",
  "c": [
   {
    "no": "1",
@@ -689,20 +689,20 @@
   },
   {
    "name": "up-dsd 1 人（套裝 1 人＋升等）",
-   "expect": 500,
-   "expectTotal": 6700,
-   "got": 500,
-   "total": 6700,
-   "side": 6700,
+   "expect": 800,
+   "expectTotal": 7000,
+   "got": 800,
+   "total": 7000,
+   "side": 7000,
    "ok": true
   },
   {
    "name": "up-dsd 2 人（套裝 2 人＋升等）",
-   "expect": 1000,
-   "expectTotal": 12400,
-   "got": 1000,
-   "total": 12400,
-   "side": 12400,
+   "expect": 1600,
+   "expectTotal": 13000,
+   "got": 1600,
+   "total": 13000,
+   "side": 13000,
    "ok": true
   },
   {
@@ -1433,8 +1433,8 @@
   },
   {
    "id": "up-dsd",
-   "expect": 1000,
-   "got": 1000,
+   "expect": 1600,
+   "got": 1600,
    "lines": [
     "pkg-dsd",
     "up-dsd"

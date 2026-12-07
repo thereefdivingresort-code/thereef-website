@@ -67,10 +67,12 @@ Address: {{ site.en.address }}
   {%- else -%}{{ it.text }}{%- endif -%}
 {%- endmacro -%}
 {%- macro textBody(it, active) -%}
+  {#- it.co：這個元素自己的公司資訊（蓋掉 site.json 的 address／instagramUrl／legalLinks，例如龍洞館頁尾）；沒有就用 site.json #}
+  {%- set co = it.co or {} -%}
   {%- if lang == "en" and it.site -%}{{ siteEn(it) }}
   {%- elif it.priceId -%}{% set p = it.priceId | priceItem(prices) %}{{ it.text | replace("{price}", p.price | money) }}
   {%- elif it.site == "companyLines" -%}{{ site.company.name or "公司名稱（待填）" }}　統一編號 {{ site.company.taxId or "（待填）" }}
-{{ site.company.address }}
+{{ co.address or site.company.address }}
 電話 <a class="hc-ul" href="{{ site.company.phoneHref }}">{{ site.company.phone }}</a><span class="hc-mail-sep">　</span><span class="hc-mail">信箱 {% if site.company.email %}<a class="hc-ul" href="mailto:{{ site.company.email }}">{{ site.company.email }}</a>{% else %}（待填）{% endif %}</span>
   {%- elif it.site == "contactLines" -%}電話｜<a href="{{ site.company.phoneHref }}">{{ site.company.phone }}</a>
 信箱｜{% if site.company.email %}<a href="mailto:{{ site.company.email }}">{{ site.company.email }}</a>{% else %}（待填）{% endif %}
@@ -95,9 +97,9 @@ LINE 官方帳號｜{% if site.company.lineUrl %}<a href="{{ site.company.lineUr
 電話：<a href="{{ site.company.phoneHref }}">{{ site.company.phone }}</a>
 信箱：{% if site.company.email %}<a href="mailto:{{ site.company.email }}">{{ site.company.email }}</a>{% else %}（待填）{% endif %}
 地址：{{ site.company.address or "（待填）" }}
-  {%- elif it.site == "legalLinks" -%}{% for l in site.legalLinks %}<a href="{{ l.href }}">{{ l.label }}</a>{% if not loop.last %}
+  {%- elif it.site == "legalLinks" -%}{% for l in co.legalLinks or site.legalLinks %}<a href="{{ l.href }}">{{ l.label }}</a>{% if not loop.last %}
 {% endif %}{% endfor %}
-  {%- elif it.site == "social" -%}{% if site.company.instagramUrl %}<a class="hc-orange" href="{{ site.company.instagramUrl }}">Instagram</a>{% else %}Instagram{% endif %}
+  {%- elif it.site == "social" -%}{% if co.instagramUrl or site.company.instagramUrl %}<a class="hc-orange" href="{{ co.instagramUrl or site.company.instagramUrl }}">Instagram</a>{% else %}Instagram{% endif %}
 {% if site.company.lineUrl %}<a class="hc-orange" href="{{ site.company.lineUrl }}">LINE 官方帳號</a>{% else %}LINE 官方帳號{% endif %}
   {%- elif it.links -%}{% for l in it.links %}{% if "中｜EN" in l[0] %}{{ l[0] | replace("中｜EN", "") }}<a class="hc-lang{% if lang != 'en' %} is-on{% endif %}" href="{{ page.url | zhUrl }}" lang="zh-Hant" hreflang="zh-Hant">中</a>｜<a class="hc-lang{% if lang == 'en' %} is-on{% endif %}" href="{{ page.url | enUrlOf }}" lang="en" hreflang="en">EN</a>{% elif l[1] %}<a href="{{ site.company.googleMapUrl if l[1] == 'site:googleMapUrl' else l[1] }}"{% if l[2] %} data-m="{{ l[2] }}"{% endif %}{% if l[1] == 'site:googleMapUrl' %} target="_blank" rel="noopener"{% endif %}{% if active and l[1] == active %} class="is-active" aria-current="page"{% endif %}>{{ l[0] }}</a>{% else %}{{ l[0] }}{% endif %}{% endfor %}
   {%- elif it.runs -%}{% for run in it.runs %}<span style="color:{{ run.c }}">{{ run.t }}</span>{% if not loop.last %}
@@ -118,7 +120,7 @@ LINE 官方帳號｜{% if site.company.lineUrl %}<a href="{{ site.company.lineUr
       {% if it.kind == "text" %}
       <{{ 'label' if it.labelFor else 'div' }}{% if it.labelFor %} for="{{ it.labelFor }}"{% endif %} class="hc-t{% if it.ul %} ul{% endif %}{% if it.cls %} {{ it.cls }}{% endif %}{% if mm.cls %} {{ mm.cls }}{% endif %}"{% if it.id %} data-id="{{ it.id }}"{% endif %} style="left:{{ it.x + dx }}px;top:{{ it.y + dy }}px;width:{{ it.w }}px;font-size:{{ it.fs }}px;--fs:{{ it.fs }};{{ mm.vars }}font-weight:{{ it.fw }};color:{{ it.color }};line-height:{{ it.lh }};text-align:{{ ('left' if lang == 'en' else 'justify') if it.align == 'left' else it.align }};{% if it.ls %}letter-spacing:{{ it.ls }}em;{% endif %}{% if it.op %}opacity:{{ it.op }};{% endif %}">{% if mm.join %}{{ textBody(it, active) | hl | replace("\n", '<span class="nl">\n</span>') | safe }}{% else %}{{ textBody(it, active) | hl | safe }}{% endif %}</{{ 'label' if it.labelFor else 'div' }}>
       {% elif it.kind == "button" %}
-      <a class="hc-btn{% if mm.cls %} {{ mm.cls }}{% endif %}"{% if it.id %} data-id="{{ it.id }}"{% endif %} href="{{ site.company.lineUrl if it.href == 'site:lineUrl' else it.href }}"{% if it.newTab %} target="_blank" rel="noopener"{% endif %} style="{{ mm.vars }}left:{{ it.x + dx }}px;top:{{ it.y + dy }}px;width:{{ it.w }}px;height:{{ it.h }}px;border-radius:{{ it.radius }}px;background:{{ it.bg }};color:{{ it.color }};font-size:{{ it.fs }}px;{% if it.bw %}border:{{ it.bw }}px solid {{ it.bc }};{% endif %}">{{ it.label }}</a>
+      <a class="hc-btn{% if it.cls %} {{ it.cls }}{% endif %}{% if mm.cls %} {{ mm.cls }}{% endif %}"{% if it.id %} data-id="{{ it.id }}"{% endif %} href="{{ site.company.lineUrl if it.href == 'site:lineUrl' else it.href }}"{% if it.newTab %} target="_blank" rel="noopener"{% endif %} style="{{ mm.vars }}left:{{ it.x + dx }}px;top:{{ it.y + dy }}px;width:{{ it.w }}px;height:{{ it.h }}px;border-radius:{{ it.radius }}px;background:{{ it.bg }};color:{{ it.color }};font-size:{{ it.fs }}px;{% if it.bw %}border:{{ it.bw }}px solid {{ it.bc }};{% endif %}">{{ it.label }}</a>
       {% elif it.kind == "cover" %}
       {#- 蓋掉底圖上不要的東西（純色方塊，例如綠島館頁首潛水員小圖）：底圖不用重存；手機版不顯示 #}
       <div class="hc-cover" aria-hidden="true" style="left:{{ it.x + dx }}px;top:{{ it.y + dy }}px;width:{{ it.w }}px;height:{{ it.h }}px;background:{{ it.bg }}"></div>

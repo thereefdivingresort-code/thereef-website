@@ -4,6 +4,7 @@
 #   頁面設定（段落、按鈕連結、價格對應、共用頁首頁尾）在 scripts/canvas_pages.py
 #   首頁（有魚類動畫）用 scripts/build-home-data.py
 # 注意：<頁>.json 是產生出來的；要改文字，改 canvas_pages.py 的 overrides 再重跑。
+#   去字底圖給「-」＝只重產 <頁>.json、不動底圖 WebP（底圖不在硬碟上的頁，例如龍洞館條款三頁；baseErase／baseFill 不會重做）
 import json, sys, os
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -427,6 +428,24 @@ def main():
     for f in cfg.get("extraFish", []):
         items.append(dict(f, kind="fish"))
 
+    # 另外加的元素（opt-in，例如龍洞館課程頁開場的「向下捲動」）：照原樣加進去
+    for e in cfg.get("extraItems", []):
+        items.append(dict(e))
+
+    # relayout（opt-in）：一組元素整組照另一份排版放（例如龍洞館頁尾照綠島館頁尾）。
+    #   anchor＝(元素 id, 參考排版裡它的 y)；items＝{元素 id: {x, y（參考排版座標）, 其他要蓋掉的欄位}}，y 會整組加上 anchor 的位移
+    rl = cfg.get("relayout")
+    if rl:
+        aid, ay = rl["anchor"]
+        byid = {i.get("id") or i.get("_gid"): i for i in items}
+        dy = byid[aid]["y"] - ay
+        for iid, spec in rl["items"].items():
+            it = byid[iid]
+            if "spans" in spec or "text" in spec:
+                it.pop("spans", None); it.pop("text", None)
+            it.update(spec)
+            it["y"] = r(spec["y"] + dy)
+
     # 留言表單（真的網頁欄位，照 Canva 輸入框座標放；輸入框外觀在底圖）
     if fm:
         items.extend(form_items(fm, allel, items, sc))
@@ -480,11 +499,14 @@ def main():
         out["css"] = cfg["css"]
     if cfg.get("scripts"):  # 這頁另外要載入的 JS（canvas-page.njk 的 cv.scripts）；沒設定的頁輸出不變
         out["scripts"] = cfg["scripts"]
-    im = Image.open(base).convert("RGB")
-    assert im.size == (1440, H), im.size
-    if cfg.get("baseErase"):
+    json_only = base == "-"
+    im = None if json_only else Image.open(base).convert("RGB")
+    assert json_only or im.size == (1440, H), im.size
+    if json_only:
+        pass
+    elif cfg.get("baseErase"):
         im = erase_base(im, cfg["baseErase"])
-    if cfg.get("baseFill"):  # baseFill（opt-in）：[x0, y0, x1, y1, "#色碼"]，底圖這塊整個塗成單一底色（拿掉另外做成元素的圖）
+    if cfg.get("baseFill") and not json_only:  # baseFill（opt-in）：[x0, y0, x1, y1, "#色碼"]，底圖這塊整個塗成單一底色（拿掉另外做成元素的圖）
         from PIL import ImageDraw
         dr = ImageDraw.Draw(im)
         for x0, y0, x1, y1, c in cfg["baseFill"]:
@@ -499,7 +521,8 @@ def main():
                 it2["y"] = r(it["y"] - a)
                 sec["items"].append(it2)
         out["sections"].append(sec)
-        im.crop((0, a, 1440, b)).save(os.path.join(imgdir, sec["img"]), "WEBP", quality=88, method=6)
+        if not json_only:
+            im.crop((0, a, 1440, b)).save(os.path.join(imgdir, sec["img"]), "WEBP", quality=88, method=6)
     json.dump(out, open(os.path.join(ROOT, "src", "_data", key + ".json"), "w"), ensure_ascii=False, indent=1)
     print("寫入", key, [(s["key"], len(s["items"])) for s in out["sections"]])
 

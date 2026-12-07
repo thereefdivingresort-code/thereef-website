@@ -1049,12 +1049,15 @@
      "w": 210,
      "h": 56,
      "radius": 28,
-     "bg": "#ec6b0c",
+     "bg": "#0a1c2e",
      "label": "預訂課程",
      "fs": 16,
      "fw": 700,
-     "color": "#ffffff",
-     "href": "/booking/"
+     "color": "#efe8da",
+     "href": "/booking/",
+     "bw": 2,
+     "bc": "#efe8da",
+     "cls": "hc-fbtn"
     },
     {
      "kind": "button",
@@ -1063,14 +1066,15 @@
      "w": 210,
      "h": 56,
      "radius": 28,
-     "bg": "transparent",
+     "bg": "#0a1c2e",
      "label": "聯絡我們",
      "fs": 16,
      "fw": 700,
-     "color": "#ec6b0c",
+     "color": "#efe8da",
      "href": "/about/#contact",
      "bw": 2,
-     "bc": "#ec6b0c"
+     "bc": "#efe8da",
+     "cls": "hc-fbtn"
     },
     {
      "kind": "text",

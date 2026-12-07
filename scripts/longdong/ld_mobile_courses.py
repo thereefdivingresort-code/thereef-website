@@ -8,7 +8,9 @@ def page(footer, legal_open):
         # 開場：潛水員照片一塊，下面接標題（深度刻度線手機不放）
         "open": {"bg": {"none": True, "color": "#06215a"}, "pad": "0 0 24px", "blocks": [
             {"band": [0, 140, 1440, 900], "img": True, "fish": False, "cls": "fade"},
-            {"items": [{"ref": "LBK34Ffk1wym4njp", "fs": 26}, "LBTF9ZqDRPp3Bccg"], "pad": "8px 22px 0", "gap": 14}]},
+            {"items": [{"ref": "LBK34Ffk1wym4njp", "fs": 26}, "LBTF9ZqDRPp3Bccg"], "pad": "8px 22px 0", "gap": 14},
+            {"scroll": True}],  # 「向下捲動」：手機用共用的 scroll 區塊（同綠島館首頁），電腦版那個文字元素手機不放
+            "hide": ["LDcScrollHint"]},
         "ow": {"bg": {"x": 60, "shade": "linear-gradient(rgba(2,20,60,.45), rgba(2,20,60,.55))"}, "pad": "40px 0", "blocks": [
             {"items": ["LB4dFDYjTymRqYGs", {"ref": "LBpDrKF6rYYkrScm", "fs": 28}, "LBS9sYJrtNRlqlsv", "LBSMnYmQPTXft8nz", "LB9w52YDrv2bxhsS"], "gap": 12},
             {"items": ["LB4GCPSk47y4dWtQ", "LBW9DByfgLdJbDbC"], "cls": "row"}],

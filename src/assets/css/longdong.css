@@ -113,3 +113,7 @@
 @media (prefers-reduced-motion: reduce) {
   .hc-anim [class*="hc-fish-ld_"], .hc-anim [class*="hc-fish-ld_"]::before, .hc-anim [class*="hc-fish-ld_"]::after { animation: none !important; }
 }
+
+/* ===== 課程頁（ld_courses） ===== */
+/* 開場「向下捲動」（資料檔 cls hc-dscroll）：照綠島館首頁電腦版，字下面一條 2px 白色細線（綠島館的線在底圖裡，這裡用 CSS 畫） */
+.hc-t.hc-dscroll::after { content: ""; position: absolute; left: 50%; top: calc(100% + 5px); width: 2px; height: 36px; margin-left: -1px; background: #fff; }

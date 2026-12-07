@@ -1878,8 +1878,8 @@
     ]
    ],
    "read": "@up",
-   "expect": 500,
-   "total": 6700
+   "expect": 800,
+   "total": 7000
   },
   {
    "name": "up-dsd 2 人（套裝 2 人＋升等）",
@@ -1907,8 +1907,8 @@
     ]
    ],
    "read": "@up",
-   "expect": 1000,
-   "total": 12400
+   "expect": 1600,
+   "total": 13000
   },
   {
    "name": "up-fun 1 人（套裝 1 人＋升等）",
@@ -3472,7 +3472,7 @@
   },
   {
    "id": "up-dsd",
-   "expect": 1000
+   "expect": 1600
   },
   {
    "id": "up-fun",

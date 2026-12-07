@@ -70,6 +70,9 @@ BUTTONS = {
     "LBDrMh74PMMFt6NH": "/booking/",
     "LBZ58VkJ4s4xdkkC": "/about/#contact",
 }
+# 頁尾兩顆按鈕（預訂課程、聯絡我們）：平常＝深底淺框，滑過／鍵盤選到＝橘底白字（canvas-page.css .hc-fbtn；12/07 Ambre，龍洞館頁尾同一套）
+FBTN = {"bg": "#0a1c2e", "color": "#efe8da", "bw": 2, "bc": "#efe8da", "cls": "hc-fbtn"}
+BUTTON_STYLE = {"LBDrMh74PMMFt6NH": FBTN, "LBZ58VkJ4s4xdkkC": FBTN}
 HEADER_BTN = ("LBcX3tPyTYvqMPWK", "LBVc9PMRPxKskgrn", "/booking/")
 FAQ_GROUP = "LB6lHLng6Q1YQ4lz"
 # 魚類插圖：Canva 元素 id → 檔名、動畫（照 Canva 備註動畫表）
@@ -210,6 +213,7 @@ def main():
                           "radius": sh["paths"][0]["cornerRounding"], "bg": sh["paths"][0]["fill"]["color"]["color"],
                           "label": tx["textRegions"][0]["characters"], "fs": r(f["fontSize"] * TEXT_SCALE), "fw": 700, "color": f["color"],
                           "href": BUTTONS[e["id"]], "_gid": e["id"], **stroke(sh)})
+            items[-1].update(BUTTON_STYLE.get(e["id"], {}))
             return
         if e["id"] == HEADER_BTN[0]:
             sh = e

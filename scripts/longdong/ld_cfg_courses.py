@@ -46,6 +46,10 @@ def page():
             ("LByPtgxF7KZ4NhBn", "LB0nHPskQW1kXtSN", BK + "aow"),
             ("LBwzRl8blK0pfpBB", "LBDSkc1Mm5qzXFJd", BK + "ow-aow"),
         ],
+        # 開場照片下半段（標題、說明文字到 OW 段之間）一大片空白 → 放綠島館首頁那種「向下捲動」（12/07 Ambre）：
+        #   字照綠島館首頁（18px 粗體白字、字距 0.13、置中），下面一條白色細線（longdong.css .hc-dscroll），放在海扇左邊的深藍空白正中間
+        "extraItems": [{"kind": "text", "id": "LDcScrollHint", "x": 334.2, "y": 1120, "w": 111.7, "fs": 18.0, "fw": 700, "color": "#ffffff",
+                        "lh": 1.4, "align": "center", "ls": 0.13, "text": "向下捲動", "cls": "hc-dscroll"}],
         "autoLinks": LD_LEGAL_LINKS,
         "overrides": ov,
     }
