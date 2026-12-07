@@ -208,6 +208,14 @@ LINE 官方帳號｜{% if site.company.lineUrl %}<a href="{{ site.company.lineUr
       </div>
     </nav>
     {% endfor %}
+    {#- 彈出視窗（資料檔 popups，例如龍洞館首頁公車時刻表）：照 Canva 位置，預設隱藏；開關在 canvas-popup.js。沒有 popups 的頁輸出不變 #}
+    {%- for pp in cv.popups or [] %}
+    <div class="hc-pop" id="{{ pp.id }}" role="dialog" aria-modal="true" aria-label="{{ pp.label }}" tabindex="-1" hidden style="left:{{ pp.x }}px;top:{{ pp.y }}px;width:{{ pp.w }}px;height:{{ pp.h }}px">
+      <div class="hc-pop-card" style="border-radius:{{ pp.radius }}px;background:{{ pp.bg }};opacity:{{ pp.op }};{% if pp.bw %}border:{{ pp.bw }}px solid {{ pp.bc }};{% endif %}"></div>
+      {% for it in pp.items %}{{ item(it, 0, 0, cv.active) }}{% endfor %}
+      {% if pp.close %}<button type="button" class="hc-pop-x" aria-label="{{ 'Close' if lang == 'en' else '關閉' }}" style="left:{{ pp.close.x }}px;top:{{ pp.close.y }}px;width:{{ pp.close.w }}px;font-size:{{ pp.close.fs }}px;line-height:{{ pp.close.lh }};color:{{ pp.close.color }}">{{ pp.close.text }}</button>{% endif %}
+    </div>
+    {%- endfor %}
   </div>
   {#- 互動頁（預訂）：中間是一般排版的表單（cv.flow），下面再接一段照 Canva 座標的頁尾（cv.after）。其他頁沒有這兩個設定，輸出不變 #}
   {% if cv.flow %}

@@ -26,3 +26,32 @@
   }
 }
 @media (max-width: 768px) and (prefers-reduced-motion: reduce) { .hc-mband.swim { animation: none; } }
+
+/* ===== 首頁（ld_home） ===== */
+/* FAQ：Canva 第一題展開時，答案下到分隔線比綠島館多 6px（分隔線 y 5554、下一題 5579） */
+.hc-page-ld_home .hc-faq details[open] { padding-bottom: 28px; }
+/* 彈出視窗（公車時刻表，canvas-popup.js）：電腦版照 Canva 位置；白底圓角卡＋深藍框 */
+.hc-pop { position: absolute; z-index: 20; }
+.hc-pop[hidden] { display: none; }
+.hc-pop:focus { outline: none; }
+.hc-pop-card { position: absolute; inset: 0; box-sizing: border-box; box-shadow: 0 18px 40px rgba(11,48,81,.22); }
+.hc-pop-x { position: absolute; z-index: 1; margin: -8px 0 0 -8px; padding: 8px; box-sizing: content-box; border: 0; background: transparent; font-family: inherit; text-align: center; cursor: pointer; }
+.hc-pop-x:hover { opacity: .7; }
+.hc-pop-x:focus-visible, .hc-pop a:focus-visible { outline: 2px solid #2a8a9a; outline-offset: 2px; border-radius: 4px; }
+.hc-pop-shade { display: none; }
+@media (max-width: 768px) {
+  /* 手機：畫面正中間的卡片，後面半透明遮罩；內容由上往下排、太長在卡片裡捲動 */
+  .hc-pop-shade:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 99; background: rgba(11,48,81,.45); }
+  .hc-pop:not([hidden]) {
+    position: fixed !important; left: 16px !important; right: 16px; top: 50% !important; transform: translateY(-50%);
+    width: auto !important; height: auto !important; max-height: calc(100dvh - 48px); overflow-y: auto; overscroll-behavior: contain; z-index: 100;
+    display: flex; flex-direction: column; gap: 12px; padding: 22px 18px 20px;
+  }
+  .hc-pop-card { position: fixed; inset: auto; display: none; }
+  .hc-pop:not([hidden]) { background: #fff; border: 3px solid #12355b; border-radius: 18px; box-shadow: 0 18px 40px rgba(11,48,81,.3); }
+  .hc-pop > .hc-t { position: relative !important; left: auto !important; top: auto !important; width: 100% !important; }
+  .hc-pop > .hc-t:first-of-type { padding-right: 40px; font-size: 20px !important; }
+  .hc-pop > .hc-t[data-id="LBXNPLJsc43L75ST"] { font-size: 14px !important; line-height: 1.75 !important; }
+  .hc-pop-x { left: auto !important; right: 6px; top: 6px !important; width: 44px !important; height: 44px; padding: 0; margin: 0; font-size: 22px !important; line-height: 44px !important; }
+  html.hc-pop-open { overflow: hidden; }
+}
