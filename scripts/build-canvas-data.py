@@ -350,6 +350,8 @@ def main():
         out["stickies"] = stickies
     if cfg.get("css"):
         out["css"] = cfg["css"]
+    if cfg.get("scripts"):  # 這頁另外要載入的 JS（canvas-page.njk 的 cv.scripts）；沒設定的頁輸出不變
+        out["scripts"] = cfg["scripts"]
     im = Image.open(base).convert("RGB")
     assert im.size == (1440, H), im.size
     for k, name, a, b in cfg["sections"]:

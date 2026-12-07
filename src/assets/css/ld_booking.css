@@ -1,0 +1,110 @@
+@import url("/assets/css/longdong.css");
+/* 龍洞館 預訂第 1 步（/longdong/booking/）：選購控制項（ld-booking.js 放進 Canva 文字的位置）。
+   電腦版：控制項外框（.ldb-box）照 Canva 輸入框的位置大小（--bx、--by 是相對文字框的位移），框的外觀多數在底圖上；
+   手機版：照順序排，自己畫框；合計列貼在螢幕下緣，訂單摘要排在選購卡片後面。 */
+
+.ldb-ctl { z-index: 2; }
+.ldb-box { position: absolute; left: var(--bx); top: var(--by); width: var(--bw); height: var(--bh); display: flex; align-items: center; white-space: nowrap; }
+.ldb-sel { padding-left: 14px; }
+.ldb-sel.ldb-date { padding-left: 20px; }
+.ldb-lbl { overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+/* 原生下拉、日期欄位：透明疊在上面（看得到的是 Canva 那行字），點了開原生選單／日曆 */
+.ldb-native { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; cursor: pointer; font-size: 16px; -webkit-appearance: none; appearance: none; }
+.ldb-native:disabled { cursor: default; }
+.ldb-sel:focus-within, .ldb-ctr .ldb-step:focus-visible, .ldb-pickbtn:focus-visible { outline: 2px solid #2a8a9a; outline-offset: 2px; }
+.ldb-fixed .ldb-lbl { color: inherit; }
+.is-empty .ldb-lbl { color: #a39b8b; }
+
+/* 數量「−　2 人　＋」：兩邊是按鈕 */
+.ldb-ctr { justify-content: space-between; }
+.ldb-step { flex: none; width: 36px; height: 100%; margin: 0; padding: 0; border: 0; border-radius: 6px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.ldb-step:hover:not(:disabled) { background: rgba(18,53,91,.06); }
+.ldb-step:disabled { color: #c9c1b2; cursor: default; }
+.ldb-v { flex: 1; text-align: center; }
+.is-fixed .ldb-step { visibility: hidden; }
+.is-off .ldb-box { opacity: .45; }
+
+/* ⑤ 裝備：每一列的框自己畫（多選時第 2 列起底圖上沒有框）；「已選 N 項」外框、勾選清單 */
+.ldb-gr .ldb-sel { background: #f5f3ee; border: 1.27px solid #d9d2c3; border-radius: 6.37px; padding-left: 12.7px; }
+.ldb-gr .ldb-ctr { background: #fff; border: 1.27px solid #d9d2c3; border-radius: 6.37px; }
+.ldb-pick { padding: 0; background: #fff; border: 1.27px solid #12355b; border-radius: 6.37px; }
+.ldb-pickbtn { width: 100%; height: 100%; margin: 0; padding: 0 0 0 14.7px; border: 0; border-radius: inherit; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; }
+.ldb-ctl.is-open { z-index: 6; }
+.ldb-list { position: absolute; left: -1px; top: calc(100% + 6px); width: calc(100% + 2px); padding: 6px 0; background: #fff; border: 1px solid #d9d2c3; border-radius: 10px; box-shadow: 0 12px 28px rgba(18,53,91,.16); display: flex; flex-direction: column; white-space: normal; }
+.ldb-list[hidden] { display: none; }
+.ldb-list label { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 18px; cursor: pointer; }
+.ldb-list label:hover { background: #f5f3ee; }
+.ldb-list input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: #ec6b0c; }
+.ldb-list small { margin-left: auto; color: #7a6a55; font-size: .88em; }
+
+/* 電腦版：裝備多選 → 第 ⑤ 張卡、合計列重畫並往下移（ld-booking.js 設 --ldb-extra） */
+.ldb-shift { transform: translateY(var(--ldb-extra, 0px)); }
+.ldb-grow { position: absolute; z-index: 0; background: #f5f3ee; }
+.ldb-grow[hidden] { display: none; }
+.ldb-grow-card, .ldb-grow-bar { position: absolute; left: 4px; width: calc(100% - 8px); background: #fff; border-radius: 12.74px; }
+.ldb-grow-card { top: 4px; height: var(--c5h); }
+.ldb-grow-bar { top: var(--bary); height: 95.9px; }
+
+.ldb-tbd { margin-left: .35em; font-size: .56em; color: #7a6a55; vertical-align: .2em; }
+
+/* 「下一步」之後的提示：第 2 步準備中 → 先＋LINE */
+.ldb-notice { position: absolute; z-index: 2; margin: 0; font-size: 14px; line-height: 1.65; color: #12355b; white-space: normal; }
+.ldb-notice[hidden] { display: none; }
+.ldb-notice a { color: #ec6c0c; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.ldb-copy { display: inline-block; margin: 6px 0 0; padding: 4px 14px; min-height: 32px; border: 1.5px solid #12355b; border-radius: 16px; background: #fff; color: #12355b; font: inherit; font-size: 13px; cursor: pointer; }
+.ldb-copy:hover { background: #12355b; color: #fff; }
+.ldb-notice-sum { padding: 10px 12px; border-radius: 8px; background: #fff4ea; }
+.ldb-notice-bar .ldb-copy { display: none; } /* 電腦版：複製鈕放在右邊摘要卡 */
+
+@media (max-width: 768px) {
+  .hc-page-ld_booking .hc-sec { --msgap: 16px; }
+  .hc-page-ld_booking .hc-sec-form { padding-bottom: 0; }
+  .ldb-box { position: relative; left: auto; top: auto; width: 100%; height: 48px; }
+  .ldb-ctl { font-size: 16px !important; }
+  .hc-mg > .ldb-ctl { width: 100% !important; }
+  .ldb-grow { display: none !important; }
+  .ldb-shift { transform: none; }
+
+  /* 出發日期 */
+  .ldb-sel.ldb-date { background: #fff; border: 1.5px solid #d9d2c3; border-radius: 8px; padding-left: 16px; }
+
+  /* 選購卡片：標題＋「待業主確認」一行；下拉整行；單價、數量、小計同一行（放不下就換行） */
+  .hc-mg.ldb-card { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px 10px; }
+  .hc-mg.ldb-card > .ldb-ttl { width: auto !important; flex: 1 1 auto; }
+  .hc-mg.ldb-card > .ldb-pend { width: auto !important; flex: none; }
+  .hc-mg.ldb-card > .ldb-r { width: auto !important; flex: none; }
+  .hc-mg.ldb-card > .ldb-r.ldb-ctl { width: 140px !important; }
+  .hc-mg.ldb-card > .ldb-sub { width: auto !important; flex: 1 0 auto; text-align: right !important; font-size: 18px !important; }
+  .ldb-sel { background: #d9d2c3; border-radius: 8px; padding-left: 14px; }
+  .ldb-gr .ldb-sel { border-radius: 8px; }
+  .ldb-ctr { background: #fff; border: 1.5px solid #d9d2c3; border-radius: 8px; }
+  .ldb-step { width: 44px; font-size: 18px; }
+  .ldb-pick { height: auto; min-height: 48px; flex-direction: column; align-items: stretch; }
+  .ldb-pickbtn { min-height: 46px; padding: 8px 14px; white-space: normal; }
+  .ldb-list { position: static; width: 100%; margin: 0; border: 0; border-top: 1px solid #d9d2c3; border-radius: 0 0 6px 6px; box-shadow: none; }
+  .ldb-list label { padding: 6px 14px; font-size: 15px; }
+  .ldb-list small { font-size: 13px; }
+
+  /* 合計列：貼在螢幕下緣（捲到選購區結束為止） */
+  .hc-mg.ldb-bar { position: sticky; bottom: 0; z-index: 25; margin: 8px 0 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); border-radius: 14px 14px 0 0;
+    background: #fff; box-shadow: 0 -8px 20px rgba(18,53,91,.12); flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+  .hc-mg.ldb-bar > .hc-t { width: auto !important; font-size: 20px !important; }
+  .hc-mg.ldb-bar > .hc-btn { min-width: 0; padding: 10px 20px; font-size: 16px !important; }
+  .ldb-notice { position: static !important; width: 100% !important; font-size: 14px; }
+  .hc-mg.ldb-bar > .ldb-notice-bar .ldb-copy { display: inline-block; }
+  /* 回到頂部鈕：不要蓋住合計列 */
+  body:has(.hc-page-ld_booking) .back-to-top { bottom: 210px; }
+  .ldb-copy { min-height: 44px; padding: 8px 16px; font-size: 14px; }
+
+  /* 訂單摘要：排在選購卡片後面，左右兩欄（項目／金額） */
+  .hc-page-ld_booking .hc-stickywrap { order: 25; padding: 24px 16px 40px; background: #f5f3ee; }
+  .hc-page-ld_booking .hc-sticky { display: grid; grid-template-columns: 1fr auto; gap: 8px 0; align-items: baseline; }
+  .hc-page-ld_booking .hc-sticky > * { grid-column: 1 / -1; }
+  .hc-page-ld_booking .hc-sticky > [data-id="LBl3k23SLbWbCbcr"], .hc-page-ld_booking .hc-sticky > [data-id="LBGxjZB5V77Wd3M1"] { grid-column: 1; }
+  .hc-page-ld_booking .hc-sticky > [data-id="LBWtDVJJmdlJJVPl"], .hc-page-ld_booking .hc-sticky > [data-id="LBCdgmG8pgQdL0C9"] { grid-column: 2; text-align: right !important; }
+  .hc-page-ld_booking .hc-sticky > .hc-t { line-height: 1.9 !important; }
+  .hc-page-ld_booking .hc-sticky > [data-id="LBl3k23SLbWbCbcr"] { border-top: 3px solid #d9d2c3; padding-top: 8px; }
+  .hc-page-ld_booking .hc-sticky > [data-id="LBWtDVJJmdlJJVPl"] { border-top: 3px solid #d9d2c3; padding-top: 8px; }
+  .hc-page-ld_booking .hc-sticky > [data-id="LBGxjZB5V77Wd3M1"], .hc-page-ld_booking .hc-sticky > [data-id="LBCdgmG8pgQdL0C9"] { border-top: 3px solid #d9d2c3; padding-top: 10px; }
+  .hc-page-ld_booking .hc-sticky > .hc-btn { position: relative !important; left: auto !important; top: auto !important; width: 100% !important; height: auto !important; min-height: 50px; font-size: 17px !important; margin-top: 6px; }
+}

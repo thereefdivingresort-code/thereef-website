@@ -1010,6 +1010,265 @@
      }
     ]
    }
+  },
+  "ld_booking": {
+   "headHide": [
+    "LBjb2LpTnDKkRtns",
+    "LBW9lRVlfBTMfpVL",
+    "LBMb34DFs8jWZZfq"
+   ],
+   "open": {
+    "bg": {
+     "none": true,
+     "color": "#f5f3ee"
+    },
+    "pad": "0 0 8px",
+    "hide": [
+     "LBBwJ2Z7QKm2b5Tx"
+    ],
+    "blocks": [
+     {
+      "items": [
+       "LBzXpDnyHzjnLP2q",
+       {
+        "ref": "LBKvSs5FW46x6hj0",
+        "fs": 30
+       }
+      ],
+      "pad": "32px 22px 0",
+      "gap": 10
+     },
+     {
+      "items": [
+       "LBFdCZL8VxpkMFLq",
+       "LBt2SPPPS4mbzKfT"
+      ],
+      "gap": 8
+     }
+    ]
+   },
+   "form": {
+    "bg": {
+     "none": true,
+     "color": "#f5f3ee"
+    },
+    "pad": "8px 0 0",
+    "blocks": [
+     {
+      "items": [
+       {
+        "ref": "LBgHdmCC8rjJrqyB",
+        "fs": 19,
+        "cls": "ldb-ttl"
+       },
+       {
+        "ref": "LBylZQn8ypL1JxV5",
+        "cls": "ldb-pend"
+       },
+       "LBBdx8vzbG8wnbJS",
+       "LBNx4HmMf4C0kx11",
+       {
+        "ref": "LBVkZ0T8Qm7C9yrZ",
+        "cls": "ldb-r"
+       },
+       {
+        "ref": "LBBYB51YZpJMPTxS",
+        "cls": "ldb-r"
+       },
+       {
+        "ref": "LB9HPFyKBf72MvSr",
+        "cls": "ldb-sub"
+       }
+      ],
+      "cls": "card ldb-card",
+      "gap": 12
+     },
+     {
+      "items": [
+       {
+        "ref": "LB6Ryb5MgQ1YXvgx",
+        "fs": 19,
+        "cls": "ldb-ttl"
+       },
+       {
+        "ref": "LBFR9w3JW0RMmVNn",
+        "cls": "ldb-pend"
+       },
+       "LBgMkP67kjdcxJ2J",
+       "LB6dvk6RFkylM7P1",
+       {
+        "ref": "LBKTYRK6qTyVqqTP",
+        "cls": "ldb-r"
+       },
+       {
+        "ref": "LB10GQN4b16NGFQr",
+        "cls": "ldb-r"
+       },
+       {
+        "ref": "LBntGV4KmfbqlnGk",
+        "cls": "ldb-sub"
+       },
+       "LBw3Xj8q1XGw624v"
+      ],
+      "cls": "card ldb-card",
+      "gap": 12
+     },
+     {
+      "items": [
+       {
+        "ref": "LBcZWHdSzcFYQ46H",
+        "fs": 19,
+        "cls": "ldb-ttl"
+       },
+       "LBFQ9VJCxRqXJ4VY",
+       "LBMfDVJgtkzHzZnN",
+       {
+        "ref": "LBvh048klMhWhPC8",
+        "cls": "ldb-r"
+       },
+       {
+        "ref": "LBPd0vJXdJk5Z3HZ",
+        "cls": "ldb-r"
+       },
+       {
+        "ref": "LBQLCKYMQ2lYdLdH",
+        "cls": "ldb-sub"
+       }
+      ],
+      "cls": "card ldb-card",
+      "gap": 12
+     },
+     {
+      "items": [
+       {
+        "ref": "LBzMdjdz5k4hgKc7",
+        "fs": 19,
+        "cls": "ldb-ttl"
+       },
+       {
+        "ref": "LBq5pDYVpMLBFYtS",
+        "cls": "ldb-pend"
+       },
+       "LBnb2jNz75j6MPX2",
+       "LBZBMSF6yVCfg1c0",
+       {
+        "ref": "LBLcpCq3gtG75jwM",
+        "cls": "ldb-r"
+       },
+       {
+        "ref": "LBl6rsWJsJPLHC9p",
+        "cls": "ldb-r"
+       },
+       {
+        "ref": "LBwGXRy7wNxfGGbZ",
+        "cls": "ldb-sub"
+       },
+       "LBN0cKjkxKRrnSd6"
+      ],
+      "cls": "card ldb-card",
+      "gap": 12
+     },
+     {
+      "items": [
+       {
+        "ref": "LB5q7tyvLKtjQsVM",
+        "fs": 19,
+        "cls": "ldb-ttl"
+       },
+       {
+        "ref": "LB9XkXR7PWqZv8qP",
+        "cls": "ldb-pend"
+       },
+       "LBbPs8jp4rFVF9rH",
+       "LBfllzxYPSrf330h",
+       "LBLPSgf7cqPNNn4K",
+       {
+        "ref": "LBYMZ4FsryLFCb2V",
+        "cls": "ldb-r"
+       },
+       {
+        "ref": "LB0r9S1557HGrQdb",
+        "cls": "ldb-r"
+       },
+       {
+        "ref": "LB760Tj00kWVdY6X",
+        "cls": "ldb-sub"
+       },
+       "LBxqpq0F5pL2ZVxs"
+      ],
+      "cls": "card ldb-card",
+      "gap": 12
+     },
+     {
+      "items": [
+       "LB2xWYLxbPY8ppq5",
+       "LBjsvv9lj01YtXR8"
+      ],
+      "cls": "ldb-bar"
+     }
+    ]
+   },
+   "footer": {
+    "bg": {
+     "none": true,
+     "color": "#0b3051"
+    },
+    "pad": "0 0 40px",
+    "blocks": [
+     {
+      "band": [
+       0,
+       0,
+       1440,
+       560
+      ],
+      "fish": false,
+      "img": true
+     },
+     {
+      "items": [
+       {
+        "ref": "LBB8JMZ5KxVtJrHv",
+        "fs": 28
+       }
+      ],
+      "pad": "4px 22px 0"
+     },
+     {
+      "items": [
+       "LBzpssyvvCpJnyN2",
+       "LBjxTM7zTKF3ntN4"
+      ],
+      "cls": "btns"
+     },
+     {
+      "items": [
+       {
+        "ref": "LBKTKnp0WVhXG3db",
+        "fs": 19
+       },
+       "LB9s65T50khF8VVy"
+      ],
+      "cls": "rule",
+      "gap": 10
+     },
+     {
+      "items": [
+       "LBzDDlrgJRvbDV06",
+       "LB8tQ0lCdNCmg4jx"
+      ],
+      "cls": "row top"
+     },
+     {
+      "items": [
+       {
+        "ref": "LBdPc7YsdpJrgLCW",
+        "fs": 14
+       }
+      ]
+     }
+    ]
+   }
   }
  }
 }
