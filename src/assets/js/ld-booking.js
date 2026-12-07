@@ -1,17 +1,23 @@
 // 龍洞館 預訂（/longdong/booking/）：第 1 步選出發日期、選項目，右側訂單摘要＋下方合計列即時更新；第 2–4 步比照綠島館（booking-flow.njk＋booking.js）。
 // 版面照 Canva 座標（src/_data/ld_booking.json），這支程式把設計稿上的文字（data-id）換成可以操作的控制項：
 //   下拉＝看得到的字照 Canva（「Fun Dive 岸潛　▾」），上面疊一個透明的原生 <select>；數量＝「−　2 人　＋」兩邊是按鈕。
-// 價格照設計稿（12/06 版，多處「待業主確認」）；沒有價格的項目（AOW、OW＋AOW 聯報）可以選，但顯示「待確認」、不算進合計。
+// 價格照設計稿（12/06 版）；12/07 Ambre：AOW 15,000、OW＋AOW 30,000（照課程頁）。price 寫 null 的項目會顯示「待確認」、不算進合計（目前沒有）。
 // 第 2–4 步（12/07 Ambre：比照綠島館）：同一個網址一次一步（#step-2 填資料／#step-3 確認條款／#step-4 付款），右側訂單摘要一直在；
 //   每一步沒填好不能往下。卡片、欄位、按鈕沿用綠島館 booking.css 的 .bk-* 樣式（ld_booking.css @import）。
 //   訂單：館別「龍洞館」、訂單編號開頭「LD」（例 LD20261207-0001）。金流跟綠島館一樣還沒開通（PAYMENT_LIVE = false）：
-//   第 4 步請客人先＋LINE 確認名額再付款；訂單編號要等伺服器端付款程式（PAYUNi 過審後）才會真的產生，網頁只顯示格式。
+//   第 4 步請客人先＋LINE 確認名額再付款，匯款帳號、PayPal 同綠島館（12/07 Ambre），備註寫「龍洞館＋姓名＋出發日期」；訂單編號要等伺服器端付款程式（PAYUNi 過審後）才會真的產生，網頁只顯示格式。
 (function () {
   var LINE = "https://line.me/R/ti/p/@011adpiv";
   var KEY = "ldBookingStep1";
   var TBD = "待確認";
   var EMAIL = "thereef.divingresort@gmail.com", PHONE = "0936-871-525";
   var BRANCH = "龍洞館", ORDER_PREFIX = "LD"; // 12/07 Ambre：龍洞館訂單編號開頭 LD＋訂單欄位「館別：龍洞館」
+  // 匯款／PayPal（12/07 Ambre：龍洞館用綠島館同一組）＝src/_data/site.json payment 抄過來；改帳號兩邊一起改（ld-booking-flow-test.js 會比對）
+  var PAY = {
+    domestic: { bank: "中國信託銀行（銀行代碼 822）松山分行", account: "6915 3003 2423", name: "侯又愷" },
+    intl: { bank: "CTBC Bank, Sungshan Branch", address: "2F, No.550, Section 5, Zhongxiao E. Rd., Sungshan District, Taipei, Taiwan", account: "00002551 3104 2067 (USD)", swift: "CTBCTWTP255", name: "Hou Yu Kai" },
+    paypal: { account: "pioneerken886@gmail.com", noteZh: "付款時被 PayPal 扣除之差額，請到現場以現金補齊。" },
+  };
   var PAYMENT_LIVE = false; // 同綠島館 booking.js：PAYUNi 過審後才接伺服器端付款程式（伺服器要再算一次總價、產生 LD 訂單編號）
 
   // ===== 價格（照 Canva 第 7 頁；之後業主確認再改這裡） =====
@@ -22,8 +28,8 @@
   };
   var PADI = [ // ③
     { v: "ow", label: "OW 初級考照（2 天）", price: 15000 },
-    { v: "aow", label: "AOW 進階考照", price: null },
-    { v: "owaow", label: "OW＋AOW 聯報", price: null },
+    { v: "aow", label: "AOW 進階考照（2 天）", price: 15000 }, // 課程頁（ld_courses.json）：NT$ 15,000／人，第 1 天＋第 2 天
+    { v: "owaow", label: "OW＋AOW 聯報", price: 30000 }, // 課程頁：NT$ 30,000／人（沒寫天數）
   ];
   var ADV = [ // ④
     { v: "review", label: "複習", price: 5000 },
@@ -378,14 +384,20 @@
         '</div>' +
       '</section>' + totalbar(2, SUM_NEXT[3], 3) +
     '</div>' +
-    // ---------- 第 4 步：付款（同綠島館：線上付款開通中 → 先＋LINE 確認名額再付款） ----------
+    // ---------- 第 4 步：付款（同綠島館：線上刷卡開通中 → 先＋LINE 確認名額，再用匯款／PayPal 付款） ----------
     '<div class="bk-stepview" data-step="4" hidden>' +
       '<section class="bk-card bk-stepcard" aria-labelledby="ldb-s4-h"><h2 class="bk-title" id="ldb-s4-h"><span class="bk-num">4</span>付款</h2>' +
-        '<p class="bk-intro">線上刷卡（PAYUNi 統一金流）開通中。</p>' +
-        '<p class="bk-paymsg" role="status">請先加 ' + LINE_A + 'LINE 官方帳號</a>，把下面的訂單內容傳給我們，<strong class="bk-hl">確認名額後再付款</strong>；付款方式會在 LINE 上告訴你。' +
+        '<p class="bk-intro">線上刷卡開通中，目前請用<strong>銀行匯款</strong>或 <strong>PayPal</strong> 付款。</p>' +
+        '<p class="bk-paymsg" role="status">請先加 ' + LINE_A + 'LINE 官方帳號</a>，把下面的訂單內容傳給我們，<strong class="bk-hl">確認名額後再付款</strong>。' +
           '也可以來電 <a href="tel:' + PHONE.replace(/-/g, "") + '">' + PHONE + '</a> 或寫信到 <a href="mailto:' + EMAIL + '">' + EMAIL + "</a>。</p>" +
         '<p class="ldb-copyline"><button type="button" class="ldb-copy" data-copy="order">複製訂單內容</button>' +
           '<span class="bk-muted">複製後貼到 LINE 給我們（館別、出發日期、聯絡人、參加者、項目和合計都在裡面）。</span></p>' +
+        '<p class="ldb-paynote"><strong>龍洞館訂單：</strong>匯款／PayPal 備註請寫「龍洞館＋姓名＋出發日期」，付款後傳 LINE 告訴我們（附匯款帳號後五碼或 PayPal 付款紀錄）。</p>' +
+        '<div class="bk-info bk-pay">' +
+          '<div><h3>國內匯款</h3><p>' + PAY.domestic.bank + '<br>帳號　<b>' + PAY.domestic.account + '</b><br>戶名　' + PAY.domestic.name + '</p></div>' +
+          '<div><h3>國外匯款</h3><p lang="en">' + PAY.intl.bank + '<br>Bank address: ' + PAY.intl.address + '<br>A/C no. <b>' + PAY.intl.account + '</b><br>SWIFT code: <b>' + PAY.intl.swift + '</b><br>A/C name: ' + PAY.intl.name + '</p></div>' +
+          '<div><h3>PayPal</h3><p>帳號　<b>' + PAY.paypal.account + '</b><br>' + PAY.paypal.noteZh + '</p></div>' +
+        '</div>' +
       '</section>' +
       '<section class="bk-card bk-stepcard" aria-labelledby="ldb-s4b-h"><h2 class="bk-title" id="ldb-s4b-h"><span class="bk-num">4</span>付款完成之後</h2>' +
         '<div class="bk-success"><span class="bk-success-check" aria-hidden="true">✓</span><div>' +
@@ -394,7 +406,7 @@
           '<p>確認信會寄到你填的 Email，裡面有訂單明細和付款紀錄。<br>出發前，我們會用電話或 LINE 跟你確認集合時間和地點。<br>沒收到確認信？先看垃圾信件匣，或<a href="' + LINE + '" target="_blank" rel="noopener">加 LINE</a> 找我們。</p>' +
         '</div></div>' +
         '<div class="bk-info">' +
-          '<div><h3>付款方式</h3><p>確認名額後在 LINE 告訴你；線上刷卡（PAYUNi 統一金流）開通中。</p></div>' +
+          '<div><h3>付款方式</h3><p>銀行匯款、PayPal；線上刷卡（PAYUNi 統一金流）開通中。</p></div>' +
           '<div><h3>改期或取消</h3><p>天候或海況造成的取消，可以改期或退款。其他情況請看<a href="/longdong/refund/">〈退款與停航政策〉</a>。</p></div>' +
           '<div><h3>查詢訂單</h3><p>用確認信上的訂單編號，傳 LINE 給我們（<a href="/longdong/about/#contact">聯絡我們</a>）。</p></div>' +
         '</div>' +
@@ -552,7 +564,7 @@
       row("聯絡人", esc(o.name) + "　" + esc(o.phone) + "<br>" + esc(o.email)) +
       row("參加人數", (1 + o.others.length) + " 位" + (o.others.length ? "（" + [o.name].concat(o.others.map(function (p) { return p.name; })).map(esc).join("、") + "）" : "")) +
       row("項目", '<ul class="ldb-review-items">' + o.items.map(function (x) { return "<li><span>" + esc(x.text) + "</span><b>" + amtText(x) + "</b></li>"; }).join("") + "</ul>") +
-      row("合計", "<strong>NT$ " + money(o.total) + "</strong>" + (o.tbd ? '<span class="ldb-review-tbd">「待確認」的項目（AOW、OW＋AOW 聯報）還沒有價格，不算在合計裡，確認名額時另外報價。</span>' : ""));
+      row("合計", "<strong>NT$ " + money(o.total) + "</strong>" + (o.tbd ? '<span class="ldb-review-tbd">「待確認」的項目還沒有價格，不算在合計裡，確認名額時另外報價。</span>' : ""));
   }
   function orderText() {
     var o = order();
