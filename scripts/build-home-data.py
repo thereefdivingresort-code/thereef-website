@@ -30,14 +30,37 @@ OVERRIDES = {
     "LBJHtvt9c3B7mRTr": {"priceId": "dsd", "text": "NT$ {price} ／人"},
     "LB8MKSMzDVhtSfqZ": {"priceId": "ow", "text": "NT$ {price}／人"},
     "LBjptnkxrdP7Ypq3": {"priceId": "aow", "text": "NT$ {price} ／人"},
-    "LB9C7Z9WwShYPGL5": {"href": "#top"},                            # 回到頂部
     "LBqjhw2RR6KfkFcs": {"site": "companyLines"},                    # 頁尾公司資訊（讀 site.json）
     "LBT88PzHtvnC23Wg": {"site": "legalLinks"},
     "LB5W7cmFGytM2mHB": {"site": "social"},
     "LBmV0xCTjDldmlbz": {"links": [["在 Google 地圖開啟 →", "site:googleMapUrl"], ["　　　", None], ["認識我們 →", "/about/"]]},
-    "LBY03Lg67DNwrxbY": {"links": [["課程", "/courses/"], ["    ", None], ["住宿", "/stay/"], ["    ", None], ["行程", "/trips/"], ["    ", None],
-                                    ["關於", "/about/"], ["        中｜EN", None]]},  # 11/17 Ambre：關於與聯絡同一頁，選單拿掉「聯絡」
+    # 12/07 Ambre：頁首加館別切換鈕（x 880–1130）→ 選單整組往左移 194.9px（拿掉潛水員小圖空出來的位置），
+    #   「EN」右緣到切換鈕的距離＝切換鈕到「預訂」鈕的距離（65.7px）；寬度收到 376，不蓋到切換鈕
+    #   最後一項「綠島館 ⇄ 龍洞館」（第 3 欄 "switch"＝data-m）只在手機 ☰ 選單出現
+    "LBY03Lg67DNwrxbY": {"x": 503.4, "w": 376, "links": [["課程", "/courses/"], ["    ", None], ["住宿", "/stay/"], ["    ", None], ["行程", "/trips/"], ["    ", None],
+                                    ["關於", "/about/"], ["        中｜EN", None], ["綠島館 ⇄ 龍洞館", "/longdong/", "switch"]]},  # 11/17 Ambre：關於與聯絡同一頁，選單拿掉「聯絡」
 }
+# Canva 上有、網站不放的元素
+SKIP = {
+    "LB9C7Z9WwShYPGL5",  # FAQ 右下「︽ 回到頂部」：12/07 Ambre 拿掉（箭頭也從底圖抹掉，見 BASE_PATCHES；右下角浮動的回到頂部按鈕保留）
+}
+# 頁首額外元素（Canva 綠島館首頁沒有，照龍洞館的館別切換鈕加；放在開場段最後，英文翻譯路徑不受影響）
+#   12/07 Ambre：綠島館頁也要切換鈕，位置同龍洞館（x 880–1130、y 58–104）；綠島館＝目前（白色粗體），龍洞館＝暗色、連 /longdong/，整顆鈕也連 /longdong/
+#   「左邊的小icon會太多可以直接刪掉」→ 潛水員小圖（底圖 x 474–545、y 60–102）用白色方塊蓋掉（頁首底是純白；
+#   底圖不重存，避免整張 WebP 重新壓縮、其他地方跟著變）。手機版這四個都不顯示（mobile.json header.hide），改在 ☰ 選單最後一行
+HEADER_EXTRA = [
+    {"kind": "cover", "id": "gi-hdr-cover", "x": 466, "y": 52, "w": 88, "h": 58, "bg": "#ffffff"},
+    {"kind": "button", "id": "gi-switch", "x": 880, "y": 58, "w": 250, "h": 46, "radius": 23, "bg": "#0b3051", "label": "⇄", "fs": 16.2, "fw": 700,
+     "color": "#efe8da", "href": "/longdong/", "bw": 2, "bc": "#efe8da"},
+    {"kind": "text", "id": "gi-switch-gi", "x": 905.1, "y": 68.7, "w": 74, "fs": 16.2, "fw": 700, "color": "#ffffff", "lh": 1.4, "align": "center",
+     "text": "綠島館", "cls": "hc-nopoint"},
+    {"kind": "text", "id": "gi-switch-ld", "x": 1030.2, "y": 68.7, "w": 84, "fs": 16.2, "fw": 400, "color": "#8fa3b8", "lh": 1.4, "align": "center",
+     "spans": [{"t": "龍洞館", "c": "#8fa3b8", "href": "/longdong/"}]},
+]
+# 底圖修圖：(修好的那一塊 PNG, x, y)＝切段前貼回去底圖（整頁座標）。12/07：FAQ 右下「︽」箭頭抹掉（用旁邊的暗色紋理補）
+BASE_PATCHES = [
+    ("docs/素材/home_faq_arrow_patch.png", 1288, 5799),
+]
 # 按鈕（Canva 群組 id → 連結）
 BUTTONS = {
     "LBQ9h3flkS5BBFbV": "/booking/",
@@ -215,6 +238,8 @@ def main():
             f = e["textRegions"][0]["formatting"]
             if f["color"].lower() == LABEL_COLOR:
                 return
+            if e["id"] in SKIP:
+                return
             items.append(text_item(e, OVERRIDES.get(e["id"], {})))
             return
         for c in e.get("children", []) or []:
@@ -230,6 +255,7 @@ def main():
 
     for e in page["elements"]:
         walk(e)
+    items.extend(dict(x) for x in HEADER_EXTRA)
 
     # 按鈕右緣對齊同一欄文字的實際最右邊
     texts = {i.get("id"): i for i in items if i["kind"] == "text"}
@@ -263,6 +289,8 @@ def main():
     out = {"_說明": "首頁（電腦版 1440 寬）每段的文字、按鈕、魚類插圖座標，由 scripts/build-home-data.py 從 Canva 產生。座標單位＝px，以 1440 寬為準。",
            "width": 1440, "height": 8000, "sections": []}
     im = Image.open(base).convert("RGB")
+    for fn, px, py in BASE_PATCHES:
+        im.paste(Image.open(os.path.join(ROOT, fn)).convert("RGB"), (px, py))
     for key, name, a, b in SECTIONS:
         if key not in want:
             continue

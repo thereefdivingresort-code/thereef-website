@@ -106,8 +106,8 @@
    "Phone"
   ],
   "sections.3.items.5.text": [
-   "想問的方案",
-   "Interested in"
+   "想問的問題",
+   "Question type"
   ],
   "sections.3.items.6.text": [
    "想問的事",
@@ -129,26 +129,6 @@
    "你的名字",
    "Your name"
   ],
-  "sections.3.items.12.ph": [
-   "請選擇（課程／住宿／套裝／其他）",
-   "Please choose (course / room / package / other)"
-  ],
-  "sections.3.items.12.options.0": [
-   "體驗潛水",
-   "Discover Scuba"
-  ],
-  "sections.3.items.12.options.5": [
-   "3 天 2 夜套裝",
-   "3-day, 2-night package"
-  ],
-  "sections.3.items.12.options.6": [
-   "住宿",
-   "Room"
-  ],
-  "sections.3.items.12.options.7": [
-   "其他",
-   "Other"
-  ],
   "sections.3.items.13.ph": [
    "例如：想預約 12 月的 OW 考照，兩個人，想問哪幾天還有位子。",
    "e.g. We'd like to do the Open Water course in December, 2 people. Which dates are available?"
@@ -161,13 +141,25 @@
    "。",
    "."
   ],
-  "sections.3.items.12.options.3": [
-   "OW＋AOW",
-   "OW + AOW"
-  ],
   "sections.3.items.10.ph": [
    "09xx-xxx-xxx",
    "+886 9xx xxx xxx"
+  ],
+  "sections.3.items.12.ph": [
+   "請選擇（改期／退訂／其他）",
+   "Please choose (reschedule / cancel / other)"
+  ],
+  "sections.3.items.12.options.0": [
+   "改期",
+   "Reschedule"
+  ],
+  "sections.3.items.12.options.1": [
+   "退訂",
+   "Cancel"
+  ],
+  "sections.3.items.12.options.2": [
+   "其他",
+   "Other"
   ]
  },
  "style": {
@@ -195,6 +187,9 @@
   },
   "sections.2.items.7": {
    "dx": 72
+  },
+  "sections.3.items.12": {
+   "arrowX": 358.6
   }
  }
 }

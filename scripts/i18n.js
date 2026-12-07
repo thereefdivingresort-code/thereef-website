@@ -4,7 +4,8 @@
 // - 中文原文對不上（中文改過、英文沒跟著改）→ 不換，留中文，並記在 check() 的清單裡（npm test 會提醒）
 "use strict";
 
-const isInternal = (h) => typeof h === "string" && h.startsWith("/") && !h.startsWith("/assets/") && !h.startsWith("/en/");
+// 龍洞館（/longdong/…）還沒有英文版：連結不改
+const isInternal = (h) => typeof h === "string" && h.startsWith("/") && !h.startsWith("/assets/") && !h.startsWith("/en/") && !h.startsWith("/longdong/");
 const enHref = (h) => (isInternal(h) ? "/en" + h : h);
 
 function getAt(obj, path) {
