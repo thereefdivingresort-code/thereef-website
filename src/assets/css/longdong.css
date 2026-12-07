@@ -49,6 +49,18 @@
 .hc-pop-x:hover { opacity: .7; }
 .hc-pop-x:focus-visible, .hc-pop a:focus-visible { outline: 2px solid #2a8a9a; outline-offset: 2px; border-radius: 4px; }
 .hc-pop-shade { display: none; }
+/* 公車時刻表內文（12/07 Ambre：時刻對齊）：路線一行；標籤欄＋時刻表格（每欄同寬、數字等寬）。
+   電腦版每行照 Canva 換行（.r＝Canva 那一行的第一個，回到第一欄），括號說明接在時刻後面；字、顏色照 Canva */
+.hc-sched { white-space: normal; }
+.hc-sched-g + .hc-sched-g { margin-top: 1.7em; }
+.hc-sched-route { margin: 0; font-weight: 700; }
+.hc-sched-to { white-space: nowrap; }
+.hc-sched dl, .hc-sched dd { margin: 0; }
+.hc-sched-row { display: flex; align-items: baseline; }
+.hc-sched dt { flex: none; white-space: nowrap; margin-right: 1em; }
+.hc-sched dd { display: grid; grid-template-columns: repeat(7, max-content); column-gap: 1em; font-variant-numeric: tabular-nums; }
+.hc-sched-t.r { grid-column-start: 1; }
+.hc-sched-n { grid-column: span var(--ns, 1); white-space: nowrap; margin-left: -1em; } /* --ns＝這行剩下的欄數（7 − 時刻數） */
 @media (max-width: 768px) {
   /* 手機：畫面正中間的卡片，後面半透明遮罩；內容由上往下排、太長在卡片裡捲動 */
   .hc-pop-shade:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 99; background: rgba(11,48,81,.45); }
@@ -64,6 +76,19 @@
   .hc-pop > .hc-t[data-id="LBXNPLJsc43L75ST"] { font-size: 14px !important; line-height: 1.75 !important; }
   .hc-pop-x { left: auto !important; right: 6px; top: 6px !important; width: 44px !important; height: 44px; padding: 0; margin: 0; font-size: 22px !important; line-height: 44px !important; }
   html.hc-pop-open { overflow: hidden; }
+  /* 公車時刻表：路線「「龍洞灣海洋公園」下車」自成第二行；時刻每行 4 個、換行對齊第一個時刻；括號說明自成一行 */
+  .hc-sched-to { display: block; }
+  .hc-sched-g + .hc-sched-g { margin-top: 1em; }
+  /*   dd 佔滿標籤右邊的寬度；最後一欄 1fr 只給括號說明用（width 0＋min-width 100%：不撐寬欄位、寬度＝整排） */
+  .hc-sched dd { flex: 1 1 0; min-width: 0; grid-template-columns: repeat(4, max-content) 1fr; }
+  .hc-sched-t.r { grid-column-start: auto; }
+  .hc-sched-t:nth-child(4n+1) { grid-column-start: 1; }
+  .hc-sched-n { grid-column: 1 / -1; white-space: normal; margin-left: 0; width: 0; min-width: 100%; }
+}
+@media (max-width: 359px) { /* 很窄的手機：每行 3 個 */
+  .hc-sched dd { grid-template-columns: repeat(3, max-content) 1fr; }
+  .hc-sched-t:nth-child(4n+1) { grid-column-start: auto; }
+  .hc-sched-t:nth-child(3n+1) { grid-column-start: 1; }
 }
 
 /* ===== 12/07 Ambre：首頁黃色註記的動畫、關於頁插圖動畫 ===== */

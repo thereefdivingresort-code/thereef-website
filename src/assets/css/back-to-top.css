@@ -44,3 +44,6 @@
   .bt-chevrons { width: 22px; height: 22px; color: #fff; transform: translateY(-2.5px); } /* 雙箭頭在圖裡偏下，往上移到圓的正中央 */
   .bt-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 }
+
+/* 彈出視窗打開時（canvas-popup.js 在 <html> 加 hc-pop-open，例如龍洞館公車時刻表）：12/07 Ambre：回到頂部會蓋到視窗的 ✕，先藏起來，關閉後照原本顯示。沒有彈出視窗的頁不受影響 */
+html.hc-pop-open .back-to-top { visibility: hidden; opacity: 0; pointer-events: none; transition: none; }

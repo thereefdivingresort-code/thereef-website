@@ -26,6 +26,32 @@ def _spans(eid):
     return out
 
 
+def _sched(spans):
+    """公車時刻表（12/07 Ambre）：Canva 文字（全形空白排的時刻）拆成結構（canvas-page.njk 的 it.sched → 路線＋dl 表格）。
+    文字、顏色照 Canva：路線兩段（「…上車 →」／「「龍洞灣海洋公園」下車」，手機分兩行）；每列標籤＋時刻，
+    rows＝Canva 的每一行（電腦版照這樣換行），note＝括號說明（手機自成一行）。"""
+    import re
+    out, row = [], None
+    for sp in spans:
+        t = sp["t"]
+        if sp.get("fw") == 700:  # 路線
+            t = t.strip("\n")
+            k = t.index("→「")
+            out.append({"route": [t[:k + 1], t[k + 1:]], "c": sp["c"], "rows": []})
+        elif t.endswith("起站發車"):
+            row = {"label": t, "lc": sp["c"], "times": []}
+            out[-1]["rows"].append(row)
+        elif re.search(r"\d\d:\d\d", t) and row is not None and not t.startswith("（"):
+            for ln in t.strip("\n").split("\n"):
+                ts = re.findall(r"\d\d:\d\d", ln)
+                if ts:
+                    row["times"].append(ts)
+                    row["tc"] = sp["c"]
+        elif t.startswith("（"):
+            row["note"], row["nc"] = t, sp["c"]
+    return out
+
+
 def page():
     from ld_pages import head_footer, LD, LD_LEGAL_LINKS, MAP
     pairs, ov = head_footer("LB6L33hH43gv4DFq", ("LBfPCS5VBfwyQGJg", "LB9QMFcsjcBSZ9yT"), ("LB7JJpqJ3ysvddwL", "LBhXYvK9q3tjk7PJ"),
@@ -34,7 +60,8 @@ def page():
     N, O = "#12355b", "#ec6b0c"
     ov.update({
         # 公車時刻表內文：Canva 是粗體路線＋一般字班次（產生器整段用第一段的粗細，這裡逐段照 Canva）
-        "LBXNPLJsc43L75ST": {"fw": 400, "spans": _spans("LBXNPLJsc43L75ST")},
+        #   12/07 Ambre：時刻對齊成表格（sched：手機每行 4 個、換行對齊第一個時刻；路線「「龍洞灣海洋公園」下車」、括號說明手機自成一行）
+        "LBXNPLJsc43L75ST": {"fw": 400, "spans": _spans("LBXNPLJsc43L75ST"), "sched": _sched(_spans("LBXNPLJsc43L75ST"))},
         # 連結
         "LB6VdhyY18qZJWWk": {"href": LD + "/courses/"},           # 開場 選擇潛水課程 →
         "LB8CyMjXdCfF19qP": {"href": LD + "/courses/#plans"},     # 30 m 看 Fun Dive 方案 →
