@@ -1,13 +1,18 @@
-// 龍洞館 預訂第 1 步（/longdong/booking/）：選出發日期、選項目，右側訂單摘要＋下方合計列即時更新。
+// 龍洞館 預訂（/longdong/booking/）：第 1 步選出發日期、選項目，右側訂單摘要＋下方合計列即時更新；第 2–4 步比照綠島館（booking-flow.njk＋booking.js）。
 // 版面照 Canva 座標（src/_data/ld_booking.json），這支程式把設計稿上的文字（data-id）換成可以操作的控制項：
 //   下拉＝看得到的字照 Canva（「Fun Dive 岸潛　▾」），上面疊一個透明的原生 <select>；數量＝「−　2 人　＋」兩邊是按鈕。
 // 價格照設計稿（12/06 版，多處「待業主確認」）；沒有價格的項目（AOW、OW＋AOW 聯報）可以選，但顯示「待確認」、不算進合計。
-// 「下一步：填資料」：第 2–4 步（填資料、付款）還沒做、也沒接金流（等 Ambre 確認）→ 記住選好的內容（sessionStorage），
-//   顯示「第 2 步準備中，請先＋LINE」的提示。
+// 第 2–4 步（12/07 Ambre：比照綠島館）：同一個網址一次一步（#step-2 填資料／#step-3 確認條款／#step-4 付款），右側訂單摘要一直在；
+//   每一步沒填好不能往下。卡片、欄位、按鈕沿用綠島館 booking.css 的 .bk-* 樣式（ld_booking.css @import）。
+//   訂單：館別「龍洞館」、訂單編號開頭「LD」（例 LD20261207-0001）。金流跟綠島館一樣還沒開通（PAYMENT_LIVE = false）：
+//   第 4 步請客人先＋LINE 確認名額再付款；訂單編號要等伺服器端付款程式（PAYUNi 過審後）才會真的產生，網頁只顯示格式。
 (function () {
   var LINE = "https://line.me/R/ti/p/@011adpiv";
   var KEY = "ldBookingStep1";
   var TBD = "待確認";
+  var EMAIL = "thereef.divingresort@gmail.com", PHONE = "0936-871-525";
+  var BRANCH = "龍洞館", ORDER_PREFIX = "LD"; // 12/07 Ambre：龍洞館訂單編號開頭 LD＋訂單欄位「館別：龍洞館」
+  var PAYMENT_LIVE = false; // 同綠島館 booking.js：PAYUNi 過審後才接伺服器端付款程式（伺服器要再算一次總價、產生 LD 訂單編號）
 
   // ===== 價格（照 Canva 第 7 頁；之後業主確認再改這裡） =====
   var EXP = 2500; // ① 體驗潛水／人
@@ -207,11 +212,12 @@
   secForm.prepend(grow);
   [ID.gearDesc, ID.barTotal].forEach(function (id) { $(id).classList.add("ldb-shift"); });
   page.querySelector('.hc-btn[data-id="' + ID.barBtn + '"]').classList.add("ldb-shift");
-  function relayout(rows) {
-    var extra = Math.max(0, rows - 1) * ROW;
-    page.style.setProperty("--ldb-extra", extra + "px");
-    grow.hidden = !extra;
-    grow.style.cssText = "left:" + (CARD5.x - 4) + "px;top:" + (CARD5.y - SEC_TOP.form - 4) + "px;width:" + (CARD5.w + 8) + "px;height:" + (BAR.y + BAR.h - CARD5.y + extra + 8) + "px;" +
+  function relayout(rows) { setExtra(Math.max(0, rows - 1) * ROW, true); }
+  // extra＝選購段（form）比原本高多少 px：裝備多選（第 1 步）或第 2–4 步的表單高度
+  function setExtra(extra, gear) {
+    page.style.setProperty("--ldb-extra", (gear ? extra : 0) + "px");
+    grow.hidden = !(gear && extra);
+    if (gear) grow.style.cssText = "left:" + (CARD5.x - 4) + "px;top:" + (CARD5.y - SEC_TOP.form - 4) + "px;width:" + (CARD5.w + 8) + "px;height:" + (BAR.y + BAR.h - CARD5.y + extra + 8) + "px;" +
       "--c5h:" + (CARD5.h + extra) + "px;--bary:" + (BAR.y - CARD5.y + extra + 4) + "px";
     hc.style.height = base.hc + extra + "px";
     secForm.style.height = base.form + extra + "px";
@@ -300,7 +306,7 @@
       setCounter(row.els[2], s.days, 1, 14);
       row.els[3].textContent = money((full ? g.full : g.half) * s.qty * s.days);
     }
-    if (!mq.matches) relayout(nRows); else relayout(1);
+    if (step > 1) layoutFlow(); else if (!mq.matches) relayout(nRows); else relayout(1);
 
     // 摘要＋合計
     var total = 0, tbd = false;
@@ -312,18 +318,112 @@
     var extraTxt = tbd ? '<span class="ldb-tbd">＋待確認</span>' : "";
     $(ID.sumTotal).innerHTML = "NT$ " + money(total) + extraTxt;
     $(ID.barTotal).innerHTML = "合計　NT$ " + money(total) + extraTxt;
+    page.querySelectorAll(".js-total").forEach(function (el) { el.innerHTML = "NT$ " + money(total) + extraTxt; });
     last = { L: L, total: total, tbd: tbd };
     save();
   }
 
-  // ===== 「下一步：填資料」：第 2 步準備中 → 先＋LINE =====
-  var MSG = '第 2 步（填資料、付款）準備中，現在請先<a href="' + LINE + '" target="_blank" rel="noopener">＋LINE</a> 預訂，把上面選好的內容傳給我們。';
+  // ===== 第 2–4 步（比照綠島館 booking-flow.njk／booking.js） =====
+  // 電腦版：第 2–4 步時，選購段（form）的卡片、底圖收起來，換成一般排版的表單（x 154、寬 720，跟選購卡片同一欄），
+  //   下面的頁尾跟著上下移（setExtra）；開頭的「出發日期」「開始訂製」換成步驟標籤（同綠島館）。手機版：照順序排。
+  var STEP_NAMES = { 1: "選購", 2: "填資料", 3: "確認條款", 4: "付款" };
+  var SUM_NEXT = { 1: ["下一步：填資料", 2], 2: ["下一步：確認條款", 3], 3: ["前往付款", 4] };
+  var LINE_A = '<a class="bk-hl" href="' + LINE + '" target="_blank" rel="noopener">';
+  var today = new Date();
+  var ORDER_EX = ORDER_PREFIX + today.getFullYear() + String(today.getMonth() + 1).padStart(2, "0") + String(today.getDate()).padStart(2, "0") + "-0001";
+  var totalbar = function (back, next, n) {
+    return '<div class="bk-card bk-totalbar"><p class="bk-total-text">合計　<strong class="js-total">NT$ 0</strong></p>' +
+      '<button type="button" class="bk-btn bk-back" data-go="' + back + '">上一步</button>' +
+      (next ? '<button type="button" class="bk-btn bk-next" data-go="' + next[1] + '">' + next[0] + "</button>" : "") +
+      (n ? '<p class="bk-pick-msg" data-msg="' + n + '" role="status" aria-live="polite"></p>' : "") + "</div>";
+  };
+  var flow = document.createElement("form");
+  flow.className = "ldb-flow";
+  flow.id = "ld-booking-form";
+  flow.noValidate = true;
+  flow.hidden = true;
+  flow.innerHTML =
+    '<input type="hidden" name="branch" value="' + BRANCH + '"><input type="hidden" name="orderPrefix" value="' + ORDER_PREFIX + '">' +
+    // ---------- 第 2 步：填資料（欄位同綠島館） ----------
+    '<div class="bk-stepview" data-step="2" hidden>' +
+      '<section class="bk-card bk-stepcard" aria-labelledby="ldb-s2-h"><h2 class="bk-title" id="ldb-s2-h"><span class="bk-num">2</span>聯絡人資料</h2>' +
+        '<p class="bk-intro">出發前我們會用電話或 LINE 跟你確認集合時間和地點；出生年月日是保險要用的。</p>' +
+        '<div class="bk-fields">' +
+          '<label class="bk-field"><span>聯絡人姓名</span><input name="name" required placeholder="你的名字" autocomplete="name"></label>' +
+          '<label class="bk-field"><span>手機</span><input name="phone" required placeholder="09xx-xxx-xxx" inputmode="tel" autocomplete="tel"></label>' +
+          '<label class="bk-field"><span>Email</span><input name="email" type="email" required placeholder="name@example.com" autocomplete="email"></label>' +
+          '<label class="bk-field"><span>出生年月日（保險用）</span><input name="birthday" type="date" required></label>' +
+          '<label class="bk-field"><span>緊急聯絡人</span><input name="emergencyName" required placeholder="姓名／關係"></label>' +
+          '<label class="bk-field"><span>緊急聯絡人電話</span><input name="emergencyPhone" required placeholder="09xx-xxx-xxx" inputmode="tel"></label>' +
+        '</div>' +
+        '<label class="bk-field bk-field-wide"><span>備註（健康狀況、近視度數、潛水經驗）</span><textarea name="note" rows="3" placeholder="例如：近視 400 度、上次潛水是 2024 年。"></textarea></label>' +
+      '</section>' +
+      '<section class="bk-card bk-stepcard" aria-labelledby="ldb-s2b-h"><h2 class="bk-title" id="ldb-s2b-h"><span class="bk-num">2</span>其他參加者</h2>' +
+        '<p class="bk-intro">每位參加者都要填姓名和出生年月日（保險用）。只有你一個人就不用填。</p>' +
+        '<div id="ldb-participants"></div><button type="button" class="bk-link" id="ldb-add-person">＋ 新增參加者</button>' +
+      '</section>' + totalbar(1, SUM_NEXT[2], 2) +
+    '</div>' +
+    // ---------- 第 3 步：確認訂單內容＋條款 ----------
+    '<div class="bk-stepview" data-step="3" hidden>' +
+      '<section class="bk-card bk-stepcard" aria-labelledby="ldb-s3a-h"><h2 class="bk-title" id="ldb-s3a-h"><span class="bk-num">3</span>確認訂單內容</h2>' +
+        '<dl class="ldb-review" id="ldb-review"></dl>' +
+      '</section>' +
+      '<section class="bk-card bk-stepcard" aria-labelledby="ldb-s3-h"><h2 class="bk-title" id="ldb-s3-h"><span class="bk-num">3</span>確認條款</h2>' +
+        '<p class="bk-intro">請先看過條款，四個都勾選才能前往付款。條款會開在新分頁，填的資料不會不見。</p>' +
+        '<div class="bk-checks">' +
+          '<label><input type="checkbox" class="bk-check" required> 我已閱讀並同意〈<a href="/longdong/terms/" target="_blank" rel="noopener">服務條款</a>〉</label>' +
+          '<label><input type="checkbox" class="bk-check" required> 我已閱讀並同意〈<a href="/longdong/privacy/" target="_blank" rel="noopener">隱私權政策</a>〉</label>' +
+          '<label><input type="checkbox" class="bk-check" required> 我已閱讀並同意〈<a href="/longdong/refund/" target="_blank" rel="noopener">退款與停航政策</a>〉</label>' +
+          '<label><input type="checkbox" class="bk-check" required> 潛水行程：我會在出發前填寫 PADI 健康問卷</label>' +
+        '</div>' +
+      '</section>' + totalbar(2, SUM_NEXT[3], 3) +
+    '</div>' +
+    // ---------- 第 4 步：付款（同綠島館：線上付款開通中 → 先＋LINE 確認名額再付款） ----------
+    '<div class="bk-stepview" data-step="4" hidden>' +
+      '<section class="bk-card bk-stepcard" aria-labelledby="ldb-s4-h"><h2 class="bk-title" id="ldb-s4-h"><span class="bk-num">4</span>付款</h2>' +
+        '<p class="bk-intro">線上刷卡（PAYUNi 統一金流）開通中。</p>' +
+        '<p class="bk-paymsg" role="status">請先加 ' + LINE_A + 'LINE 官方帳號</a>，把下面的訂單內容傳給我們，<strong class="bk-hl">確認名額後再付款</strong>；付款方式會在 LINE 上告訴你。' +
+          '也可以來電 <a href="tel:' + PHONE.replace(/-/g, "") + '">' + PHONE + '</a> 或寫信到 <a href="mailto:' + EMAIL + '">' + EMAIL + "</a>。</p>" +
+        '<p class="ldb-copyline"><button type="button" class="ldb-copy" data-copy="order">複製訂單內容</button>' +
+          '<span class="bk-muted">複製後貼到 LINE 給我們（館別、出發日期、聯絡人、參加者、項目和合計都在裡面）。</span></p>' +
+      '</section>' +
+      '<section class="bk-card bk-stepcard" aria-labelledby="ldb-s4b-h"><h2 class="bk-title" id="ldb-s4b-h"><span class="bk-num">4</span>付款完成之後</h2>' +
+        '<div class="bk-success"><span class="bk-success-check" aria-hidden="true">✓</span><div>' +
+          '<p class="bk-success-h">預訂成功！</p>' +
+          '<p class="bk-muted">館別　' + BRANCH + '<br>訂單編號　' + ORDER_PREFIX + ' 開頭（例：<span class="ldb-orderex">' + ORDER_EX + '</span>），付款完成後會顯示在這裡和確認信上</p>' +
+          '<p>確認信會寄到你填的 Email，裡面有訂單明細和付款紀錄。<br>出發前，我們會用電話或 LINE 跟你確認集合時間和地點。<br>沒收到確認信？先看垃圾信件匣，或<a href="' + LINE + '" target="_blank" rel="noopener">加 LINE</a> 找我們。</p>' +
+        '</div></div>' +
+        '<div class="bk-info">' +
+          '<div><h3>付款方式</h3><p>確認名額後在 LINE 告訴你；線上刷卡（PAYUNi 統一金流）開通中。</p></div>' +
+          '<div><h3>改期或取消</h3><p>天候或海況造成的取消，可以改期或退款。其他情況請看<a href="/longdong/refund/">〈退款與停航政策〉</a>。</p></div>' +
+          '<div><h3>查詢訂單</h3><p>用確認信上的訂單編號，傳 LINE 給我們（<a href="/longdong/about/#contact">聯絡我們</a>）。</p></div>' +
+        '</div>' +
+      '</section>' + totalbar(3, null, 0) +
+    '</div>';
+  flow.addEventListener("submit", function (e) { e.preventDefault(); });
+  secForm.appendChild(flow);
+  var views = flow.querySelectorAll(".bk-stepview");
+
+  // 開頭：步驟標籤（第 2–4 步時取代出發日期、開始訂製）
+  var secOpen = page.querySelector(".hc-sec-open");
+  var cover = document.createElement("div");
+  cover.className = "ldb-cover";
+  cover.setAttribute("aria-hidden", "true");
+  var nav = document.createElement("ol");
+  nav.className = "bk-steps ldb-stepnav";
+  nav.setAttribute("aria-label", "預訂步驟");
+  nav.innerHTML = [1, 2, 3, 4].map(function (n) { return '<li data-s="' + n + '"><span class="bk-num">' + n + "</span>" + STEP_NAMES[n] + "</li>"; }).join("");
+  secOpen.appendChild(cover);
+  secOpen.appendChild(nav);
+  var eyebrow = $("LBzXpDnyHzjnLP2q");
+  var sumBtn = page.querySelector('.hc-btn[data-id="' + ID.sumBtn + '"]');
+
+  // 第 1 步「下一步」沒選好時的提示（右側摘要卡＋合計列下面各一個）
   function notice(where) {
     var n = document.createElement("p");
     n.className = "ldb-notice ldb-notice-" + where;
     n.setAttribute("role", "status");
     n.hidden = true;
-    n.innerHTML = '<span class="ldb-msg">' + MSG + '</span> <button type="button" class="ldb-copy">複製選好的內容</button>';
     return n;
   }
   var sumNote = $(ID.sumNote), sticky = page.querySelector(".hc-sticky"), stickyCard = page.querySelector(".hc-sticky-card");
@@ -334,39 +434,142 @@
   nSum.style.cssText = "left:" + px(sumNote, "left") + "px;top:" + px(sumNote, "top") + "px;width:" + px(sumNote, "width") + "px";
   nBar.style.cssText = "left:" + px(barTotal, "left") + "px;top:" + (BAR.y + BAR.h - SEC_TOP.form + 10) + "px;width:" + (CARD5.w - 60) + "px";
   var stickyH0 = sticky ? px(sticky, "height") : 0, cardH0 = stickyCard ? px(stickyCard, "height") : 0;
-  function summaryText() {
-    var out = ["龍洞館預訂（網站第 1 步選好的內容）", "出發日期：" + (S.date ? fmtDate(S.date, "/") : "未選")];
-    last.L.forEach(function (x) { if (x.on) out.push(x.text + "：" + (x.amt == null ? TBD : "NT$ " + money(x.amt))); });
-    out.push("合計：NT$ " + money(last.total) + (last.tbd ? "（另有待確認項目）" : ""));
-    return out.join("\n");
-  }
-  function showNotice() {
-    update(); // 記住選好的內容
-    sumNote.hidden = true;
-    [nSum, nBar].forEach(function (n) { n.hidden = false; });
-    if (sticky && !mq.matches) { // 電腦版：摘要卡跟著變高
-      var h = px(nSum, "top") + nSum.offsetHeight + 28;
-      sticky.style.height = Math.max(stickyH0, h) + "px";
-      stickyCard.style.height = Math.max(cardH0, h) + "px";
-    }
-  }
-  page.addEventListener("click", function (e) {
-    var b = e.target.closest('.hc-btn[data-id="' + ID.barBtn + '"], .hc-btn[data-id="' + ID.sumBtn + '"]');
-    if (b) {
-      e.preventDefault();
-      showNotice();
-      var n = b.dataset.id === ID.sumBtn ? nSum : nBar;
-      if (mq.matches && n.getBoundingClientRect().bottom > innerHeight) n.scrollIntoView({ block: "nearest" });
+  function msg(n, t) {
+    if (n === 1) {
+      [nSum, nBar].forEach(function (el) { el.textContent = t || ""; el.hidden = !t; });
+      sumNote.hidden = !!t;
+      if (sticky && !mq.matches) { // 電腦版：摘要卡跟著變高
+        var h = t ? px(nSum, "top") + nSum.offsetHeight + 28 : 0;
+        sticky.style.height = Math.max(stickyH0, h) + "px";
+        stickyCard.style.height = Math.max(cardH0, h) + "px";
+      }
       return;
     }
+    var el = flow.querySelector('.bk-pick-msg[data-msg="' + n + '"]');
+    if (el) el.textContent = t || "";
+  }
+
+  function check(s, quiet) { // 這一步可以往下走嗎？不行就回傳提示文字（同綠島館）
+    if (s === 1) {
+      update();
+      if (!last.L.some(function (x) { return x.on; })) return "請至少選一個項目，人數要大於 0。";
+      if (!S.date) return "請先選出發日期（最上面）。";
+    }
+    if (s === 2) {
+      var bad = [].slice.call(views[0].querySelectorAll("input, textarea")).filter(function (el) { return !el.checkValidity(); })[0];
+      if (bad) { if (!quiet) bad.reportValidity(); return "還有欄位沒填好。"; }
+    }
+    if (s === 3) {
+      if ([].slice.call(views[1].querySelectorAll("input[type=checkbox]")).some(function (el) { return !el.checked; })) return "四個都要勾選才能前往付款。";
+    }
+    return "";
+  }
+  var step = 1;
+  function layoutFlow() {
+    if (mq.matches) { setExtra(0, false); return; }
+    // 表單從選購段 y 11 開始（跟第一張選購卡、右側摘要卡同高），下面留 66（同第 1 步合計列到頁尾的距離）；至少放得下摘要卡
+    var h = Math.max(11 + flow.offsetHeight + 42, 11 + cardH0 + 66);
+    setExtra(h - base.form, false);
+  }
+  function show(s) {
+    step = s;
+    page.dataset.ldstep = s;
+    page.classList.toggle("ldb-steps-on", s > 1);
+    flow.hidden = s === 1;
+    for (var i = 0; i < views.length; i++) views[i].hidden = i + 2 !== s;
+    eyebrow.textContent = "BOOKING　·　線上預訂（第 " + s + " 步：" + STEP_NAMES[s] + "）";
+    nav.querySelectorAll("li").forEach(function (li) { li.classList.toggle("is-on", +li.dataset.s === s); });
+    sumBtn.hidden = !SUM_NEXT[s];
+    if (SUM_NEXT[s]) { sumBtn.textContent = SUM_NEXT[s][0]; sumBtn.dataset.go = SUM_NEXT[s][1]; }
+    [1, 2, 3].forEach(function (n) { msg(n); });
+    if (s === 3) review();
+    update();
+  }
+  function go(to) {
+    if (to > step) {
+      for (var s = step; s < to; s++) { var t = check(s); if (t) { msg(s, t); if (s === 1 && mq.matches) nBar.scrollIntoView({ block: "nearest" }); return; } }
+    }
+    if (location.hash !== "#step-" + to) history.pushState(null, "", to === 1 ? location.pathname + location.search : "#step-" + to);
+    show(to);
+    window.scrollTo({ top: 0 });
+  }
+  // 第 1 步的兩個「下一步：填資料」（沒有 JS 時是 LINE 連結）
+  barBtn.dataset.go = "2";
+  sumBtn.dataset.go = "2";
+  page.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-go]");
+    if (b) { e.preventDefault(); go(+b.dataset.go); return; }
     var c = e.target.closest(".ldb-copy");
     if (c) {
-      var txt = summaryText();
-      var done = function () { c.textContent = "已複製，貼到 LINE 給我們"; setTimeout(function () { c.textContent = "複製選好的內容"; }, 2500); };
+      var txt = orderText();
+      var done = function () { c.textContent = "已複製，貼到 LINE 給我們"; setTimeout(function () { c.textContent = "複製訂單內容"; }, 2500); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { window.prompt("複製下面的內容：", txt); });
       else window.prompt("複製下面的內容：", txt);
     }
   });
+  // 瀏覽器的上一頁／下一頁、重新整理：只能回到已經填好的步驟（同綠島館）
+  function fromHash() {
+    var want = +((location.hash.match(/^#step-([2-4])$/) || [0, 1])[1]);
+    var ok = 1;
+    while (ok < want && !check(ok, true)) ok++;
+    if (ok !== want) history.replaceState(null, "", ok === 1 ? location.pathname + location.search : "#step-" + ok);
+    show(ok);
+  }
+  window.addEventListener("popstate", fromHash);
+
+  // 新增參加者：每位都要姓名和出生年月日（同綠島館）
+  var people = 1;
+  flow.querySelector("#ldb-add-person").addEventListener("click", function () {
+    people++;
+    var box = document.createElement("div");
+    box.className = "bk-fields";
+    box.innerHTML = '<label class="bk-field"><span>參加者 ' + people + ' 姓名</span><input name="p' + people + '_name" required></label>' +
+      '<label class="bk-field"><span>出生年月日</span><input name="p' + people + '_birthday" type="date" required></label>';
+    flow.querySelector("#ldb-participants").appendChild(box);
+    layoutFlow();
+  });
+
+  // 訂單內容（第 3 步確認、第 4 步複製給 LINE）
+  function order() {
+    var f = function (n) { var el = flow.elements[n]; return el ? el.value.trim() : ""; };
+    var others = [];
+    for (var i = 2; i <= people; i++) if (f("p" + i + "_name")) others.push({ name: f("p" + i + "_name"), birthday: f("p" + i + "_birthday") });
+    return {
+      branch: f("branch"), prefix: f("orderPrefix"), date: S.date ? fmtDate(S.date, " / ") : "",
+      name: f("name"), phone: f("phone"), email: f("email"), birthday: f("birthday"),
+      emergency: f("emergencyName") + "　" + f("emergencyPhone"), note: f("note"), others: others,
+      items: last.L.filter(function (x) { return x.on; }), total: last.total, tbd: last.tbd,
+    };
+  }
+  function amtText(x) { return x.amt == null ? TBD : "NT$ " + money(x.amt); }
+  function review() {
+    var o = order();
+    var row = function (k, v) { return "<div><dt>" + k + "</dt><dd>" + v + "</dd></div>"; };
+    flow.querySelector("#ldb-review").innerHTML =
+      row("館別", esc(o.branch)) +
+      row("訂單編號", esc(o.prefix) + " 開頭（例：" + ORDER_EX + "），確認名額、付款完成後給你") +
+      row("出發日期", esc(o.date)) +
+      row("聯絡人", esc(o.name) + "　" + esc(o.phone) + "<br>" + esc(o.email)) +
+      row("參加人數", (1 + o.others.length) + " 位" + (o.others.length ? "（" + [o.name].concat(o.others.map(function (p) { return p.name; })).map(esc).join("、") + "）" : "")) +
+      row("項目", '<ul class="ldb-review-items">' + o.items.map(function (x) { return "<li><span>" + esc(x.text) + "</span><b>" + amtText(x) + "</b></li>"; }).join("") + "</ul>") +
+      row("合計", "<strong>NT$ " + money(o.total) + "</strong>" + (o.tbd ? '<span class="ldb-review-tbd">「待確認」的項目（AOW、OW＋AOW 聯報）還沒有價格，不算在合計裡，確認名額時另外報價。</span>' : ""));
+  }
+  function orderText() {
+    var o = order();
+    var out = ["綠芙潛水 龍洞館 線上預訂", "館別：" + o.branch, "訂單編號：確認名額後提供（" + o.prefix + " 開頭）", "出發日期：" + (o.date || "未選"),
+      "聯絡人：" + o.name + "／" + o.phone + "／" + o.email, "出生年月日：" + o.birthday, "緊急聯絡人：" + o.emergency];
+    o.others.forEach(function (p, i) { out.push("參加者 " + (i + 2) + "：" + p.name + "（" + p.birthday + "）"); });
+    if (o.note) out.push("備註：" + o.note);
+    out.push("— 項目 —");
+    o.items.forEach(function (x) { out.push(x.text + "：" + amtText(x)); });
+    out.push("合計：NT$ " + money(o.total) + (o.tbd ? "（另有待確認項目，請另外報價）" : ""));
+    return out.join("\n");
+  }
+  // 第 4 步「前往付款」：PAYMENT_LIVE = false（同綠島館送審版）只顯示開通中訊息；PAYUNi 過審後在這裡接伺服器端付款程式
+  //   （送出 branch＝龍洞館、orderPrefix＝LD；伺服器再算一次總價、產生 LD 訂單編號）
+  if (PAYMENT_LIVE) { /* submitOrder(flow) */ }
+  if (window.ResizeObserver) new ResizeObserver(function () { if (step > 1) layoutFlow(); }).observe(flow);
+  function startSteps() { fromHash(); }
 
   // 第一次排版
   place(dateEl, BOX.date, "open");
@@ -379,5 +582,6 @@
   place(pickEl, BOX.pick, "form");
   page.classList.add("ldb-ready");
   update();
+  startSteps();
   mq.addEventListener ? mq.addEventListener("change", update) : mq.addListener(update);
 })();

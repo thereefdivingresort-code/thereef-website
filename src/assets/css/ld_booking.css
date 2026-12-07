@@ -1,5 +1,6 @@
 @import url("/assets/css/longdong.css");
-/* 龍洞館 預訂第 1 步（/longdong/booking/）：選購控制項（ld-booking.js 放進 Canva 文字的位置）。
+@import url("/assets/css/booking.css"); /* 第 2–4 步沿用綠島館的卡片、欄位、按鈕（.bk-*） */
+/* 龍洞館 預訂（/longdong/booking/）：第 1 步選購控制項（ld-booking.js 放進 Canva 文字的位置）；第 2–4 步表單（樣式沿用 booking.css，下面只放龍洞館的位置與差異）。
    電腦版：控制項外框（.ldb-box）照 Canva 輸入框的位置大小（--bx、--by 是相對文字框的位移），框的外觀多數在底圖上；
    手機版：照順序排，自己畫框；合計列貼在螢幕下緣，訂單摘要排在選購卡片後面。 */
 
@@ -47,14 +48,42 @@
 
 .ldb-tbd { margin-left: .35em; font-size: .56em; color: #7a6a55; vertical-align: .2em; }
 
-/* 「下一步」之後的提示：第 2 步準備中 → 先＋LINE */
-.ldb-notice { position: absolute; z-index: 2; margin: 0; font-size: 14px; line-height: 1.65; color: #12355b; white-space: normal; }
+/* 第 1 步「下一步」沒選好時的提示（右側摘要卡、合計列下面） */
+.ldb-notice { position: absolute; z-index: 2; margin: 0; font-size: 14px; line-height: 1.65; color: #a93e1b; white-space: normal; }
 .ldb-notice[hidden] { display: none; }
-.ldb-notice a { color: #ec6c0c; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-.ldb-copy { display: inline-block; margin: 6px 0 0; padding: 4px 14px; min-height: 32px; border: 1.5px solid #12355b; border-radius: 16px; background: #fff; color: #12355b; font: inherit; font-size: 13px; cursor: pointer; }
-.ldb-copy:hover { background: #12355b; color: #fff; }
 .ldb-notice-sum { padding: 10px 12px; border-radius: 8px; background: #fff4ea; }
-.ldb-notice-bar .ldb-copy { display: none; } /* 電腦版：複製鈕放在右邊摘要卡 */
+.ldb-copy { display: inline-block; margin: 0; padding: 4px 14px; min-height: 32px; border: 1.5px solid #12355b; border-radius: 16px; background: #fff; color: #12355b; font: inherit; font-size: 13px; cursor: pointer; }
+.ldb-copy:hover { background: #12355b; color: #fff; }
+
+/* ---------- 第 2–4 步（比照綠島館）：選購段的卡片、底圖收起來，換成一般排版的表單（x 154.6、寬 719.3 ＝ 選購卡片那一欄） ---------- */
+.ldb-cover, .ldb-stepnav { display: none; }
+.ldb-flow { position: absolute; z-index: 3; left: 154.6px; top: 11px; width: 719.3px; display: flow-root; color: #12355b; font-size: 15.3px; line-height: 1.4; text-align: left; }
+.ldb-flow[hidden] { display: none; }
+.ldb-flow *, .ldb-flow *::before, .ldb-flow *::after { box-sizing: border-box; }
+.ldb-flow button, .ldb-flow input, .ldb-flow textarea { font-family: inherit; color: #12355b; }
+.ldb-flow a { color: inherit; }
+.ldb-flow .bk-card { border-radius: 12.74px; } /* 龍洞館卡片圓角 */
+.ldb-steps-on .hc-sec-form > .hc-mg, .ldb-steps-on .hc-bg img[src*="ld_booking_s_form"], .ldb-steps-on .ldb-grow,
+.ldb-steps-on [data-id="LBFdCZL8VxpkMFLq"], .ldb-steps-on [data-id="LBt2SPPPS4mbzKfT"], .ldb-steps-on [data-id="LBBwJ2Z7QKm2b5Tx"] { display: none !important; }
+.ldb-steps-on .hc-sec-form { background: #f5f3ee; }
+.hc-page-ld_booking .hc-btn[hidden] { display: none !important; } /* 第 4 步右側摘要沒有「下一步」 */
+/* 開頭：出發日期、開始訂製（底圖上）蓋掉，換成步驟標籤（同綠島館位置：出發日期框那一行） */
+.ldb-steps-on .ldb-cover { display: block; position: absolute; z-index: 1; left: 140px; top: 385px; width: 760px; height: 113px; background: #f5f3ee; }
+.ldb-steps-on .ldb-stepnav { display: flex; position: absolute; z-index: 3; left: 154.6px; top: 431px; }
+/* 第 3 步：確認訂單內容 */
+.ldb-review { margin: 19.6px 0 0; }
+.ldb-review > div { display: grid; grid-template-columns: 96px 1fr; column-gap: 16px; padding: 10px 0; border-top: 1px solid #ece6da; }
+.ldb-review > div:first-child { border-top: 0; padding-top: 0; }
+.ldb-review dt { padding-top: 1px; font-size: 13.5px; font-weight: 700; color: #7a6a55; }
+.ldb-review dd { margin: 0; overflow-wrap: anywhere; }
+.ldb-review > div:nth-child(-n+2) dd { font-weight: 700; }
+.ldb-review-items { margin: 0; padding: 0; list-style: none; }
+.ldb-review-items li { display: flex; justify-content: space-between; gap: 16px; }
+.ldb-review-items b { font-weight: 700; white-space: nowrap; }
+.ldb-review strong { font-size: 19.8px; }
+.ldb-review-tbd { display: block; margin-top: 4px; font-size: 12.6px; color: #7a6a55; }
+/* 第 4 步：複製訂單內容 */
+.ldb-copyline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 14px 0 0; font-size: 13.5px; }
 
 @media (max-width: 768px) {
   .hc-page-ld_booking .hc-sec { --msgap: 16px; }
@@ -91,10 +120,17 @@
   .hc-mg.ldb-bar > .hc-t { width: auto !important; font-size: 20px !important; }
   .hc-mg.ldb-bar > .hc-btn { min-width: 0; padding: 10px 20px; font-size: 16px !important; }
   .ldb-notice { position: static !important; width: 100% !important; font-size: 14px; }
-  .hc-mg.ldb-bar > .ldb-notice-bar .ldb-copy { display: inline-block; }
   /* 回到頂部鈕：不要蓋住合計列 */
   body:has(.hc-page-ld_booking) .back-to-top { bottom: 210px; }
   .ldb-copy { min-height: 44px; padding: 8px 16px; font-size: 14px; }
+
+  /* 第 2–4 步：表單排在選購段（卡片收起來），步驟標籤接在標題下面 */
+  .ldb-flow { position: static; align-self: stretch; width: auto; margin: 0 12px; font-size: 15px; }
+  .ldb-steps-on .ldb-cover { display: none; }
+  .ldb-steps-on .ldb-stepnav { position: static; flex-wrap: wrap; margin: 4px 22px 0; }
+  .ldb-review > div { grid-template-columns: 76px 1fr; column-gap: 12px; }
+  .ldb-review dt { font-size: 14px; }
+  .ldb-review-tbd, .ldb-copyline { font-size: 14px; }
 
   /* 訂單摘要：排在選購卡片後面，左右兩欄（項目／金額） */
   .hc-page-ld_booking .hc-stickywrap { order: 25; padding: 24px 16px 40px; background: #f5f3ee; }
