@@ -1,0 +1,1047 @@
+{
+ "_說明": "線上預訂｜龍洞館頁（電腦版 1440 寬）每段的文字、按鈕座標，由 scripts/build-canvas-data.py 從 Canva 產生（設定在 scripts/canvas_pages.py）。座標單位＝px，以 1440 寬為準。頁首、頁尾用首頁（home.json）的元素。",
+ "width": 1440,
+ "height": 2918,
+ "imgDir": "ld_booking",
+ "active": null,
+ "sections": [
+  {
+   "key": "open",
+   "name": "開場＋出發日期",
+   "top": 0,
+   "height": 498,
+   "img": "ld_booking_s_open.webp",
+   "items": [
+    {
+     "kind": "text",
+     "id": "LBzXpDnyHzjnLP2q",
+     "x": 154.6,
+     "y": 201.6,
+     "w": 703.3,
+     "fs": 18.0,
+     "fw": 700,
+     "color": "#2a8a9a",
+     "lh": 1.4,
+     "align": "left",
+     "text": "BOOKING　·　線上預訂（第 1 步：選購）"
+    },
+    {
+     "kind": "text",
+     "id": "LBKvSs5FW46x6hj0",
+     "x": 152.6,
+     "y": 271.3,
+     "w": 1102.9,
+     "fs": 50.4,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.2,
+     "align": "left",
+     "text": "龍洞館・潛水與課程預訂"
+    },
+    {
+     "kind": "text",
+     "id": "LBBwJ2Z7QKm2b5Tx",
+     "x": 754.0,
+     "y": 459.4,
+     "w": 112.6,
+     "fs": 18.0,
+     "fw": 700,
+     "color": "#ec6c0c",
+     "lh": 1.4,
+     "align": "center",
+     "ls": 0.13,
+     "text": "開始訂製"
+    },
+    {
+     "kind": "text",
+     "id": "LBFdCZL8VxpkMFLq",
+     "x": 154.6,
+     "y": 399.6,
+     "w": 303.7,
+     "fs": 16.2,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "出發日期"
+    },
+    {
+     "kind": "text",
+     "id": "LBt2SPPPS4mbzKfT",
+     "x": 174.6,
+     "y": 442.6,
+     "w": 283.7,
+     "fs": 15.3,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "請選擇出發日期　▾"
+    },
+    {
+     "kind": "button",
+     "x": 1195.7,
+     "y": 57.2,
+     "w": 137.9,
+     "h": 47.3,
+     "radius": 24,
+     "bg": "#ec6b0c",
+     "label": "預訂",
+     "fs": 16.0,
+     "fw": 700,
+     "color": "#ffffff",
+     "href": "/longdong/booking/",
+     "id": "LBCvnzXrT4p9D6hl"
+    },
+    {
+     "kind": "text",
+     "id": "LB2hHtQBxddkKcfS",
+     "x": 633.0,
+     "y": 64.9,
+     "w": 562.0,
+     "fs": 19.7,
+     "fw": 400,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "left",
+     "text": "課程　關於　中｜EN",
+     "links": [
+      [
+       "課程",
+       "/longdong/courses/"
+      ],
+      [
+       "　",
+       null
+      ],
+      [
+       "關於",
+       "/longdong/about/"
+      ],
+      [
+       "　",
+       null
+      ],
+      [
+       "中｜",
+       null
+      ],
+      [
+       "EN",
+       null
+      ],
+      [
+       "綠島館 ⇄ 龍洞館",
+       "/",
+       "switch"
+      ]
+     ]
+    },
+    {
+     "kind": "button",
+     "x": 880,
+     "y": 58,
+     "w": 250,
+     "h": 46,
+     "radius": 23,
+     "bg": "#0b3051",
+     "label": "⇄",
+     "fs": 16.2,
+     "fw": 700,
+     "color": "#efe8da",
+     "href": "/",
+     "bw": 2,
+     "bc": "#efe8da",
+     "id": "LBjb2LpTnDKkRtns"
+    },
+    {
+     "kind": "text",
+     "id": "LBW9lRVlfBTMfpVL",
+     "x": 905.1,
+     "y": 68.7,
+     "w": 74,
+     "fs": 16.2,
+     "fw": 400,
+     "color": "#8fa3b8",
+     "lh": 1.4,
+     "align": "center",
+     "spans": [
+      {
+       "t": "綠島館",
+       "c": "#8fa3b8",
+       "href": "/"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LBMb34DFs8jWZZfq",
+     "x": 1030.2,
+     "y": 68.7,
+     "w": 84,
+     "fs": 16.2,
+     "fw": 700,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "center",
+     "text": "龍洞館"
+    }
+   ]
+  },
+  {
+   "key": "form",
+   "name": "選購＋訂單摘要",
+   "top": 498,
+   "height": 1400,
+   "img": "ld_booking_s_form.webp",
+   "items": [
+    {
+     "kind": "text",
+     "id": "LBgHdmCC8rjJrqyB",
+     "x": 184.6,
+     "y": 33.1,
+     "w": 643.4,
+     "fs": 19.8,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "①　體驗潛水"
+    },
+    {
+     "kind": "text",
+     "id": "LBylZQn8ypL1JxV5",
+     "x": 704.1,
+     "y": 37.8,
+     "w": 143.9,
+     "fs": 12.6,
+     "fw": 700,
+     "color": "#ff6b5b",
+     "lh": 1.4,
+     "align": "right",
+     "text": "待業主確認"
+    },
+    {
+     "kind": "text",
+     "id": "LBBdx8vzbG8wnbJS",
+     "x": 184.6,
+     "y": 69.8,
+     "w": 663.3,
+     "fs": 12.6,
+     "fw": 400,
+     "color": "#7a6a55",
+     "lh": 1.4,
+     "align": "left",
+     "text": "不用證照，由 PADI 教練全程帶領，岸潛最深 12 m。"
+    },
+    {
+     "kind": "text",
+     "id": "LBNx4HmMf4C0kx11",
+     "x": 198.6,
+     "y": 118.5,
+     "w": 275.7,
+     "fs": 15.3,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "體驗潛水（不用證照）"
+    },
+    {
+     "kind": "text",
+     "id": "LBVkZ0T8Qm7C9yrZ",
+     "x": 498.3,
+     "y": 118.6,
+     "w": 125.9,
+     "fs": 13.5,
+     "fw": 400,
+     "color": "#7a6a55",
+     "lh": 1.4,
+     "align": "center",
+     "text": "2,500／人"
+    },
+    {
+     "kind": "text",
+     "id": "LBBYB51YZpJMPTxS",
+     "x": 638.1,
+     "y": 118.6,
+     "w": 115.9,
+     "fs": 13.5,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "center",
+     "text": "−　0 人　＋"
+    },
+    {
+     "kind": "text",
+     "id": "LB9HPFyKBf72MvSr",
+     "x": 764.0,
+     "y": 118.4,
+     "w": 83.9,
+     "fs": 16.2,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "right",
+     "text": "0"
+    },
+    {
+     "kind": "text",
+     "id": "LB6Ryb5MgQ1YXvgx",
+     "x": 184.6,
+     "y": 244.9,
+     "w": 643.4,
+     "fs": 19.8,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "②　Fun Dive（有證照）"
+    },
+    {
+     "kind": "text",
+     "id": "LBFR9w3JW0RMmVNn",
+     "x": 704.1,
+     "y": 249.6,
+     "w": 143.9,
+     "fs": 12.6,
+     "fw": 700,
+     "color": "#ff6b5b",
+     "lh": 1.4,
+     "align": "right",
+     "text": "待業主確認"
+    },
+    {
+     "kind": "text",
+     "id": "LBgMkP67kjdcxJ2J",
+     "x": 184.6,
+     "y": 281.6,
+     "w": 663.3,
+     "fs": 12.6,
+     "fw": 400,
+     "color": "#7a6a55",
+     "lh": 1.4,
+     "align": "left",
+     "text": "系統依人數自動套用 1 對 1～1 對 4 價；已含輕重裝備。"
+    },
+    {
+     "kind": "text",
+     "id": "LB6dvk6RFkylM7P1",
+     "x": 198.6,
+     "y": 330.3,
+     "w": 275.7,
+     "fs": 15.3,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "Fun Dive 岸潛　▾"
+    },
+    {
+     "kind": "text",
+     "id": "LBKTYRK6qTyVqqTP",
+     "x": 498.3,
+     "y": 330.4,
+     "w": 125.9,
+     "fs": 13.5,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "center",
+     "text": "−　1 支　＋"
+    },
+    {
+     "kind": "text",
+     "id": "LB10GQN4b16NGFQr",
+     "x": 638.1,
+     "y": 330.4,
+     "w": 115.9,
+     "fs": 13.5,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "center",
+     "text": "−　0 人　＋"
+    },
+    {
+     "kind": "text",
+     "id": "LBntGV4KmfbqlnGk",
+     "x": 764.0,
+     "y": 329.2,
+     "w": 83.9,
+     "fs": 16.2,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "right",
+     "text": "0"
+    },
+    {
+     "kind": "text",
+     "id": "LBw3Xj8q1XGw624v",
+     "x": 184.6,
+     "y": 379.5,
+     "w": 663.3,
+     "fs": 12.6,
+     "fw": 400,
+     "color": "#7a6a55",
+     "lh": 1.4,
+     "align": "left",
+     "text": "下拉：岸潛（每人每支，要選支數）／船潛（一趟 2 支，不用選支數）。\n岸潛每支 1,950／1,450／1,250／1,150；船潛每趟 4,900／3,900／3,500／3,300（1 人／2 人／3 人／4 人以上，每人價）"
+    },
+    {
+     "kind": "text",
+     "id": "LBcZWHdSzcFYQ46H",
+     "x": 184.6,
+     "y": 508.6,
+     "w": 643.4,
+     "fs": 19.8,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "③　PADI 考照"
+    },
+    {
+     "kind": "text",
+     "id": "LBFQ9VJCxRqXJ4VY",
+     "x": 184.6,
+     "y": 545.3,
+     "w": 663.3,
+     "fs": 12.6,
+     "fw": 400,
+     "color": "#7a6a55",
+     "lh": 1.4,
+     "align": "left",
+     "text": "下拉：OW 初級／AOW 進階／OW＋AOW 聯報。含線上學科、輕重裝備、電腦錶，不含住宿。"
+    },
+    {
+     "kind": "text",
+     "id": "LBMfDVJgtkzHzZnN",
+     "x": 198.6,
+     "y": 594.0,
+     "w": 275.7,
+     "fs": 15.3,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "OW 初級考照（2 天）　▾"
+    },
+    {
+     "kind": "text",
+     "id": "LBvh048klMhWhPC8",
+     "x": 498.3,
+     "y": 594.2,
+     "w": 125.9,
+     "fs": 13.5,
+     "fw": 400,
+     "color": "#7a6a55",
+     "lh": 1.4,
+     "align": "center",
+     "text": "15,000／人"
+    },
+    {
+     "kind": "text",
+     "id": "LBPd0vJXdJk5Z3HZ",
+     "x": 638.1,
+     "y": 594.2,
+     "w": 115.9,
+     "fs": 13.5,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "center",
+     "text": "−　0 人　＋"
+    },
+    {
+     "kind": "text",
+     "id": "LBQLCKYMQ2lYdLdH",
+     "x": 764.0,
+     "y": 592.9,
+     "w": 83.9,
+     "fs": 16.2,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "right",
+     "text": "0"
+    },
+    {
+     "kind": "text",
+     "id": "LBzMdjdz5k4hgKc7",
+     "x": 184.6,
+     "y": 720.4,
+     "w": 643.4,
+     "fs": 19.8,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "④　進修課程"
+    },
+    {
+     "kind": "text",
+     "id": "LBq5pDYVpMLBFYtS",
+     "x": 704.1,
+     "y": 725.1,
+     "w": 143.9,
+     "fs": 12.6,
+     "fw": 700,
+     "color": "#ff6b5b",
+     "lh": 1.4,
+     "align": "right",
+     "text": "待業主確認"
+    },
+    {
+     "kind": "text",
+     "id": "LBnb2jNz75j6MPX2",
+     "x": 184.6,
+     "y": 757.1,
+     "w": 663.3,
+     "fs": 12.6,
+     "fw": 400,
+     "color": "#7a6a55",
+     "lh": 1.4,
+     "align": "left",
+     "text": "下拉：複習／高氧 EAN／緊急反應 EFR／救援 Rescue／潛水長 DM，依人數計價。"
+    },
+    {
+     "kind": "text",
+     "id": "LBZBMSF6yVCfg1c0",
+     "x": 198.6,
+     "y": 805.8,
+     "w": 275.7,
+     "fs": 15.3,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "高氧 EAN　▾"
+    },
+    {
+     "kind": "text",
+     "id": "LBLcpCq3gtG75jwM",
+     "x": 498.3,
+     "y": 806.0,
+     "w": 125.9,
+     "fs": 13.5,
+     "fw": 400,
+     "color": "#7a6a55",
+     "lh": 1.4,
+     "align": "center",
+     "text": "5,000／人"
+    },
+    {
+     "kind": "text",
+     "id": "LBl6rsWJsJPLHC9p",
+     "x": 638.1,
+     "y": 806.0,
+     "w": 115.9,
+     "fs": 13.5,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "center",
+     "text": "−　0 人　＋"
+    },
+    {
+     "kind": "text",
+     "id": "LBwGXRy7wNxfGGbZ",
+     "x": 764.0,
+     "y": 805.7,
+     "w": 83.9,
+     "fs": 16.2,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "right",
+     "text": "0"
+    },
+    {
+     "kind": "text",
+     "id": "LBN0cKjkxKRrnSd6",
+     "x": 184.6,
+     "y": 855.0,
+     "w": 663.3,
+     "fs": 12.6,
+     "fw": 400,
+     "color": "#7a6a55",
+     "lh": 1.4,
+     "align": "left",
+     "text": "可選（每人）：複習 5,000、高氧 EAN 5,000、EFR 4,500、救援 Rescue 8,000、潛水長 DM 38,000"
+    },
+    {
+     "kind": "text",
+     "id": "LB5q7tyvLKtjQsVM",
+     "x": 184.6,
+     "y": 952.2,
+     "w": 643.4,
+     "fs": 19.8,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "⑤　裝備租借（可複選）"
+    },
+    {
+     "kind": "text",
+     "id": "LB9XkXR7PWqZv8qP",
+     "x": 704.1,
+     "y": 956.9,
+     "w": 143.9,
+     "fs": 12.6,
+     "fw": 700,
+     "color": "#ff6b5b",
+     "lh": 1.4,
+     "align": "right",
+     "text": "待業主確認"
+    },
+    {
+     "kind": "text",
+     "id": "LBbPs8jp4rFVF9rH",
+     "x": 184.6,
+     "y": 988.9,
+     "w": 663.3,
+     "fs": 12.6,
+     "fw": 400,
+     "color": "#7a6a55",
+     "lh": 1.4,
+     "align": "left",
+     "text": "Fun Dive、PADI 考照已含輕重裝備，不用另租。"
+    },
+    {
+     "kind": "text",
+     "id": "LBfllzxYPSrf330h",
+     "x": 200.6,
+     "y": 1037.6,
+     "w": 631.4,
+     "fs": 15.3,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "已選 0 項　　　▾"
+    },
+    {
+     "kind": "text",
+     "id": "LBLPSgf7cqPNNn4K",
+     "x": 198.6,
+     "y": 1099.5,
+     "w": 275.7,
+     "fs": 15.3,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "潛水電腦錶（全天　▾）"
+    },
+    {
+     "kind": "text",
+     "id": "LBYMZ4FsryLFCb2V",
+     "x": 498.3,
+     "y": 1099.7,
+     "w": 125.9,
+     "fs": 13.5,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "center",
+     "text": "−　1 支　＋"
+    },
+    {
+     "kind": "text",
+     "id": "LB0r9S1557HGrQdb",
+     "x": 638.1,
+     "y": 1099.7,
+     "w": 115.9,
+     "fs": 13.5,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "center",
+     "text": "−　2 天　＋"
+    },
+    {
+     "kind": "text",
+     "id": "LB760Tj00kWVdY6X",
+     "x": 764.0,
+     "y": 1099.4,
+     "w": 83.9,
+     "fs": 16.2,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "right",
+     "text": "0"
+    },
+    {
+     "kind": "text",
+     "id": "LBxqpq0F5pL2ZVxs",
+     "x": 184.6,
+     "y": 1152.7,
+     "w": 663.3,
+     "fs": 12.6,
+     "fw": 400,
+     "color": "#7a6a55",
+     "lh": 1.4,
+     "align": "left",
+     "text": "可選：輕裝 200／日、重裝 500 半日／900 全日\n全套輕重裝 600 半日／1,000 全日、潛水電腦錶 300半日／500全日"
+    },
+    {
+     "kind": "text",
+     "id": "LB2xWYLxbPY8ppq5",
+     "x": 184.6,
+     "y": 1267.4,
+     "w": 363.6,
+     "fs": 25.2,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "合計　NT$ 0"
+    },
+    {
+     "kind": "button",
+     "x": 604.2,
+     "y": 1257.9,
+     "w": 239.8,
+     "h": 55.9,
+     "radius": 17.83636199946615,
+     "bg": "#ec6b0c",
+     "label": "下一步：填資料",
+     "fs": 18.0,
+     "fw": 700,
+     "color": "#ffffff",
+     "href": "https://line.me/R/ti/p/@011adpiv",
+     "id": "LBjsvv9lj01YtXR8"
+    }
+   ]
+  },
+  {
+   "key": "footer",
+   "name": "頁尾",
+   "top": 1898,
+   "height": 1020,
+   "img": "ld_booking_s_footer.webp",
+   "items": [
+    {
+     "kind": "text",
+     "id": "LBB8JMZ5KxVtJrHv",
+     "x": 119.3,
+     "y": 568.0,
+     "w": 941.9,
+     "fs": 44.3,
+     "fw": 700,
+     "color": "#efe8da",
+     "lh": 1.4,
+     "align": "left",
+     "text": "準備好下水了嗎？"
+    },
+    {
+     "kind": "button",
+     "x": 578.4,
+     "y": 564.6,
+     "w": 257.9,
+     "h": 69.7,
+     "radius": 30,
+     "bg": "#ec6b0c",
+     "label": "預訂課程",
+     "fs": 19.9,
+     "fw": 700,
+     "color": "#ffffff",
+     "href": "/longdong/booking/",
+     "id": "LBzpssyvvCpJnyN2"
+    },
+    {
+     "kind": "button",
+     "x": 852.3,
+     "y": 564.6,
+     "w": 211.0,
+     "h": 69.7,
+     "radius": 30,
+     "bg": "#0a1c2e",
+     "label": "聯絡我們",
+     "fs": 19.9,
+     "fw": 700,
+     "color": "#efe8da",
+     "href": "/longdong/about/#contact",
+     "bw": 2,
+     "bc": "#efe8da",
+     "id": "LBjxTM7zTKF3ntN4"
+    },
+    {
+     "kind": "text",
+     "id": "LBKTKnp0WVhXG3db",
+     "x": 125.8,
+     "y": 703.9,
+     "w": 473.0,
+     "fs": 23.0,
+     "fw": 700,
+     "color": "#efe8da",
+     "lh": 1.4,
+     "align": "left",
+     "spans": [
+      {
+       "t": "The Reef 綠芙｜",
+       "c": "#efe8da"
+      },
+      {
+       "t": "龍洞館",
+       "c": "#ec6c0c"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LB9s65T50khF8VVy",
+     "x": 125.8,
+     "y": 759.3,
+     "w": 707.5,
+     "fs": 16.7,
+     "fw": 400,
+     "color": "#efe8da",
+     "lh": 1.8,
+     "align": "left",
+     "text": "潛伴有限公司　統一編號 83201186\nInstagram　@pioneerdiver"
+    },
+    {
+     "kind": "text",
+     "id": "LBzDDlrgJRvbDV06",
+     "x": 851.6,
+     "y": 759.3,
+     "w": 261.9,
+     "fs": 16.7,
+     "fw": 400,
+     "color": "#efe8da",
+     "lh": 1.8,
+     "align": "left",
+     "ul": true,
+     "spans": [
+      {
+       "t": "服務條款",
+       "c": "#efe8da",
+       "href": "/longdong/terms/"
+      },
+      {
+       "t": "\n",
+       "c": "#efe8da"
+      },
+      {
+       "t": "隱私權政策",
+       "c": "#efe8da",
+       "href": "/longdong/privacy/"
+      },
+      {
+       "t": "\n",
+       "c": "#efe8da"
+      },
+      {
+       "t": "退款與改期政策",
+       "c": "#efe8da",
+       "href": "/longdong/refund/"
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LB8tQ0lCdNCmg4jx",
+     "x": 1204.3,
+     "y": 791.9,
+     "w": 238.5,
+     "fs": 16.7,
+     "fw": 400,
+     "color": "#efe8da",
+     "lh": 1.8,
+     "align": "left",
+     "spans": [
+      {
+       "t": "Instagram",
+       "c": "#efe8da",
+       "href": "https://www.instagram.com/pioneerdiver/",
+       "newTab": true
+      },
+      {
+       "t": "\n",
+       "c": "#efe8da"
+      },
+      {
+       "t": "LINE 官方帳號",
+       "c": "#efe8da",
+       "href": "https://line.me/R/ti/p/@011adpiv",
+       "newTab": true
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "id": "LBdPc7YsdpJrgLCW",
+     "x": 125.8,
+     "y": 879.0,
+     "w": 473.0,
+     "fs": 12.0,
+     "fw": 400,
+     "color": "#8fa3b8",
+     "lh": 1.4,
+     "align": "left",
+     "text": "© 2026 The Reef Diving"
+    }
+   ]
+  }
+ ],
+ "homeUrl": "/longdong/",
+ "stickies": [
+  {
+   "id": "ld-summary",
+   "label": "訂單摘要",
+   "x": 905.9,
+   "y": 509.1,
+   "w": 379.6,
+   "h": 555.5,
+   "until": 1832,
+   "top": 16,
+   "card": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 379.6,
+    "h": 555.5,
+    "radius": 12.7,
+    "bg": "#ffffff",
+    "op": 1
+   },
+   "lines": [
+    {
+     "x": 36.0,
+     "y": 129.9,
+     "w": 309.7,
+     "h": 8.0,
+     "bg": "#d9d2c3",
+     "op": 1
+    },
+    {
+     "x": 36.0,
+     "y": 349.7,
+     "w": 309.7,
+     "h": 8.0,
+     "bg": "#d9d2c3",
+     "op": 1
+    }
+   ],
+   "imgs": [],
+   "items": [
+    {
+     "kind": "text",
+     "id": "LBGD0YsJzRggJhPL",
+     "x": 35.9,
+     "y": 33.6,
+     "w": 313.7,
+     "fs": 23.4,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "訂單摘要"
+    },
+    {
+     "kind": "text",
+     "id": "LBtk6CdsWw0Dr9dr",
+     "x": 35.9,
+     "y": 84.4,
+     "w": 313.7,
+     "fs": 15.3,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "尚未選擇出發日期"
+    },
+    {
+     "kind": "text",
+     "id": "LBl3k23SLbWbCbcr",
+     "x": 35.9,
+     "y": 146.5,
+     "w": 193.8,
+     "fs": 15.3,
+     "fw": 400,
+     "color": "#7a6a55",
+     "lh": 1.9,
+     "align": "left",
+     "text": "體驗潛水\nFun Dive\nPADI 考照\n進修課程\n裝備租借"
+    },
+    {
+     "kind": "text",
+     "id": "LBWtDVJJmdlJJVPl",
+     "x": 195.8,
+     "y": 146.5,
+     "w": 153.9,
+     "fs": 15.3,
+     "fw": 400,
+     "color": "#12355b",
+     "lh": 1.9,
+     "align": "right",
+     "text": "—\n—\n—\n—\n—"
+    },
+    {
+     "kind": "text",
+     "id": "LBGxjZB5V77Wd3M1",
+     "x": 35.9,
+     "y": 373.7,
+     "w": 123.9,
+     "fs": 19.8,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "left",
+     "text": "合計"
+    },
+    {
+     "kind": "text",
+     "id": "LBCdgmG8pgQdL0C9",
+     "x": 135.8,
+     "y": 367.1,
+     "w": 213.8,
+     "fs": 25.2,
+     "fw": 700,
+     "color": "#12355b",
+     "lh": 1.4,
+     "align": "right",
+     "text": "NT$ 0"
+    },
+    {
+     "kind": "button",
+     "x": 35.9,
+     "y": 433.6,
+     "w": 309.7,
+     "h": 55.9,
+     "radius": 17.836237352904934,
+     "bg": "#ec6b0c",
+     "label": "下一步：填資料",
+     "fs": 18.0,
+     "fw": 700,
+     "color": "#ffffff",
+     "href": "https://line.me/R/ti/p/@011adpiv",
+     "_gid": "LBVVHZh5JmbGnrw8",
+     "id": "LBVVHZh5JmbGnrw8"
+    },
+    {
+     "kind": "text",
+     "id": "LBvw57SgcpzM2NhS",
+     "x": 35.9,
+     "y": 504.2,
+     "w": 313.7,
+     "fs": 12.6,
+     "fw": 400,
+     "color": "#7a6a55",
+     "lh": 1.4,
+     "align": "left",
+     "text": "金額為示意。第 2–4 步沿用綠島館。"
+    }
+   ]
+  }
+ ],
+ "css": "/assets/css/ld_booking.css",
+ "scripts": [
+  "/assets/js/ld-booking.js"
+ ]
+}
