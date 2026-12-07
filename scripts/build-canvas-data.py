@@ -133,23 +133,50 @@ def cut_illustrations(cfg, allel, illus, src, key):
         x0, y0, x1, y1 = max(bb[0] - 2, 0), max(bb[1] - 2, 0), min(bb[2] + 2, Ww), min(bb[3] + 2, Hh)
         crop = layer.crop((x0, y0, x1, y1))
         # parts：從這張插圖再切出幾塊（例如觸手、腳、海龜），各自一個元素疊在原位、可以有自己的動畫；
-        #   poly＝切圖後圖片內的座標多邊形，原圖這塊挖掉（切出的那塊外擴 2px 蓋住接縫）。沒設定的頁輸出不變
+        #   poly＝切圖後圖片內的座標多邊形（後面的 part 自動扣掉前面 part 的範圍，彼此不重疊；後面的疊在上面）。
+        #   接縫不露（12/07）：切塊邊緣羽化（多邊形外 feather px → 內 feather px 漸變）；原圖在「不動的部分」旁邊 keep px 內的像素留著
+        #   （切線切過身體的地方：靜止時切塊疊在一模一樣的像素上看不出來，擺動幾 px 也不會露出洞），其他地方原圖整塊挖掉（不留殘影）。
+        #   兩塊 part 相接處：下面那塊多蓋到上面那塊的羽化範圍底下，疊起來不透光。
+        #   半透明邊緣照合成公式扣掉原圖的透明度，疊起來剛好等於原圖。feather 0＝硬切（切線整條在透明處時用）。沒設定的頁輸出不變
         part_items = []
         if spec.get("parts"):
             from scipy import ndimage
+            edt = ndimage.distance_transform_edt
             a = np.array(crop).astype(float)
+            al = a[..., 3] / 255.0
+            keepf = np.ones(al.shape)  # 原圖每個像素要留的比例
+            taken = np.zeros(al.shape, bool)
+            pmasks = []
             for pt in spec["parts"]:
                 pm = Image.new("L", crop.size, 0)
                 ImageDraw.Draw(pm).polygon([tuple(v) for v in pt["poly"]], fill=255)
-                pmask = np.array(pm) > 0
-                grow = ndimage.binary_dilation(pmask, iterations=2)
+                pmask = (np.array(pm) > 0) & ~taken
+                taken |= pmask
+                pmasks.append(pmask)
+            dstat = edt(~((al > 0.5) & ~taken))  # 到「不動的部分」的距離
+            for i, (pt, pmask) in enumerate(zip(spec["parts"], pmasks)):
+                fe, kp = pt.get("feather", 3), pt.get("keep", 12)
+                dist = edt(pmask) - edt(~pmask)  # 多邊形內為正
+                if fe:
+                    pf = np.clip((dist + fe) / (2 * fe), 0, 1)  # 切塊的羽化遮罩
+                    later = np.zeros(al.shape, bool)
+                    for pm2 in pmasks[i + 1:]:
+                        later |= pm2
+                    pf = np.where(later, np.clip((dist + 2 * fe) / fe, 0, 1), pf)  # 疊在後面 part 底下的那側多蓋 fe px
+                    hole = np.clip((dstat - kp) / 3, 0, 1)  # 原圖要挖掉的部分（離不動的部分 keep px 以外）
+                else:
+                    pf = hole = pmask.astype(float)
+                edge = pmask & ~ndimage.binary_erosion(pmask, border_value=1)
+                print("  part", spec["file"] + "_" + pt["key"], "切線經過不透明處 %d px" % int((al[edge] > 0.5).sum()))
+                k = np.where(pf < 1, (1 - pf) / np.maximum(1 - al * pf, 1e-6), np.where(al > 0.98, 1 - hole, 0))
+                keepf *= np.clip(k, 0, 1)
                 pa = a.copy()
-                pa[..., 3] *= grow
+                pa[..., 3] *= pf
                 Image.fromarray(pa.round().astype("uint8"), "RGBA").save(os.path.join(imgdir, spec["file"] + "_" + pt["key"] + ".webp"), "WEBP", quality=90, method=6)
-                a[..., 3] *= ~pmask
                 part_items.append({"kind": "fish", "code": spec["code"] + "_" + pt["key"], "file": spec["file"] + "_" + pt["key"],
                                    "name": pt.get("name", spec["name"]), "anim": pt.get("anim", spec["anim"]),
                                    "x": x0, "y": y0, "w": x1 - x0, "h": y1 - y0, "rot": 0})
+            a[..., 3] *= keepf
             crop = Image.fromarray(a.round().astype("uint8"), "RGBA")
         crop.save(os.path.join(imgdir, spec["file"] + ".webp"), "WEBP", quality=90, method=6)
         out.append({"kind": "fish", "code": spec["code"], "file": spec["file"], "name": spec["name"], "anim": spec["anim"],
@@ -393,6 +420,11 @@ def main():
     for b in cfg.get("extraButtons", []):
         items.append(dict(b, kind="button"))
 
+    # 設計稿上的圖另外做成會動的元素（例如退款頁藍倒吊魚，圖檔已經去背切好、放在 img/<頁>/）：照原樣加進該段；
+    #   底圖上原本那隻用 baseFill 補成底色。沒設定的頁輸出不變
+    for f in cfg.get("extraFish", []):
+        items.append(dict(f, kind="fish"))
+
     # 留言表單（真的網頁欄位，照 Canva 輸入框座標放；輸入框外觀在底圖）
     if fm:
         items.extend(form_items(fm, allel, items, sc))
@@ -450,6 +482,11 @@ def main():
     assert im.size == (1440, H), im.size
     if cfg.get("baseErase"):
         im = erase_base(im, cfg["baseErase"])
+    if cfg.get("baseFill"):  # baseFill（opt-in）：[x0, y0, x1, y1, "#色碼"]，底圖這塊整個塗成單一底色（拿掉另外做成元素的圖）
+        from PIL import ImageDraw
+        dr = ImageDraw.Draw(im)
+        for x0, y0, x1, y1, c in cfg["baseFill"]:
+            dr.rectangle((x0, y0, x1 - 1, y1 - 1), fill=c)
     for k, name, a, b in cfg["sections"]:
         sec = {"key": k, "name": name, "top": a, "height": b - a, "img": f"{key}_s_{k}.webp", "items": []}
         if k in cfg.get("shared", {}):

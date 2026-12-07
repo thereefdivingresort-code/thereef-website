@@ -38,7 +38,6 @@ def page():
         # 連結
         "LB6VdhyY18qZJWWk": {"href": LD + "/courses/"},           # 開場 選擇潛水課程 →
         "LB8CyMjXdCfF19qP": {"href": LD + "/courses/#plans"},     # 30 m 看 Fun Dive 方案 →
-        "LBWKWdRbFGd47TtQ": {"href": "#top"},                     # 回到頂部（箭頭在底圖）
         "LBD5StXp8FDM7N9d": {"spans": [{"t": "在 Google 地圖開啟 →", "c": N, "href": MAP, "newTab": True}, {"t": "　　　", "c": N},
                                        {"t": "認識我們 →", "c": N, "href": LD + "/about/"}]},
         # 「查看公車時刻表 →」：打開本頁的公車時刻表視窗（關於頁連 /longdong/#bus 也會打開）
@@ -53,7 +52,8 @@ def page():
     return {
         "canva": "longdong/home-canva-elements.json",
         # LBym5MXyKMhd52zs「綠芙｜龍洞館」：地圖插畫上已經有同樣的字（底圖裡），這個文字框位置在地圖上緣，放了會重複
-        "skip": ["LBym5MXyKMhd52zs"],
+        # LBWKWdRbFGd47TtQ「回到頂部」（FAQ 右下）：12/07 Ambre 拿掉（右下角浮動的回到頂部鈕還在）；箭頭在底圖，用 baseErase 補掉
+        "skip": ["LBym5MXyKMhd52zs", "LBWKWdRbFGd47TtQ"],
         "title": "龍洞館",
         "active": None,
         "homeUrl": LD + "/",
@@ -96,7 +96,7 @@ def page():
             "w": 1120, "rowH": 80, "lineH": 8, "lineOp": 0.25,
         },
         # 底圖裡的 FAQ 分隔線（第一題展開的樣子）拿掉，改由網頁畫（展開別題時線才會跟著移動）
-        "baseErase": [[166, y - 1, 1291, y + 10] for y in (5554, 5624, 5704, 5784, 5864)],
+        "baseErase": [[166, y - 1, 1291, y + 10] for y in (5554, 5624, 5704, 5784, 5864)] + [[1288, 5896, 1356, 5968]],  # 最後一塊＝回到頂部箭頭
         # 公車時刻表視窗：照 Canva 位置（地址右邊）彈出；手機上是置中的卡片
         "popups": [{
             "id": "bus", "label": "搭公車到龍洞館", "box": "LBCRVL0YZ6mGcmBb", "close": "LBJmw5PMKb2QFTLg",
@@ -111,13 +111,14 @@ def page():
             "LBXHbsvK6Bpb7LDP": {"code": "B03", "file": "ld_home_B03_cuttlefish", "name": "圖氏後烏賊",
                                  "anim": {"dx": -80, "dy": 0, "dur": 1.2, "delay": 0, "float": 5},
                                  # 觸手飄動（12/07 Ambre：黃色註記都要做）：右邊、下面兩束觸手切出來，各自擺動（longdong.css）
-                                 "parts": [{"key": "arm1", "poly": [[305, 60], [440, 60], [440, 300], [330, 300], [300, 205]]},
-                                           {"key": "arm2", "poly": [[185, 218], [328, 218], [328, 340], [185, 340]]}]},
+                                 # 切線只在觸手根部（離擺動支點近），下面兩束（arm2）先切、右邊三束（arm1）扣掉 arm2
+                                 "parts": [{"key": "arm2", "poly": [[183, 240], [196, 227], [255, 218], [303, 210], [309, 240], [318, 262], [345, 276], [372, 284], [372, 345], [180, 345]]},
+                                           {"key": "arm1", "poly": [[314, 50], [445, 50], [445, 345], [314, 345]]}]},
             "LB1fhqcqV0Bfc9kT": {"code": "B04", "file": "ld_home_B04_nudibranch", "name": "海蛞蝓",
                                  "anim": {"dx": 60, "dy": 0, "dur": 1.0, "delay": 0.1, "float": 0}},
             "LBdpLzCscW6NNYqH": {"code": "B05", "file": "ld_home_B05_squid", "name": "軟絲",
                                  "anim": {"dx": -60, "dy": 0, "dur": 1.2, "delay": 0, "float": 5},
-                                 "parts": [{"key": "arm", "poly": [[0, 88], [118, 88], [128, 140], [110, 200], [70, 263], [0, 263]]}]},
+                                 "parts": [{"key": "arm", "poly": [[0, 80], [110, 80], [122, 105], [130, 135], [135, 160], [200, 263], [0, 263]]}]},
             "LBYTsnDG6GzmStXy": {"code": "B05b", "file": "ld_home_B05b_school", "name": "沿礁藍色小魚群",
                                  "anim": {"dx": 0, "dy": 0, "dur": 1.4, "delay": 0.3, "float": 0, "wobble": 9}},
             "LBrVN4JmPSnVFR8p": {"code": "B06", "file": "ld_home_B06_snappers", "name": "四線笛鯛", "with": ["LB8FNXxT5ZBGc8j6"],
@@ -125,9 +126,10 @@ def page():
             "LB2jNgVP8PfQJP4M": {"code": "B07", "file": "ld_home_B07_shrimp", "name": "油彩蠟膜蝦",
                                  "anim": {"dx": 60, "dy": 0, "dur": 1.0, "delay": 0, "float": 0},
                                  # 觸角＋腳交錯著移動（像在走路）：觸角一塊、前腳一塊、後腳一塊
-                                 "parts": [{"key": "ant", "poly": [[0, 30], [118, 30], [162, 92], [150, 118], [0, 118]]},
-                                           {"key": "legA", "poly": [[200, 168], [262, 160], [262, 285], [185, 285], [200, 218]]},
-                                           {"key": "legB", "poly": [[262, 160], [350, 148], [369, 285], [262, 285]]}]},
+                                 # 觸角只切到根部、不碰螯；前腳＝左邊兩隻、後腳＝右邊兩隻（切線在腳跟身體接的地方）
+                                 "parts": [{"key": "ant", "poly": [[0, 30], [104, 30], [108, 60], [108, 70], [112, 79], [116, 85], [118, 88], [120, 91], [121, 94], [124, 97], [124, 104], [128, 112], [118, 122], [106, 124], [101, 131], [94, 131], [80, 128], [0, 128]], "feather": 2, "keep": 4},
+                                           {"key": "legA", "poly": [[183, 160], [200, 157], [235, 163], [240, 180], [240, 285], [172, 285], [172, 210], [184, 195]]},
+                                           {"key": "legB", "poly": [[240, 162], [250, 155], [265, 150], [295, 147], [325, 147], [345, 150], [369, 152], [369, 285], [240, 285]]}]},
             "LBWgRgB22hGmHVyq": {"code": "B08", "file": "ld_home_B08_ghostpipefish", "name": "瑰麗剃刀魚",
                                  "anim": {"dx": -60, "dy": 0, "dur": 1.2, "delay": 0.15, "float": 5}},
         },

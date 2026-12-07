@@ -432,8 +432,8 @@
     },
     {
      "kind": "fish",
-     "code": "B03_arm1",
-     "file": "ld_home_B03_cuttlefish_arm1",
+     "code": "B03_arm2",
+     "file": "ld_home_B03_cuttlefish_arm2",
      "name": "圖氏後烏賊",
      "anim": {
       "dx": -80,
@@ -450,8 +450,8 @@
     },
     {
      "kind": "fish",
-     "code": "B03_arm2",
-     "file": "ld_home_B03_cuttlefish_arm2",
+     "code": "B03_arm1",
+     "file": "ld_home_B03_cuttlefish_arm1",
      "name": "圖氏後烏賊",
      "anim": {
       "dx": -80,
@@ -962,21 +962,6 @@
        "open": false
       }
      ]
-    },
-    {
-     "kind": "text",
-     "id": "LBWKWdRbFGd47TtQ",
-     "x": 1264.6,
-     "y": 672.3,
-     "w": 112.7,
-     "fs": 18.1,
-     "fw": 700,
-     "color": "#ffffff",
-     "lh": 1.4,
-     "align": "center",
-     "ls": 0.13,
-     "text": "回到頂部",
-     "href": "#top"
     }
    ]
   },

@@ -48,8 +48,7 @@ def page(footer, legal_open):
             {"band": [890, 15, 1285, 325], "w": 220, "cls": "right"},
             {"band": [150, 140, 750, 580], "w": 320, "cls": "left"}]},
         "faq": {"bg": {"none": True, "color": NAVY}, "pad": "48px 0 24px", "blocks": [
-            {"items": [{"ref": "LBDs2hZMzZlQ3yMG", "fs": 25}, "#1"], "gap": 20}],
-            "hide": ["LBWKWdRbFGd47TtQ"]},
+            {"items": [{"ref": "LBDs2hZMzZlQ3yMG", "fs": 25}, "#1"], "gap": 20}]},
         "location": {"bg": {"none": True, "color": CREAM}, "pad": "0 0 8px", "blocks": [
             # 豆腐岩水彩（從 FAQ 段接過來）
             {"band": [0, -300, 1285, 430], "span": True, "img": True, "fish": False},

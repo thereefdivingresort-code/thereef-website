@@ -168,6 +168,12 @@ def _refund():
             ("footer", "頁尾", 2170, 3360),
         ],
         "pairs": pairs + [("LBXBkJgXXfGn9mZh", "LBc3gdBF79tgPVRK", "/")],
+        # 第 3 條空白處的藍倒吊魚：電腦版也左右來回游（12/07 Ambre）。去背圖 ld_refund_fish.webp（從 ld_refund_fish_m.webp 切出），
+        #   底圖上原本那隻塗成底色；游動在 longdong.css（.hc-fish-ld_refund_fish）。
+        #   注意：退款頁的去字底圖不在硬碟上，這兩項是直接改產生出來的 ld_refund.json／ld_refund_s_c3.webp；之後重跑會得到一樣的結果
+        "extraFish": [{"code": "R1", "file": "ld_refund_fish", "name": "藍倒吊魚", "anim": {"dx": 0, "dy": 0, "dur": 0.8, "delay": 0, "float": 0},
+                       "x": 1068, "y": 1663, "w": 250, "h": 156, "rot": 0}],
+        "baseFill": [[1060, 1650, 1325, 1830, "#f5f3ef"]],
         "autoLinks": LD_LEGAL_LINKS,
         "overrides": ov,
     }
@@ -219,7 +225,7 @@ def _about():
         "illustrations": {
             "LBt1wtYq4mySLyfV": {"code": "K1", "file": "ld_about_turtle", "name": "潛水員",
                                  "anim": {"dx": 150, "dy": 100, "dur": 1.8, "delay": 0, "float": 0, "bob": 4, "amp": 14},
-                                 "parts": [{"key": "t", "name": "海龜", "poly": [[0, 160], [210, 160], [212, 300], [290, 315], [290, 558], [0, 558]],
+                                 "parts": [{"key": "t", "name": "海龜", "poly": [[0, 160], [210, 160], [212, 284], [226, 290], [232, 305], [240, 318], [250, 322], [280, 324], [289, 331], [290, 558], [0, 558]], "feather": 0,
                                             "anim": {"dx": -150, "dy": 130, "dur": 2.0, "delay": 0.25, "float": 0, "bob": 4.6, "amp": 14}}]},
             "LBDvg8x35fBSFp5J": {"code": "M1", "file": "ld_about_dolphin", "name": "海豚與潛水女孩",
                                  "anim": {"dx": 160, "dy": 160, "dur": 1.9, "delay": 0, "float": 0, "bob": 4.2, "amp": 16}},
