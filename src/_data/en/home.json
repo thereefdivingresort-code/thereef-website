@@ -193,10 +193,6 @@
    "綠島常有機會遇到海龜，但野生動物無法保證每次都看到。「大香菇」是綠島著名的巨型微孔珊瑚，公視報導稱為世界最大的微孔珊瑚礁，位在水深約 18 公尺處。體驗潛水最深約 12 公尺，考到 OW 證照後可以下潛到 18 公尺，就有機會親眼看到。",
    "Sea turtles are often seen around Green Island, but wild animals can never be guaranteed. The \"Big Mushroom\" is Green Island's famous giant Porites coral, described by Taiwan's Public Television as the largest Porites coral reef in the world, at a depth of about 18 m. Discover Scuba goes to about 12 m; once you're Open Water certified you can dive to 18 m and see it for yourself."
   ],
-  "sections.4.items.2.text": [
-   "回到頂部",
-   "Back to top"
-  ],
   "sections.5.items.0.text": [
    "綠芙 The Reef｜柴口",
    "The Reef | Chaikou"
@@ -264,6 +260,18 @@
   "sections.5.items.5.links.1.0": [
    "　　　",
    "      "
+  ],
+  "sections.0.items.2.links.8.0": [
+   "綠島館 ⇄ 龍洞館",
+   "Green Island ⇄ Longdong"
+  ],
+  "sections.0.items.11.text": [
+   "綠島館",
+   "Green Island"
+  ],
+  "sections.0.items.12.spans.0.t": [
+   "龍洞館",
+   "Longdong"
   ]
  },
  "style": {
@@ -314,9 +322,6 @@
   "LBkps7HGbgsb4qcl": {
    "fs": 0.86
   },
-  "LB9C7Z9WwShYPGL5": {
-   "fs": 0.88
-  },
   "LBBlqVj6vVzPV0WG": {
    "fs": 0.86
   },
@@ -326,6 +331,20 @@
   "LBMWb6CwHFM8R1vT": {
    "fs": 0.9,
    "dy": 8
+  },
+  "LBY03Lg67DNwrxbY": {
+   "x": 446.3
+  },
+  "gi-switch-gi": {
+   "x": 886,
+   "w": 100,
+   "fs": 0.9,
+   "dy": 1.2
+  },
+  "gi-switch-ld": {
+   "x": 1024,
+   "fs": 0.9,
+   "dy": 1.2
   }
  }
 }

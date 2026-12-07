@@ -234,9 +234,11 @@ PAGES = {
                 ("LBDZH9trsd15r4rD", "LBBYrgmDdwSkL5dt", "LBCz2WF6cRRFVfH4", {"tag": "input", "type": "text", "name": "name", "required": True, "autocomplete": "name"}),
                 ("LB7jhWNphkTcsmhn", "LB2Kp8jWMwN1XhHr", "LBRBYVfk5R1XDhZ4", {"tag": "input", "type": "tel", "name": "phone", "required": True, "autocomplete": "tel"}),
                 ("LBnmZmrdsyQ1qnvK", "LBKnSRNlb5F5Hkkk", "LBM69tzyTwyxtfyT", {"tag": "input", "type": "email", "name": "email", "required": True, "autocomplete": "email"}),
-                # 想問的方案：選項 11/18 Ambre 確認；做成自己畫的下拉清單（固定高度、裡面捲動，不會拉出一整條超長的框）。11/18 Ambre：全部必填
-                ("LBDJqVXwyb92RgQg", "LBy9y3phwwPh0T8Q", "LBCVxK5vywktxSgM", {"tag": "select", "name": "plan", "required": True, "options":
-                    ["體驗潛水", "OW", "AOW", "OW＋AOW", "Fun Dive", "3 天 2 夜套裝", "住宿", "其他"]}),
+                # 想問的問題：做成自己畫的下拉清單（固定高度、超過就在裡面捲動）。11/18 Ambre：全部必填
+                #   12/07 Ambre：跟龍洞館一樣 → 標題「想問的問題」（overrides）、提示字「請選擇（改期／退訂／其他）」、選項 改期／退訂／其他
+                #   （原本：想問的方案｜請選擇（課程／住宿／套裝／其他）｜體驗潛水、OW、AOW、OW＋AOW、Fun Dive、3 天 2 夜套裝、住宿、其他）
+                ("LBDJqVXwyb92RgQg", "LBy9y3phwwPh0T8Q", "LBCVxK5vywktxSgM", {"tag": "select", "name": "plan", "required": True,
+                    "ph": "請選擇（改期／退訂／其他）　▾", "options": ["改期", "退訂", "其他"]}),
                 ("LB2sfSdvwKVBRF3V", "LBNRpGRdTTzNWjJv", "LBvDHf4PSJjpnMCJ", {"tag": "textarea", "name": "message", "required": True}),
             ],
             "check": ("LBtK8yZZjywRFDj2", "LBDgBsMVTL9JYQ6V", "agree"),
@@ -263,6 +265,7 @@ PAGES = {
             "LB6r9cQ56ntDPXSm": {"site": "contactLines"},
             "LBDK8z1bkGh8wgjf": {"site": "companyInfo"},
             "LB4xcClTbYPkMk0Y": {"links": [["在 Google 地圖開啟 →", "site:googleMapUrl"]]},
+            "LBCVxK5vywktxSgM": {"text": "想問的問題"},  # 12/07 Ambre：原「想問的方案」，跟龍洞館一樣
             # 「留言給我們or KEN」補空格
             "LB9Qh3WqWh0dc2Xh": {"text": "留言給我們 or KEN"},
             # 同意勾選：〈隱私權政策〉做成連結（另開分頁，表單填的字不會不見）

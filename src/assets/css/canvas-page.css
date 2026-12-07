@@ -169,3 +169,8 @@ label.hc-t { cursor: pointer; }
 
 /* [[...]] 加亮的字（11/30 Ambre：Fun Dive 含全套裝備那行） */
 .hc-hl { color: #ffc46b; font-weight: 700; }
+/* 底圖遮罩方塊（資料檔 kind "cover"）、點不到的文字（疊在按鈕上、讓按鈕本身接收點擊，例如館別切換鈕上的「綠島館」） */
+.hc-cover { position: absolute; z-index: 0; }
+.hc-nopoint { pointer-events: none; }
+/* 選單 links 第 3 欄（例 "switch"）＝只在手機 ☰ 選單出現的項目（例「綠島館 ⇄ 龍洞館」）；電腦版用頁首的館別切換鈕 */
+.hc-t a[data-m] { display: none; }

@@ -237,9 +237,11 @@ def form_items(fm, allel, items, sc):
         it = {"kind": "field", "form": fm["id"], "fid": fid, "x": r(b["left"]), "y": r(b["top"]), "w": r(b["width"]), "h": r(b["height"]),
               "radius": b["paths"][0]["cornerRounding"], "padL": r(p["left"] - b["left"]), "padT": r(p["top"] - (lh - K) * fs / 2 - b["top"]),
               "fs": r(fs), "lh": lh, "phColor": f["color"], "ph": p["textRegions"][0]["characters"].rstrip("\n")}
+        if spec.get("ph"):  # 換提示字（寫法同 Canva，例「請選擇（…）　▾」；「▾」照新字的寬度往後放）
+            it["ph"] = spec["ph"]
         if spec["tag"] != "textarea":  # 單行欄位：瀏覽器會把字放在內容區正中間 → 上下留白算好，讓字落在 Canva 提示字的高度
             it["padB"] = r(it["h"] - it["padT"] - fs * lh)
-        it.update(spec)
+        it.update({k: v for k, v in spec.items() if k != "ph"})
         if spec["tag"] == "select":  # 「▾」：照 Canva 位置（提示字後面），網頁另外畫，選了方案也留著
             pre, arrow = it["ph"].rsplit("▾", 1)[0], "▾"
             font = ImageFont.truetype(FONT_DIR + "NotoSansCJK-Regular.ttc", round(fs * 4), index=3)

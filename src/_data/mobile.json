@@ -1,6 +1,6 @@
 {
   "_說明": "手機版（≤768px）排法設定，格式見 scripts/mobile-blocks.js 開頭說明。座標＝電腦版 1440 寬、每段自己的 y（段內座標）",
-  "header": {"logo": [52, 26, 328, 120]},
+  "header": {"logo": [52, 26, 328, 120], "hide": ["gi-hdr-cover", "gi-switch", "gi-switch-gi", "gi-switch-ld"]},
   "footer": {
     "bg": {"none": true, "color": "#092f52"},
     "pad": "0 0 40px",
@@ -71,8 +71,7 @@
         "blocks": [
           {"items": [{"ref": "LBkps7HGbgsb4qcl", "fs": 25}, "#1"], "gap": 20},
           {"scroll": true}
-        ],
-        "hide": ["LB9C7Z9WwShYPGL5"]
+        ]
       },
       "map": {
         "bg": {"none": true, "color": "#f5f3ef", "shade": "linear-gradient(#12202d 0, #12202d 100px, rgba(0,0,0,0) 100px)"},

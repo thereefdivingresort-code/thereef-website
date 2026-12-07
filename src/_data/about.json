@@ -460,7 +460,7 @@
      "color": "#12355b",
      "lh": 1.4,
      "align": "left",
-     "text": "想問的方案",
+     "text": "想問的問題",
      "labelFor": "contact-form-plan-btn"
     },
     {
@@ -594,22 +594,17 @@
      "fs": 16.2,
      "lh": 1.4,
      "phColor": "#a39b8b",
-     "ph": "請選擇（課程／住宿／套裝／其他）",
+     "ph": "請選擇（改期／退訂／其他）",
      "padB": 18.9,
      "tag": "select",
      "name": "plan",
      "required": true,
      "options": [
-      "體驗潛水",
-      "OW",
-      "AOW",
-      "OW＋AOW",
-      "Fun Dive",
-      "3 天 2 夜套裝",
-      "住宿",
+      "改期",
+      "退訂",
       "其他"
      ],
-     "arrowX": 296.2
+     "arrowX": 247.5
     },
     {
      "kind": "field",

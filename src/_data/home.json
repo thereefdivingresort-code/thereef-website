@@ -41,9 +41,9 @@
     {
      "kind": "text",
      "id": "LBY03Lg67DNwrxbY",
-     "x": 698.3,
+     "x": 503.4,
      "y": 64.9,
-     "w": 496.7,
+     "w": 376,
      "fs": 19.7,
      "fw": 400,
      "color": "#000000",
@@ -82,6 +82,11 @@
       [
        "        中｜EN",
        null
+      ],
+      [
+       "綠島館 ⇄ 龍洞館",
+       "/longdong/",
+       "switch"
       ]
      ]
     },
@@ -165,6 +170,65 @@
      "lh": 1.4,
      "align": "left",
      "text": "0 m　海平面"
+    },
+    {
+     "kind": "cover",
+     "id": "gi-hdr-cover",
+     "x": 466,
+     "y": 52,
+     "w": 88,
+     "h": 58,
+     "bg": "#ffffff"
+    },
+    {
+     "kind": "button",
+     "id": "gi-switch",
+     "x": 880,
+     "y": 58,
+     "w": 250,
+     "h": 46,
+     "radius": 23,
+     "bg": "#0b3051",
+     "label": "⇄",
+     "fs": 16.2,
+     "fw": 700,
+     "color": "#efe8da",
+     "href": "/longdong/",
+     "bw": 2,
+     "bc": "#efe8da"
+    },
+    {
+     "kind": "text",
+     "id": "gi-switch-gi",
+     "x": 905.1,
+     "y": 68.7,
+     "w": 74,
+     "fs": 16.2,
+     "fw": 700,
+     "color": "#ffffff",
+     "lh": 1.4,
+     "align": "center",
+     "text": "綠島館",
+     "cls": "hc-nopoint"
+    },
+    {
+     "kind": "text",
+     "id": "gi-switch-ld",
+     "x": 1030.2,
+     "y": 68.7,
+     "w": 84,
+     "fs": 16.2,
+     "fw": 400,
+     "color": "#8fa3b8",
+     "lh": 1.4,
+     "align": "center",
+     "spans": [
+      {
+       "t": "龍洞館",
+       "c": "#8fa3b8",
+       "href": "/longdong/"
+      }
+     ]
     }
    ]
   },
@@ -844,21 +908,6 @@
        "open": false
       }
      ]
-    },
-    {
-     "kind": "text",
-     "id": "LB9C7Z9WwShYPGL5",
-     "x": 1264.6,
-     "y": 676.9,
-     "w": 112.7,
-     "fs": 18.1,
-     "fw": 700,
-     "color": "#ffffff",
-     "lh": 1.4,
-     "align": "center",
-     "ls": 0.13,
-     "text": "回到頂部",
-     "href": "#top"
     }
    ]
   },

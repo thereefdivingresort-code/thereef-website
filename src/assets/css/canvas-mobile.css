@@ -107,6 +107,8 @@
 .hc-mmenu::after { content: ""; display: block; height: 1px; }
 .hc-mmenu { padding-left: 24px !important; }
 .hc-mmenu a { margin-left: -24px; }
+/* 選單最後一行「綠島館 ⇄ 龍洞館」（links 第 3 欄 → data-m）：電腦版藏起來，手機選單才出現；上面一條分隔線 */
+.hc-mmenu a[data-m] { display: block; margin-top: 6px; border-top: 1px solid rgba(18,53,91,.15); padding-top: 16px; }
 
 /* FAQ 手風琴 */
 .hc-mg > .hc-faq { width: 100% !important; --qfs: 16px !important; --afs: 14.5px !important; }
