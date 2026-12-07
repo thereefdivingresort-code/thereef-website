@@ -84,6 +84,9 @@
 .ldb-review-tbd { display: block; margin-top: 4px; font-size: 12.6px; color: #7a6a55; }
 /* 第 4 步：複製訂單內容 */
 .ldb-copyline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 14px 0 0; font-size: 13.5px; }
+/* 第 4 步：龍洞館匯款／PayPal 備註（12/07 Ambre：帳號同綠島館，註明龍洞館） */
+.ldb-paynote { margin: 18px 0 0; padding: 10px 14px; border-left: 4px solid #ec6b0c; background: #fdf3ea; font-size: 14px; color: #12355b; }
+.ldb-paynote strong { color: #ec6b0c; }
 
 @media (max-width: 768px) {
   .hc-page-ld_booking .hc-sec { --msgap: 16px; }
@@ -131,6 +134,7 @@
   .ldb-review > div { grid-template-columns: 76px 1fr; column-gap: 12px; }
   .ldb-review dt { font-size: 14px; }
   .ldb-review-tbd, .ldb-copyline { font-size: 14px; }
+  .ldb-paynote { font-size: 14.5px; }
 
   /* 訂單摘要：排在選購卡片後面，左右兩欄（項目／金額） */
   .hc-page-ld_booking .hc-stickywrap { order: 25; padding: 24px 16px 40px; background: #f5f3ee; }

@@ -1,5 +1,5 @@
 // 龍洞館 預訂第 1→4 步流程檢查（Playwright，比照 scripts/booking-flow-test.js）：每一步沒填好不能往下、
-// 第 3 步訂單內容有「館別：龍洞館」和 LD 開頭的訂單編號格式、合計一路一樣、待確認項目不算進合計、上一步資料還在、沒有橫向捲動。
+// 第 3 步訂單內容有「館別：龍洞館」和 LD 開頭的訂單編號格式、合計一路一樣、AOW（15,000）算進合計、第 4 步匯款／PayPal 同綠島館（site.json）、上一步資料還在、沒有橫向捲動。
 //   node scripts/ld-booking-flow-test.js <截圖資料夾>          （電腦版 1440×900）
 //   MOBILE=1 node scripts/ld-booking-flow-test.js <截圖資料夾> （iPhone 13）
 const { chromium, devices } = require("playwright");
@@ -45,7 +45,7 @@ const server = http.createServer((req, res) => {
   await page.click(P + ' .hc-btn[data-id="LBjsvv9lj01YtXR8"]');
   ok("沒選項目按下一步 → 留在第 1 步＋提醒", (await step()) === "1" && (await msg(1)).includes("至少選一個"), await msg(1));
   await ctr("LBBYB51YZpJMPTxS", 1); await ctr("LBBYB51YZpJMPTxS", 1);          // 體驗潛水 2 人 = 5,000
-  await page.selectOption(P + ' [data-id="LBMfDVJgtkzHzZnN"] select', "aow"); // AOW（待確認）
+  await page.selectOption(P + ' [data-id="LBMfDVJgtkzHzZnN"] select', "aow"); // AOW 15,000 × 1
   await ctr("LBPd0vJXdJk5Z3HZ", 1);
   await page.selectOption(P + ' [data-id="LBZBMSF6yVCfg1c0"] select', "efr"); // EFR 4,500 × 1
   await ctr("LBl6rsWJsJPLHC9p", 1);
@@ -54,7 +54,15 @@ const server = http.createServer((req, res) => {
   await page.fill(P + ' [data-id="LBt2SPPPS4mbzKfT"] input[type=date]', "2026-12-20");
   await page.dispatchEvent(P + ' [data-id="LBt2SPPPS4mbzKfT"] input[type=date]', "input");
   const bar1 = (await page.textContent(P + ' [data-id="LB2xWYLxbPY8ppq5"]')).replace(/^合計\s*/, "");
-  ok("第 1 步合計＝9,500＋待確認（AOW 不算）", bar1 === "NT$ 9,500＋待確認", bar1);
+  ok("第 1 步合計＝24,500（AOW 15,000 算進去、沒有待確認）", bar1 === "NT$ 24,500", bar1);
+  const padiOpts = await page.$$eval(P + ' [data-id="LBMfDVJgtkzHzZnN"] option', (o) => o.map((x) => x.textContent));
+  ok("③ 下拉：OW／AOW 15,000、OW＋AOW 30,000，沒有待確認", padiOpts.join("|") === "OW 初級考照（2 天）　15,000／人|AOW 進階考照（2 天）　15,000／人|OW＋AOW 聯報　30,000／人", padiOpts.join("|"));
+  ok("③ 單價、小計：AOW 15,000", (await page.textContent(P + ' [data-id="LBvh048klMhWhPC8"]')) === "15,000／人" && (await page.textContent(P + ' [data-id="LBQLCKYMQ2lYdLdH"]')) === "15,000", "");
+  await page.selectOption(P + ' [data-id="LBMfDVJgtkzHzZnN"] select', "owaow");
+  const barOw = (await page.textContent(P + ' [data-id="LB2xWYLxbPY8ppq5"]')).replace(/^合計\s*/, "");
+  ok("OW＋AOW 30,000 算進合計（39,500）", barOw === "NT$ 39,500", barOw);
+  await page.selectOption(P + ' [data-id="LBMfDVJgtkzHzZnN"] select', "aow");
+  ok("頁面上沒有「待確認」", !(await page.textContent(P)).includes("待確認"), "");
   await shot("step1");
 
   await page.click(P + ' .hc-btn[data-id="LBVVHZh5JmbGnrw8"]');
@@ -86,8 +94,8 @@ const server = http.createServer((req, res) => {
   ok("第 3 步：館別 龍洞館", /館別\s*龍洞館/.test(rv), rv.slice(0, 40));
   ok("第 3 步：訂單編號 LD 格式（LDyyyymmdd-nnnn）", /LD 開頭（例：LD\d{8}-\d{4}）/.test(rv), (rv.match(/LD\d{8}-\d{4}/) || [""])[0]);
   ok("第 3 步：出發日期、聯絡人、2 位參加者", rv.includes("2026 / 12 / 20") && rv.includes("王小明") && rv.includes("2 位（王小明、王小華）"), "");
-  ok("第 3 步：AOW 顯示待確認＋另外報價說明", rv.includes("AOW 進階考照 1 人待確認") && rv.includes("另外報價"), "");
-  ok("第 3 步：合計 NT$ 9,500", rv.includes("NT$ 9,500"), "");
+  ok("第 3 步：AOW 1 人 NT$ 15,000、沒有待確認／另外報價", rv.includes("AOW 進階考照（2 天） 1 人NT$ 15,000") && !rv.includes("待確認") && !rv.includes("另外報價"), "");
+  ok("第 3 步：合計 NT$ 24,500", rv.includes("NT$ 24,500"), "");
   ok("第 3 步沒有橫向捲動", await noHScroll(), "");
   await shot("step3");
 
@@ -104,12 +112,18 @@ const server = http.createServer((req, res) => {
   ok("四個都勾 → 第 4 步", (await step()) === "4", await step());
   const s4 = await page.textContent('.ldb-flow .bk-stepview[data-step="4"]');
   ok("第 4 步：線上付款開通中、先＋LINE 確認名額", s4.includes("開通中") && s4.includes("確認名額後再付款"), "");
+  const pay = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "src", "_data", "site.json"), "utf8")).payment;
+  const payTxt = await page.textContent('.ldb-flow .bk-stepview[data-step="4"] .bk-pay');
+  const want = [pay.domestic.bank, pay.domestic.account, pay.domestic.name, pay.intl.bank, pay.intl.address, pay.intl.account, pay.intl.swift, pay.intl.name, pay.paypal.account, pay.paypal.noteZh];
+  ok("第 4 步：匯款／PayPal 跟綠島館（site.json payment）一樣", want.every((w) => payTxt.includes(w)), want.filter((w) => !payTxt.includes(w)).join(" / "));
+  ok("第 4 步：龍洞館備註（龍洞館＋姓名＋出發日期、付款後傳 LINE）", (await page.textContent(".ldb-flow .ldb-paynote")).includes("龍洞館＋姓名＋出發日期") && s4.includes("付款後傳 LINE"), "");
+  ok("第 4 步：舊的「付款方式會在 LINE 上告訴你」拿掉", !s4.includes("LINE 上告訴你") && !s4.includes("在 LINE 告訴你"), "");
   ok("第 4 步：LINE／電話／Email", (await page.getAttribute('.ldb-flow .bk-paymsg a.bk-hl', "href")) === "https://line.me/R/ti/p/@011adpiv" && s4.includes("0936-871-525") && s4.includes("thereef.divingresort@gmail.com"), "");
   ok("第 4 步：館別 龍洞館＋LD 訂單編號格式", s4.includes("館別　龍洞館") && /LD\d{8}-\d{4}/.test(s4), "");
   ok("右側摘要按鈕在第 4 步收起來", !(await page.isVisible(P + ' .hc-btn[data-id="LBVVHZh5JmbGnrw8"]')), "");
   await page.click('.ldb-flow [data-copy="order"]');
   const clip = await page.evaluate(() => navigator.clipboard.readText()).catch(() => "");
-  ok("複製訂單內容：有館別、日期、聯絡人、項目、合計", clip.includes("館別：龍洞館") && clip.includes("LD 開頭") && clip.includes("2026 / 12 / 20") && clip.includes("王小華") && clip.includes("合計：NT$ 9,500（另有待確認項目"), clip.split("\n").slice(0, 3).join(" / "));
+  ok("複製訂單內容：有館別、日期、聯絡人、項目、合計", clip.includes("館別：龍洞館") && clip.includes("LD 開頭") && clip.includes("2026 / 12 / 20") && clip.includes("王小華") && clip.includes("合計：NT$ 24,500") && !clip.includes("待確認"), clip.split("\n").slice(0, 3).join(" / "));
   ok("第 4 步沒有橫向捲動", await noHScroll(), "");
   if (!process.env.MOBILE) {
     await page.waitForTimeout(150);
