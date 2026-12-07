@@ -189,14 +189,35 @@
      "kind": "fish",
      "code": "K1",
      "file": "ld_about_turtle",
-     "name": "潛水員與海龜",
+     "name": "潛水員",
      "anim": {
-      "dx": 0,
-      "dy": 24,
-      "dur": 2.8,
+      "dx": 150,
+      "dy": 100,
+      "dur": 1.8,
       "delay": 0,
       "float": 0,
-      "wobble": 7
+      "bob": 4,
+      "amp": 14
+     },
+     "x": 834,
+     "y": 299,
+     "w": 606,
+     "h": 558,
+     "rot": 0
+    },
+    {
+     "kind": "fish",
+     "code": "K1_t",
+     "file": "ld_about_turtle_t",
+     "name": "海龜",
+     "anim": {
+      "dx": -150,
+      "dy": 130,
+      "dur": 2.0,
+      "delay": 0.25,
+      "float": 0,
+      "bob": 4.6,
+      "amp": 14
      },
      "x": 834,
      "y": 299,
@@ -483,13 +504,13 @@
      "file": "ld_about_dolphin",
      "name": "海豚與潛水女孩",
      "anim": {
-      "dx": 0,
-      "dy": 0,
-      "dur": 1.2,
+      "dx": 160,
+      "dy": 160,
+      "dur": 1.9,
       "delay": 0,
       "float": 0,
-      "bob": 5.5,
-      "amp": 6
+      "bob": 4.2,
+      "amp": 16
      },
      "x": 838,
      "y": 16,

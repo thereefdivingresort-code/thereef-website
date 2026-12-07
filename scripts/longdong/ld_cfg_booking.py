@@ -13,6 +13,8 @@ def page():
     # 網頁一打開什麼都還沒選：數量 0、小計 0、摘要「—」（Canva 上的 2 人、31,800 是示意）；ld-booking.js 之後即時更新
     zero = "−　0 人　＋"
     ov.update({
+        # 「金額為示意。第 2–4 步沿用綠島館。」12/07 Ambre：拿掉（元素留著當「下一步」提示的位置）
+        "LBvw57SgcpzM2NhS": {"text": ""},
         "LBt2SPPPS4mbzKfT": {"text": "請選擇出發日期　▾"},
         "LBBYB51YZpJMPTxS": {"text": zero}, "LB10GQN4b16NGFQr": {"text": zero}, "LBPd0vJXdJk5Z3HZ": {"text": zero}, "LBl6rsWJsJPLHC9p": {"text": zero},
         "LBKTYRK6qTyVqqTP": {"text": "−　1 支　＋"},

@@ -214,12 +214,15 @@ def _about():
             ("footer", "頁尾", 2880, 3900),
         ],
         "anchors": {"contact": 1250, "access": 1590},
-        # 插圖（同綠島館關於頁）：潛水員與海龜慢慢浮現＋輕輕晃；海豚與潛水女孩上下浮動
+        # 插圖（12/07 Ambre 畫箭頭）：男生潛水員從右下方游進來、海龜從左下方游進來（同一張圖切成兩塊），
+        #   女生（海豚）從右下方滑入；出現後原地明顯上下漂浮，旁邊泡泡往上冒（longdong.css）
         "illustrations": {
-            "LBt1wtYq4mySLyfV": {"code": "K1", "file": "ld_about_turtle", "name": "潛水員與海龜",
-                                 "anim": {"dx": 0, "dy": 24, "dur": 2.8, "delay": 0, "float": 0, "wobble": 7}},
+            "LBt1wtYq4mySLyfV": {"code": "K1", "file": "ld_about_turtle", "name": "潛水員",
+                                 "anim": {"dx": 150, "dy": 100, "dur": 1.8, "delay": 0, "float": 0, "bob": 4, "amp": 14},
+                                 "parts": [{"key": "t", "name": "海龜", "poly": [[0, 160], [210, 160], [212, 300], [290, 315], [290, 558], [0, 558]],
+                                            "anim": {"dx": -150, "dy": 130, "dur": 2.0, "delay": 0.25, "float": 0, "bob": 4.6, "amp": 14}}]},
             "LBDvg8x35fBSFp5J": {"code": "M1", "file": "ld_about_dolphin", "name": "海豚與潛水女孩",
-                                 "anim": {"dx": 0, "dy": 0, "dur": 1.2, "delay": 0, "float": 0, "bob": 5.5, "amp": 6}},
+                                 "anim": {"dx": 160, "dy": 160, "dur": 1.9, "delay": 0, "float": 0, "bob": 4.2, "amp": 16}},
         },
         "pairs": pairs + [("LBjb2LpTnDKkRtns", "LBvbPTsJqV6fPzQ3", "/")],
         "form": {

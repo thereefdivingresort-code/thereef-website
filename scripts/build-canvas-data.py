@@ -131,10 +131,34 @@ def cut_illustrations(cfg, allel, illus, src, key):
         layer.paste(full, (0, 0), m)
         bb = layer.getchannel("A").point(lambda v: 255 if v > 3 else 0).getbbox()
         x0, y0, x1, y1 = max(bb[0] - 2, 0), max(bb[1] - 2, 0), min(bb[2] + 2, Ww), min(bb[3] + 2, Hh)
-        layer.crop((x0, y0, x1, y1)).save(os.path.join(imgdir, spec["file"] + ".webp"), "WEBP", quality=90, method=6)
+        crop = layer.crop((x0, y0, x1, y1))
+        # parts：從這張插圖再切出幾塊（例如觸手、腳、海龜），各自一個元素疊在原位、可以有自己的動畫；
+        #   poly＝切圖後圖片內的座標多邊形，原圖這塊挖掉（切出的那塊外擴 2px 蓋住接縫）。沒設定的頁輸出不變
+        part_items = []
+        if spec.get("parts"):
+            from scipy import ndimage
+            a = np.array(crop).astype(float)
+            for pt in spec["parts"]:
+                pm = Image.new("L", crop.size, 0)
+                ImageDraw.Draw(pm).polygon([tuple(v) for v in pt["poly"]], fill=255)
+                pmask = np.array(pm) > 0
+                grow = ndimage.binary_dilation(pmask, iterations=2)
+                pa = a.copy()
+                pa[..., 3] *= grow
+                Image.fromarray(pa.round().astype("uint8"), "RGBA").save(os.path.join(imgdir, spec["file"] + "_" + pt["key"] + ".webp"), "WEBP", quality=90, method=6)
+                a[..., 3] *= ~pmask
+                part_items.append({"kind": "fish", "code": spec["code"] + "_" + pt["key"], "file": spec["file"] + "_" + pt["key"],
+                                   "name": pt.get("name", spec["name"]), "anim": pt.get("anim", spec["anim"]),
+                                   "x": x0, "y": y0, "w": x1 - x0, "h": y1 - y0, "rot": 0})
+            crop = Image.fromarray(a.round().astype("uint8"), "RGBA")
+        crop.save(os.path.join(imgdir, spec["file"] + ".webp"), "WEBP", quality=90, method=6)
         out.append({"kind": "fish", "code": spec["code"], "file": spec["file"], "name": spec["name"], "anim": spec["anim"],
                     "x": x0, "y": y0, "w": x1 - x0, "h": y1 - y0, "rot": 0})
-    order = [spec["code"] for spec in illus.values()]  # 輸出照設定的順序（後面的疊在上面）
+        out.extend(part_items)
+    order = []  # 輸出照設定的順序（後面的疊在上面）；parts 疊在原圖上面
+    for spec in illus.values():
+        order.append(spec["code"])
+        order.extend(spec["code"] + "_" + pt["key"] for pt in spec.get("parts", []))
     return sorted(out, key=lambda f: order.index(f["code"]))
 
 
@@ -242,7 +266,7 @@ def form_items(fm, allel, items, sc):
 
 def faq_item(fq, allel, sc):
     """faq（opt-in）：Canva 的 FAQ（題目文字＋答案文字＋／－記號）→ 版型的 kind "faq"（details/summary 手風琴，同綠島館首頁）。
-    q＝題目 id（由上往下）；a＝{題目 id: 答案 id}（Canva 沒有答案的題目顯示 missing，預設「答案待補」，FAQ 結構化標記會略過）；
+    q＝題目 id（由上往下）；a＝{題目 id: 答案 id}；texts＝{題目 id: 答案文字}（Canva 沒寫、從別處來的答案）（Canva 沒有答案的題目顯示 missing，預設「答案待補」，FAQ 結構化標記會略過）；
     sign＝一個＋／－記號的 id（取顏色、字級）；open＝預設展開第幾題（預設 [0]）；w／rowH／lineH／lineOp＝寬、每題高、分隔線粗細與透明度。"""
     qs = [allel[i] for i in fq["q"]]
     f0 = qs[1 if len(qs) > 1 else 0]["textRegions"][0]["formatting"]  # 收合題目的樣式（第一題展開＝粗體）
@@ -252,7 +276,7 @@ def faq_item(fq, allel, sc):
     rows = []
     for i, q in enumerate(qs):
         aid = fq["a"].get(q["id"])
-        a = "".join(g["characters"] for g in allel[aid]["textRegions"]).rstrip("\n") if aid else fq.get("missing", "答案待補")
+        a = "".join(g["characters"] for g in allel[aid]["textRegions"]).rstrip("\n") if aid else fq.get("texts", {}).get(q["id"], fq.get("missing", "答案待補"))
         rows.append({"q": "".join(g["characters"] for g in q["textRegions"]).rstrip("\n"), "a": a, "open": i in fq.get("open", [0])})
     return {"kind": "faq", "x": r(qs[0]["left"]), "y": r(qs[0]["top"]), "w": fq.get("w", 1120),
             "rowH": fq.get("rowH", 80), "lineH": fq.get("lineH", 8), "lineOp": fq.get("lineOp", 0.25),
