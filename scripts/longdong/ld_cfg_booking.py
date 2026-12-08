@@ -27,6 +27,8 @@ def page():
     })
     return {
         "canva": "longdong/booking-page-canva-elements.json",
+        # 12/08 Ambre：價格同綠島館，4 個「待業主確認」標籤拿掉
+        "skip": ["LBylZQn8ypL1JxV5", "LBFR9w3JW0RMmVNn", "LBq5pDYVpMLBFYtS", "LB9XkXR7PWqZv8qP"],
         "title": "線上預訂｜龍洞館",
         "active": None,
         "homeUrl": LD + "/",

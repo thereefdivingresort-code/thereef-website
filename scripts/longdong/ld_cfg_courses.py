@@ -10,6 +10,8 @@ def page():
                              "legal": "LBR0SVpKRG7RDq9k", "social": ("LBCbWRdqV2zcq1ml", "LINE 尚未開通")})
     W, Y, LB = "#ffffff", "#edc40f", "#bfe3ee"
     ov.update({
+        # 12/08 Ambre：船潛寫法同綠島館（1 趟＝2 支；預訂頁本來就這樣寫）
+        "LByVKHPrSlyJMX2x": {"text": "已有證照，岸潛和船潛都能約。\n岸潛 1 支\n1 對 1 NT$1,950／人\n1 對 2 NT$1,450／人\n1 對 3 NT$1,250／人\n1 對 4（含以上）NT$1,150／人\n\n船潛 1 趟（2 支）\n1 對 1 NT$4,900／人\n1 對 2 NT$3,900／人\n1 對 3 NT$3,500／人\n1 對 4（含以上）NT$3,300／人"},
         # OW＋AOW 卡：字縮 0.9 後網頁在「電｜腦錶」斷行（Canva 在「裝｜備」斷）→ 手動在「裝備」後換行
         "LBB4hrrzvgfwls16": {"text": "10 支潛水、線上學科、所有輕重裝備\n和電腦錶。\n適合想一次考完兩張證照的你。"},
         # 進修課程：Canva「近一步」是錯字 → 「進一步」（綠島館同一處已改）

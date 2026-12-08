@@ -210,19 +210,6 @@
     },
     {
      "kind": "text",
-     "id": "LBylZQn8ypL1JxV5",
-     "x": 704.1,
-     "y": 37.8,
-     "w": 143.9,
-     "fs": 12.6,
-     "fw": 700,
-     "color": "#ff6b5b",
-     "lh": 1.4,
-     "align": "right",
-     "text": "待業主確認"
-    },
-    {
-     "kind": "text",
      "id": "LBBdx8vzbG8wnbJS",
      "x": 184.6,
      "y": 69.8,
@@ -298,19 +285,6 @@
      "lh": 1.4,
      "align": "left",
      "text": "②　Fun Dive（有證照）"
-    },
-    {
-     "kind": "text",
-     "id": "LBFR9w3JW0RMmVNn",
-     "x": 704.1,
-     "y": 249.6,
-     "w": 143.9,
-     "fs": 12.6,
-     "fw": 700,
-     "color": "#ff6b5b",
-     "lh": 1.4,
-     "align": "right",
-     "text": "待業主確認"
     },
     {
      "kind": "text",
@@ -483,19 +457,6 @@
     },
     {
      "kind": "text",
-     "id": "LBq5pDYVpMLBFYtS",
-     "x": 704.1,
-     "y": 725.1,
-     "w": 143.9,
-     "fs": 12.6,
-     "fw": 700,
-     "color": "#ff6b5b",
-     "lh": 1.4,
-     "align": "right",
-     "text": "待業主確認"
-    },
-    {
-     "kind": "text",
      "id": "LBnb2jNz75j6MPX2",
      "x": 184.6,
      "y": 757.1,
@@ -584,19 +545,6 @@
      "lh": 1.4,
      "align": "left",
      "text": "⑤　裝備租借（可複選）"
-    },
-    {
-     "kind": "text",
-     "id": "LB9XkXR7PWqZv8qP",
-     "x": 704.1,
-     "y": 956.9,
-     "w": 143.9,
-     "fs": 12.6,
-     "fw": 700,
-     "color": "#ff6b5b",
-     "lh": 1.4,
-     "align": "right",
-     "text": "待業主確認"
     },
     {
      "kind": "text",
