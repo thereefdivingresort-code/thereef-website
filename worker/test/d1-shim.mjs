@@ -19,19 +19,25 @@ export function makeDb() {
       return { meta: { last_row_id: Number(r.lastInsertRowid), changes: r.changes } };
     },
   });
+  // D1 一次只處理一個 batch（單寫入者）；這裡用佇列模擬，並行下單的測試才跟雲端行為一致
+  let queue = Promise.resolve();
   const db = {
     prepare: stmt,
-    async batch(stmts) {
-      raw.exec("BEGIN");
-      try {
-        const out = [];
-        for (const s of stmts) out.push(await s.run());
-        raw.exec("COMMIT");
-        return out;
-      } catch (e) {
-        raw.exec("ROLLBACK");
-        throw e;
-      }
+    batch(stmts) {
+      const job = queue.then(async () => {
+        raw.exec("BEGIN");
+        try {
+          const out = [];
+          for (const s of stmts) out.push(await s.run());
+          raw.exec("COMMIT");
+          return out;
+        } catch (e) {
+          raw.exec("ROLLBACK");
+          throw e;
+        }
+      });
+      queue = job.catch(() => {});
+      return job;
     },
   };
   return { db, raw };

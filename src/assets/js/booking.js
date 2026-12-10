@@ -390,10 +390,28 @@
     if (to > from) {
       for (let s = from; s < to; s++) { const t = check(s); if (t) { msg(s, t); return; } }
     }
+    // S4：PAYMENT_LIVE 開了才會在「前往付款」時先把訂單送到伺服器（伺服器重算總價、佔名額）；送審版（false）完全不送
+    if (PAYMENT_LIVE && to === 4 && from < 4 && !submitOrder(() => go(to))) return;
     if (location.hash !== "#step-" + to) history.pushState(null, "", to === 1 ? location.pathname + location.search : "#step-" + to);
     show(to);
     window.scrollTo({ top: 0 });
   }
+  // 送單：已經成功送過同一份內容就直接放行；否則送出、成功後再呼叫 again()。回傳 true＝可以直接往下
+  let sentKey = "", sending = false;
+  function submitOrder(again) {
+    const payload = ReefOrder.collect(form, { brand: "GI", date: dateEl.value, lang: EN ? "en" : "zh", lines: (window.__reefOrder || {}).lines });
+    const key = JSON.stringify(payload);
+    if (sentKey === key) return true;
+    if (sending) return false;
+    sending = true; msg(3, t("送出訂單中……", "Sending your order…"));
+    ReefOrder.submit(payload).then((res) => {
+      sending = false; sentKey = key; window.__reefOrderResult = res; msg(3, "");
+      document.querySelectorAll(".js-order-no").forEach((el) => { el.textContent = res.order_no; });
+      again();
+    }, (err) => { sending = false; msg(3, err.message); });
+    return false;
+  }
+  if (PAYMENT_LIVE) ReefOrder.mountHoneypot(form);
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) go(Number(b.dataset.go)); });
   // 瀏覽器的上一頁／下一頁：只能回到已經填好的步驟
   window.addEventListener("popstate", () => {
@@ -416,5 +434,5 @@
     document.getElementById("participants").appendChild(box);
   });
   // 第 4 步「前往付款」：PAYMENT_LIVE = false（送審版）只顯示開通中訊息（寫在頁面上）；PAYUNi 過審後在這裡接伺服器端付款程式（伺服器要用 pricing.js 再算一次總價）
-  if (PAYMENT_LIVE) { /* submitOrder(form) */ }
+  // PAYMENT_LIVE 開了之後：「前往付款」會先呼叫上面的 submitOrder（POST /api/public/orders），成功才進第 4 步；金流（PAYUNi）導轉在 S5 接。
 })();

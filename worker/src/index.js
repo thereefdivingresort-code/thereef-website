@@ -11,6 +11,7 @@ import { createSession, listSessions, saveCapacities, setOpen } from "./routes/s
 import { addMember, listMembers, updateMember } from "./routes/members.js";
 import { ROLE_PERMS } from "./perms.js";
 import { availability, corsHeaders } from "./routes/public.js";
+import { createOrder } from "./routes/public-orders.js";
 
 // [方法, 路徑樣式, 處理函式]；:id 會放進 params。
 const ROUTES = [
@@ -94,6 +95,7 @@ async function handleApi(request, env, url) {
 
 const PUBLIC_ROUTES = {
   "GET /api/public/availability": availability,
+  "POST /api/public/orders": createOrder,
 };
 
 async function handlePublic(request, env, url) {

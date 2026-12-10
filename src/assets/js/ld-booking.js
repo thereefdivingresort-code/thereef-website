@@ -427,7 +427,7 @@
       '<section class="bk-card bk-stepcard" aria-labelledby="ldb-s4b-h"><h2 class="bk-title" id="ldb-s4b-h"><span class="bk-num">4</span>付款完成之後</h2>' +
         '<div class="bk-success"><span class="bk-success-check" aria-hidden="true">✓</span><div>' +
           '<p class="bk-success-h">預訂成功！</p>' +
-          '<p class="bk-muted">館別　' + BRANCH + '<br>訂單編號　' + ORDER_PREFIX + ' 開頭（例：<span class="ldb-orderex">' + ORDER_EX + '</span>），付款完成後會顯示在這裡和確認信上</p>' +
+          '<p class="bk-muted">館別　' + BRANCH + '<br>訂單編號　<span class="js-order-no">' + ORDER_PREFIX + ' 開頭（例：<span class="ldb-orderex">' + ORDER_EX + '</span>），付款完成後會顯示在這裡和確認信上</span></p>' +
           '<p>確認信會寄到你填的 Email，裡面有訂單明細和付款紀錄。<br>出發前，我們會用電話或 LINE 跟你確認集合時間和地點。<br>沒收到確認信？先看垃圾信件匣，或<a href="' + LINE + '" target="_blank" rel="noopener">加 LINE</a> 找我們。</p>' +
         '</div></div>' +
         '<div class="bk-info">' +
@@ -528,6 +528,8 @@
     if (to > step) {
       for (var s = step; s < to; s++) { var t = check(s); if (t) { msg(s, t); if (s === 1 && mq.matches) nBar.scrollIntoView({ block: "nearest" }); return; } }
     }
+    // S4：PAYMENT_LIVE 開了才會在「前往付款」時先把訂單送到伺服器（伺服器重算總價、佔名額）；送審版（false）完全不送
+    if (PAYMENT_LIVE && to === 4 && step < 4 && !submitOrder(function () { go(to); })) return;
     if (location.hash !== "#step-" + to) history.pushState(null, "", to === 1 ? location.pathname + location.search : "#step-" + to);
     show(to);
     window.scrollTo({ top: 0 });
@@ -606,7 +608,22 @@
   }
   // 第 4 步「前往付款」：PAYMENT_LIVE = false（同綠島館送審版）只顯示開通中訊息；PAYUNi 過審後在這裡接伺服器端付款程式
   //   （送出 branch＝龍洞館、orderPrefix＝LD；伺服器再算一次總價、產生 LD 訂單編號）
-  if (PAYMENT_LIVE) { /* submitOrder(flow) */ }
+  var sentKey = "", sending = false;
+  // 送單：已經成功送過同一份內容就直接放行；否則送出、成功後再呼叫 again()。回傳 true＝可以直接往下
+  function submitOrder(again) {
+    var payload = ReefOrder.collect(flow, { brand: "LD", date: S.date, lang: "zh", lines: reefLines() });
+    var key = JSON.stringify(payload);
+    if (sentKey === key) return true;
+    if (sending) return false;
+    sending = true; msg(3, "送出訂單中……");
+    ReefOrder.submit(payload).then(function (res) {
+      sending = false; sentKey = key; window.__reefOrderResult = res; msg(3, "");
+      flow.querySelectorAll(".js-order-no").forEach(function (el) { el.textContent = res.order_no; });
+      again();
+    }, function (err) { sending = false; msg(3, err.message); });
+    return false;
+  }
+  if (PAYMENT_LIVE) ReefOrder.mountHoneypot(flow);
   if (window.ResizeObserver) new ResizeObserver(function () { if (step > 1) layoutFlow(); }).observe(flow);
   function startSteps() { fromHash(); }
 

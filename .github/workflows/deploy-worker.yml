@@ -74,6 +74,29 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: bash scripts/with-clean-env.sh npx wrangler d1 migrations apply thereef-db --remote --config wrangler.generated.jsonc
 
+      - name: 驗證下單用的 SQL 與名額保險絲在雲端 D1 有效（不寫入任何資料）
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          # ① 下單用到的 SQL 函式（printf 取號、changes() 判斷有沒有佔到名額）雲端 D1 都要認得
+          out=$(bash scripts/with-clean-env.sh npx wrangler d1 execute thereef-db --remote --config wrangler.generated.jsonc --json \
+            --command "SELECT changes() AS c, printf('%04d', 7) AS p" 2>&1) || { echo "$out" | tail -20; echo "::error::雲端 D1 不認得下單用的 SQL"; exit 1; }
+          echo "$out" | tail -12
+          echo "$out" | grep -q '0007' || { echo "::error::printf 取號結果不對"; exit 1; }
+          # ② 保險絲：UPDATE 沒動到任何一列時，接著的 INSERT 必須失敗（名額不足時整批回滾靠這個）；成功的話代表保險絲沒用
+          set +e
+          out2=$(bash scripts/with-clean-env.sh npx wrangler d1 execute thereef-db --remote --config wrangler.generated.jsonc --json \
+            --command "UPDATE sessions SET reserved = reserved WHERE id = -1; INSERT INTO reserve_guard (ok) SELECT CASE WHEN changes() = 1 THEN 1 END;" 2>&1)
+          code=$?
+          set -e
+          echo "$out2" | tail -12
+          if [ "$code" = "0" ]; then echo "::error::保險絲沒有擋下（名額不足時不會回滾）"; exit 1; fi
+          echo "$out2" | grep -qi 'NOT NULL constraint failed' || { echo "::error::保險絲失敗的原因不是 NOT NULL（需要查）"; exit 1; }
+          echo "保險絲在雲端 D1 有效（名額不足 → NOT NULL 失敗 → 整批回滾）"
+          bash scripts/with-clean-env.sh npx wrangler d1 execute thereef-db --remote --config wrangler.generated.jsonc --json \
+            --command "SELECT COUNT(*) AS n FROM reserve_guard" | tail -8
+
       - name: 部署 Worker
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -111,6 +134,9 @@ jobs:
               head -1 av.head | grep -q ' 200' || { echo "::error::公開名額查詢不是 200"; exit 1; }
               grep -qi '^access-control-allow-origin: https://divegreenisland.com' av.head || { echo "::error::公開名額查詢沒有正確的 CORS 標頭"; exit 1; }
               echo "不在名單的網站（不應有 CORS 標頭）：$(curl -sS -D - -o /dev/null -H 'Origin: https://evil.example' "$base/api/public/availability?brand=GI" | grep -ci '^access-control-allow-origin')"
+              code=$(curl -sS -o order.json -w '%{http_code}' -X POST -H 'Origin: https://divegreenisland.com' -H 'Content-Type: application/json' -d '{}' "$base/api/public/orders")
+              echo "公開下單（ORDERS_OPEN=false 時應為 503 orders_closed；開了之後空資料應為 400）：HTTP $code $(head -c 120 order.json)"
+              case "$code" in 503|400) ;; *) echo "::error::公開下單端點回應不是預期的 503／400"; exit 1;; esac
               exit 0
             fi
             sleep 6

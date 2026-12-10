@@ -1013,6 +1013,7 @@
  "scripts": [
   "/assets/js/pricing.js",
   "/assets/js/availability.js",
+  "/assets/js/order-client.js",
   "/assets/js/ld-booking.js"
  ]
 }

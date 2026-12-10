@@ -21,7 +21,9 @@
     "GOOGLE_CLIENT_ID": "",
     "BOOTSTRAP_OWNER_EMAIL": "",
     // 公開端點（名額查詢、下單）允許的網站來源，用逗號分隔；不在名單內的網站讀不到
-    "ALLOWED_ORIGINS": "https://thereefdivingresort-code.github.io,https://divegreenisland.com"
+    "ALLOWED_ORIGINS": "https://thereefdivingresort-code.github.io,https://divegreenisland.com",
+    // 公開下單（POST /api/public/orders）開關。上線前清單：Ambre 說可以了才改成 "true"（同時網站 PAYMENT_LIVE 才會切換）。
+    "ORDERS_OPEN": "false"
   },
   "d1_databases": [
     {

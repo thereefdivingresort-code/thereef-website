@@ -70,5 +70,18 @@ ok("角色表有預設 4 筆（擁有者／館長／櫃台／檢視者）", role
 const noMembers = db.prepare("SELECT COUNT(*) AS n FROM admin_members WHERE email <> 'a@example.com'").get().n;
 ok("沒有預放任何真實成員", noMembers === 0);
 
+// 0003：公開下單用的欄位與保險絲
+passes("orders.details 可寫入 JSON 文字", () => db.prepare("UPDATE orders SET details = '{\"a\":1}' WHERE id = 1").run());
+passes("rate_limits 可累計", () => db.prepare("INSERT INTO rate_limits (key, bucket, hits) VALUES ('ip:x', 1, 1) ON CONFLICT(key) DO UPDATE SET hits = hits + 1").run());
+passes("保險絲：UPDATE 動到 1 列 → 通過", () => {
+  db.prepare("UPDATE sessions SET reserved = reserved WHERE id = 1").run();
+  db.prepare("INSERT INTO reserve_guard (ok) SELECT CASE WHEN changes() = 1 THEN 1 END").run();
+});
+throws("保險絲：UPDATE 沒動到任何一列 → 整句失敗（名額不足時整批回滾）", () => {
+  db.prepare("UPDATE sessions SET reserved = reserved WHERE id = -1").run();
+  db.prepare("INSERT INTO reserve_guard (ok) SELECT CASE WHEN changes() = 1 THEN 1 END").run();
+});
+db.exec("DELETE FROM reserve_guard");
+
 if (failed) { console.error("\nschema 檢查失敗：" + failed + " 項"); process.exit(1); }
 console.log("\nschema 檢查全部通過");
