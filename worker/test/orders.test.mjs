@@ -59,7 +59,8 @@ test("成功下單：伺服器重算總價、編號 GI＋日期＋流水號、�
   assert.equal(r.data.total, 5000 + 8700 + 17600 + 4800);
   assert.equal(r.data.order_no, `GI${DAY}-0001`);
   assert.equal(r.data.pax, 3, "pax＝各項目人數的最大值：體驗潛水 2、Fun Dive 2、套裝（1 組雙人＋1 單人）3");
-  assert.doesNotMatch(r.text, /test@example\.com|王小明|0912/);
+  // pay_token 是隨機十六進位字串，可能剛好含「0912」，所以先拿掉再檢查有沒有洩漏個資
+  assert.doesNotMatch(JSON.stringify({ ...r.data, pay_token: undefined }), /test@example\.com|王小明|0912/);
   const o = raw.prepare("SELECT * FROM orders").get();
   assert.equal(o.total_amount, 36100);
   assert.equal(o.status, "pending");
