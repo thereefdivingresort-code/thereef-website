@@ -103,6 +103,14 @@ jobs:
               echo "後台設定狀態："; curl -sS "https://thereef-api.thereef-divingresort.workers.dev/api/config"; echo
               echo "後台首頁 HTTP：$(curl -sS -o /dev/null -w '%{http_code}' https://thereef-api.thereef-divingresort.workers.dev/)"
               echo "未登入打 /api/orders（應為 401）：$(curl -sS -o /dev/null -w '%{http_code}' https://thereef-api.thereef-divingresort.workers.dev/api/orders)"
+              base="https://thereef-api.thereef-divingresort.workers.dev"
+              echo "公開名額查詢（應為 200 且有 CORS 標頭）："
+              curl -sS -D av.head -o av.json -H "Origin: https://divegreenisland.com" "$base/api/public/availability?brand=GI" || true
+              head -1 av.head; grep -i '^access-control-allow-origin' av.head || echo "（沒有 access-control-allow-origin）"
+              head -c 300 av.json; echo
+              head -1 av.head | grep -q ' 200' || { echo "::error::公開名額查詢不是 200"; exit 1; }
+              grep -qi '^access-control-allow-origin: https://divegreenisland.com' av.head || { echo "::error::公開名額查詢沒有正確的 CORS 標頭"; exit 1; }
+              echo "不在名單的網站（不應有 CORS 標頭）：$(curl -sS -D - -o /dev/null -H 'Origin: https://evil.example' "$base/api/public/availability?brand=GI" | grep -ci '^access-control-allow-origin')"
               exit 0
             fi
             sleep 6
