@@ -4,6 +4,8 @@ const { HtmlBasePlugin } = require("@11ty/eleventy");
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPlugin(HtmlBasePlugin);
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
+  // 分頁小圖：瀏覽器與 Google 會直接找網站根目錄的 /favicon.ico
+  eleventyConfig.addPassthroughCopy({ "src/assets/img/favicon/favicon.ico": "favicon.ico" });
 
   // rich：把多行文字轉成段落；「・」開頭的行變成條列
   eleventyConfig.addFilter("rich", function (text) {
