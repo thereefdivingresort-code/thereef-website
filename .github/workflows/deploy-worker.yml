@@ -134,10 +134,19 @@ jobs:
               head -1 av.head | grep -q ' 200' || { echo "::error::公開名額查詢不是 200"; exit 1; }
               grep -qi '^access-control-allow-origin: https://divegreenisland.com' av.head || { echo "::error::公開名額查詢沒有正確的 CORS 標頭"; exit 1; }
               echo "不在名單的網站（不應有 CORS 標頭）：$(curl -sS -D - -o /dev/null -H 'Origin: https://evil.example' "$base/api/public/availability?brand=GI" | grep -ci '^access-control-allow-origin')"
-              code=$(curl -sS -o order.json -w '%{http_code}' -X POST -H 'Origin: https://divegreenisland.com' -H 'Content-Type: application/json' -d '{}' "$base/api/public/orders")
+              # 新版本剛部署完可能要幾秒才全部生效，所以這兩個端點最多重試 6 次
+              probe() { # 參數：輸出檔 網址 curl 其餘參數…
+                out="$1"; target="$2"; shift 2
+                for t in 1 2 3 4 5 6; do
+                  code=$(curl -sS -o "$out" -w '%{http_code}' -X POST "$@" "$target" || echo 000)
+                  case "$code" in 503|400) break;; esac
+                  sleep 5
+                done
+              }
+              probe order.json "$base/api/public/orders" -H 'Origin: https://divegreenisland.com' -H 'Content-Type: application/json' -d '{}'
               echo "公開下單（ORDERS_OPEN=false 時應為 503 orders_closed；開了之後空資料應為 400）：HTTP $code $(head -c 120 order.json)"
               case "$code" in 503|400) ;; *) echo "::error::公開下單端點回應不是預期的 503／400"; exit 1;; esac
-              code=$(curl -sS -o notify.json -w '%{http_code}' -X POST -H 'Content-Type: application/x-www-form-urlencoded' -d 'EncryptInfo=00&HashInfo=00' "$base/api/payuni/notify")
+              probe notify.json "$base/api/payuni/notify" -H 'Content-Type: application/x-www-form-urlencoded' -d 'EncryptInfo=00&HashInfo=00'
               echo "PAYUNi 付款通知端點（沒設定金鑰時應為 503；設定後亂送應為 400）：HTTP $code $(head -c 120 notify.json)"
               case "$code" in 503|400) ;; *) echo "::error::付款通知端點回應不是預期的 503／400"; exit 1;; esac
               exit 0
