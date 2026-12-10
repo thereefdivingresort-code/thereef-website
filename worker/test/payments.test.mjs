@@ -104,7 +104,8 @@ test("下單後建立付款單：要出示付款憑證；回傳的欄位簽章�
   assert.equal(f.HashInfo, await hashInfo(f.EncryptInfo, KEY, IV));
   const inner = await decryptInfo(f.EncryptInfo, KEY, IV);
   assert.equal(inner.MerTradeNo, o.order_no.replace("-", ""));
-  assert.equal(inner.TradeAmt, "5000");
+  assert.equal(inner.TradeAmt, String(o.total)); // 金額＝伺服器算出的訂單總價（價目表改了也成立）
+  assert.ok(o.total > 0);
   assert.equal(inner.UsrMail, "test@example.com");
   assert.equal(inner.NotifyURL, API + "/api/payuni/notify");
   assert.doesNotMatch(r.text, new RegExp(KEY));

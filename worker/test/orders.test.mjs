@@ -1,6 +1,8 @@
 // S4：公開下單 POST /api/public/orders 的測試（用 node:sqlite 模擬 D1，價格用跟網站同一份 pricing.js＋prices.json）
 import test from "node:test";
 import assert from "node:assert/strict";
+import prices from "../../src/_data/prices.json" with { type: "json" };
+import Pricing from "../../src/assets/js/pricing.js";
 import worker from "../src/index.js";
 import { makeDb } from "./d1-shim.mjs";
 import { taipei } from "../src/http.js";
@@ -55,14 +57,17 @@ test("成功下單：伺服器重算總價、編號 GI＋日期＋流水號、�
   // 前端亂報金額也沒用：總價只看 lines
   const r = await post(body({ lines, total: 1, amount: 1, total_amount: 1 }));
   assert.equal(r.status, 201, r.text);
-  // 5,000 ＋ 1,450×2×3（8,700）＋ 2×5,700＋6,200（17,600）＋ 2,400×2（4,800）
-  assert.equal(r.data.total, 5000 + 8700 + 17600 + 4800);
+  // 預期金額用目前的價目表（prices.json）＋計價程式算，這樣後台改價、網站同步新價格之後這個測試不會壞；
+  // 計價程式本身對不對，由根目錄 npm test 的 32 題驗算表把關。
+  const px = Pricing.index(prices);
+  const want = lines.map((l) => Pricing.calc(px[l.id], l.a, l.b));
+  assert.equal(r.data.total, want.reduce((a, b) => a + b, 0));
   assert.equal(r.data.order_no, `GI${DAY}-0001`);
   assert.equal(r.data.pax, 3, "pax＝各項目人數的最大值：體驗潛水 2、Fun Dive 2、套裝（1 組雙人＋1 單人）3");
   // pay_token 是隨機十六進位字串，可能剛好含「0912」，所以先拿掉再檢查有沒有洩漏個資
   assert.doesNotMatch(JSON.stringify({ ...r.data, pay_token: undefined }), /test@example\.com|王小明|0912/);
   const o = raw.prepare("SELECT * FROM orders").get();
-  assert.equal(o.total_amount, 36100);
+  assert.equal(o.total_amount, r.data.total);
   assert.equal(o.status, "pending");
   assert.equal(o.contact_email, "test@example.com", "email 一律小寫");
   assert.equal(o.payment_method, "transfer");
@@ -71,14 +76,14 @@ test("成功下單：伺服器重算總價、編號 GI＋日期＋流水號、�
   const items = raw.prepare("SELECT item_code, quantity, unit_price, line_total, participants FROM order_items ORDER BY id").all();
   assert.equal(items.length, 4);
   assert.equal(items.reduce((s, i) => s + i.line_total, 0), o.total_amount);
-  assert.deepEqual({ ...items[1] }, { item_code: "fun-shore", quantity: 6, unit_price: 1450, line_total: 8700, participants: 2 });
+  assert.deepEqual({ ...items[1] }, { item_code: "fun-shore", quantity: 6, unit_price: px["fun-shore"].tiers[1], line_total: want[1], participants: 2 });
   const ev = raw.prepare("SELECT kind, actor FROM order_events ORDER BY id").all();
   assert.deepEqual(ev.map((e) => ({ ...e })), [{ kind: "created", actor: "system" }, { kind: "email", actor: "system" }], "沒設定寄信服務：新訂單通知只記錄在紀錄裡");
   // 第二筆同館同日 → 0002；龍洞館另外從 0001
   assert.equal((await post(body())).data.order_no, `GI${DAY}-0002`);
   const ld = await post(body({ brand: "LD", lines: [{ id: "dsd", a: 0, b: 1 }] }));
   assert.equal(ld.data.order_no, `LD${DAY}-0001`);
-  assert.equal(ld.data.total, 2500);
+  assert.equal(ld.data.total, px.dsd.price);
 });
 
 test("pax：取各項目人數的最大值（至少 1）", async () => {

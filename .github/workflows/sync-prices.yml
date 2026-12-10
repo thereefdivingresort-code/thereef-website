@@ -1,0 +1,49 @@
+name: 同步後台價格到網站
+# 後台「價格與課程」按「發布」後，Worker 只是記下新版本；這個流程每隔一陣子去取最新發布版，
+# 套進 src/_data/prices.json（價格驗算表一併更新）→ npm test 驗算 → commit 到 main → 重新發布網站與後台 Worker。
+# 全程用 GitHub 內建的 GITHUB_TOKEN，不需要額外金鑰。沒有新發布時只會看一眼就結束。
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: sync-prices
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 取得後台最新發布的價格
+        run: |
+          BASE=$(node -p "require('./src/_data/site.json').api.base")
+          curl -fsS --retry 3 --retry-delay 5 "$BASE/api/public/prices-published" -o "$RUNNER_TEMP/published.json"
+      - name: 套進 prices.json
+        id: sync
+        run: node scripts/sync-prices.js "$RUNNER_TEMP/published.json" "$RUNNER_TEMP/commit-msg.txt"
+      - name: 價格自動驗算
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          npm ci
+          npm test
+      - name: 提交並重新發布
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/_data/prices.json src/_data/price-tests.json
+          git commit -F "$RUNNER_TEMP/commit-msg.txt"
+          git push origin HEAD:main
+          # 用 GITHUB_TOKEN 推的 commit 不會自動觸發其他流程，所以手動叫醒（先網站、再後台 Worker）
+          gh workflow run deploy.yml --ref main
+          gh workflow run deploy-worker.yml --ref main

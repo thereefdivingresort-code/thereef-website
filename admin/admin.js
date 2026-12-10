@@ -8,7 +8,7 @@
   const HALL = { GI: "綠島館", LD: "龍洞館" };
   const METHOD = { transfer: "匯款", paypal: "PayPal", payuni: "PAYUNi" };
   const PERM = {
-    view_orders: "看訂單", manage_orders: "確認收款、改期、退款", edit_prices: "改價格與課程（目前價格唯讀）",
+    view_orders: "看訂單", manage_orders: "確認收款、改期、退款", edit_prices: "改價格與課程",
     edit_slots: "設定名額／梯次", view_reports: "看營收與來源、匯出 CSV", manage_members: "管理成員與權限",
   };
   const NAV = [["dash", "總覽"], ["orders", "訂單列表"], ["slots", "名額／梯次"], ["prices", "價格與課程"], ["perm", "權限設定"]];
@@ -21,6 +21,8 @@
   let armed = false;   // 名額頁：已按過一次「儲存」，等第二次確認
   let sessionsCache = [];
   let pricesCache = null;
+  // 價格頁：編輯模式的暫存（vals：項目 id → 改到一半的值；armed：已按過一次「儲存草稿」；pubArmed：已按過一次「發布」）
+  let pe = { editing: false, vals: {}, armed: false, pubArmed: false, report: null };
 
   const can = (p) => !!me && me.perms.includes(p);
   const tag = (s) => `<span class="tag s-${esc(s)}">${esc(STATUS[s] || s)}</span>`;
@@ -232,15 +234,82 @@
     if (conf) conf.remove();
   }
 
-  // ---------- 價格與課程（唯讀） ----------
+  // ---------- 價格與課程（可改：編輯 → 儲存草稿 → 試算檢查 → 發布；每一步都要再確認） ----------
+  const PF_LABEL = { price: "單價", single: "單人", pair: "雙人每人" };
+  const TIER_LABEL = ["1 人", "2 人", "3 人", "4 人以上"];
+  const valsOf = (i) => (i.method === "tier" ? { tiers: i.tiers.slice() } : i.method === "pair" ? { price: i.price, single: i.single } : { price: i.price });
+  const sameJ = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const peVals = (i) => pe.vals[i.id] || valsOf(i);
+  const labelOf = (i, f, k) => (f === "tiers" ? TIER_LABEL[k] : i.method === "pair" ? (f === "price" ? PF_LABEL.pair : PF_LABEL.single) : PF_LABEL.price);
+  const allItems = (p) => p.groups.flatMap((g) => g.items);
+  const intOk = (n) => Number.isInteger(n) && n >= 1 && n <= 500000;
+  function peChanges(p) {
+    const out = [];
+    for (const i of allItems(p)) {
+      const v = pe.vals[i.id]; if (!v) continue;
+      const o = valsOf(i);
+      if (sameJ(v, o)) continue;
+      if (i.method === "tier") v.tiers.forEach((n, k) => { if (n !== o.tiers[k]) out.push({ id: i.id, name: i.name, label: labelOf(i, "tiers", k), old: o.tiers[k], new: n }); });
+      else for (const f of Object.keys(v)) if (v[f] !== o[f]) out.push({ id: i.id, name: i.name, label: labelOf(i, f), old: o[f], new: v[f] });
+    }
+    return out;
+  }
+  const peBad = (p) => allItems(p).some((i) => { const v = pe.vals[i.id]; if (!v) return false; return (v.tiers || Object.values(v)).some((n) => !intOk(n)); });
+  const chgList = (cs) => cs.map((c) => `<li>${esc(c.name)}（${esc(c.label)}）：${fmt(c.old)} → <b>${fmt(c.new)}</b></li>`).join("");
+  const peResetAll = () => { pe = { editing: false, vals: {}, armed: false, pubArmed: false, report: null }; };
+
   async function vPrices() {
     setTitle("價格與課程");
+    pricesCache = null;
     const p = await getPrices();
-    const priceText = (i) => i.tierNote || (i.method === "pair" ? `雙人每人 ${fmt(i.price)}／單人 ${fmt(i.single)}` : fmt(i.price));
-    view(`<div class="card"><div class="mh" style="margin-bottom:10px"><b>價目（兩館目前同價）</b><span class="mini">同步時間 ${esc(p.syncedAt || "—")}</span></div>
+    const canEdit = can("edit_prices") && p.editable;
+    const d = p.draft;
+    const cell = (i) => {
+      if (!pe.editing) return esc(i.tierNote || (i.method === "pair" ? `雙人每人 ${fmt(i.price)}／單人 ${fmt(i.single)}` : fmt(i.price)));
+      const v = peVals(i), o = valsOf(i);
+      const inp = (f, k, val, ov, lab) => `<label class="pv">${esc(lab)}<input class="q num" type="number" inputmode="numeric" min="1" max="500000" step="1" value="${Number.isFinite(val) ? val : ""}" data-pv="${esc(i.id)}" data-pf="${f}" data-pk="${k}" aria-label="${esc(i.name)} ${esc(lab)}"${val !== ov ? ' style="border-color:var(--acc)"' : ""}></label>`;
+      if (i.method === "tier") return `<div class="row">${v.tiers.map((n, k) => inp("tiers", k, n, o.tiers[k], TIER_LABEL[k])).join("")}<span class="mini">每人</span></div>`;
+      if (i.method === "pair") return `<div class="row">${inp("price", 0, v.price, o.price, "雙人每人")}${inp("single", 0, v.single, o.single, "單人")}</div>`;
+      return `<div class="row">${inp("price", 0, v.price, o.price, "單價")}</div>`;
+    };
+    const rep = pe.report;
+    const status = p.published
+      ? `最近發布：第 ${p.published.id} 版（${esc(dt(p.published.at))}，${esc(p.published.by)}）｜網站${p.published.synced ? "已同步" : "同步中（通常 15–30 分鐘）"}`
+      : "還沒有在後台發布過價格；目前是網站原本的價目表";
+    const changes = pe.editing ? peChanges(p) : [];
+    view(`<div class="card"><div class="mh" style="margin-bottom:10px"><b>價目（兩館目前同價）</b>
+        ${canEdit && !pe.editing ? '<button class="btn" type="button" data-action="peedit">編輯價格</button>' : ""}</div>
+      <p class="mini" style="margin:0 0 8px">${status}</p>
+      ${canEdit && !pe.editing && !d ? '<p class="mini" style="margin:0 0 8px">要改價格：按「編輯價格」→「儲存草稿」→「試算檢查」→「發布」。每一步都要再確認一次，沒發布前網站不會變。</p>' : ""}
+      ${d && !pe.editing ? `<div class="msg" style="margin:10px 0"><b>有一份草稿還沒發布</b>（${esc(d.updatedBy)}，${esc(dt(d.updatedAt))}）<ul style="margin:6px 0 8px;padding-left:20px">${chgList(d.changes)}</ul>
+        <div class="row">${canEdit ? `<button class="btn ghost sm" type="button" data-action="peedit">繼續編輯</button>
+          <button class="btn sm" type="button" data-action="pecheck">試算檢查</button>
+          <button class="btn sm" type="button" data-action="pepublish" ${d.checked ? "" : "disabled"}>${pe.pubArmed ? "確認發布到網站" : "發布到網站"}</button>
+          <button class="btn danger sm" type="button" data-action="pediscard">放棄草稿</button>` : ""}</div>
+        <p class="mini" style="margin:8px 0 0">${d.checked ? "已通過試算檢查，可以發布。" : "要先按「試算檢查」通過才能發布（草稿一改，檢查就要重做）。"}</p>
+        ${pe.pubArmed && d.checked ? `<p class="msg" style="margin:8px 0 0">確認要發布嗎？發布後預訂頁與下單金額約 15–30 分鐘內換成新價格。再按一次「確認發布到網站」才會生效。
+          <label style="display:block;margin-top:6px">備註（可不填）<input id="pubnote" maxlength="200" style="width:100%"></label></p>` : ""}</div>` : ""}
+      ${rep ? `<div class="msg${rep.ok ? "" : " err"}" style="margin:10px 0"><b>${rep.ok ? "試算檢查通過" : "試算檢查沒過，不能發布"}</b>
+        ${rep.errors.length ? `<ul style="margin:6px 0;padding-left:20px">${rep.errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>` : ""}
+        ${rep.warnings.length ? `<p style="margin:6px 0 0"><b>請特別確認：</b></p><ul style="margin:4px 0;padding-left:20px">${rep.warnings.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>` : ""}
+        ${rep.affected.length ? `<details style="margin-top:6px"><summary>受影響的驗算情境（${rep.affected.length} 題，改價前 → 改價後）</summary><ul style="margin:6px 0;padding-left:20px">${rep.affected.map((a) => `<li>${esc(a.name)}：${fmt(a.old)} → <b>${fmt(a.now)}</b></li>`).join("")}</ul></details>` : ""}</div>` : ""}
       <div class="scroll"><table class="stack"><thead><tr><th>項目</th><th>計價單位</th><th>價格</th></tr></thead><tbody>
-      ${p.groups.map((g) => `<tr class="grp"><td colspan="3">${esc(g.name)}</td></tr>` + g.items.map((i) => `<tr><td data-l="項目">${esc(i.name)}</td><td data-l="計價單位" class="mini">${esc(i.unit || "")}</td><td data-l="價格" class="num">${esc(priceText(i))}</td></tr>`).join("")).join("")}</tbody></table></div>
-      <p class="msg" style="margin:12px 0 0">目前這頁是唯讀。價格仍由 Google Sheet 主檔 → 網站 prices.json →「npm test」驗算後上線；後台直接改價格要另外決定（需要讓後台有權限寫入網站檔案）。</p></div>`);
+      ${p.groups.map((g) => `<tr class="grp"><td colspan="3">${esc(g.name)}</td></tr>` + g.items.map((i) => `<tr><td data-l="項目">${esc(i.name)}</td><td data-l="計價單位" class="mini">${esc(i.unit || "")}</td><td data-l="價格" class="num">${cell(i)}</td></tr>`).join("")).join("")}</tbody></table></div>
+      ${pe.editing ? `<div class="pebar"><div class="row"><span class="mini" id="peNote">${changes.length ? `有 ${changes.length} 處修改，尚未儲存` : "還沒有修改"}</span>
+        <button class="btn" type="button" data-action="pesave" ${changes.length && !peBad(p) ? "" : "disabled"}>${pe.armed ? "確認儲存草稿" : "儲存草稿"}</button>
+        <button class="btn ghost" type="button" data-action="pecancel">取消編輯</button></div>
+        <div id="peConfirm">${pe.armed && changes.length ? `<div class="msg" style="margin:10px 0 0">確認要儲存這些修改？<ul style="margin:6px 0;padding-left:20px">${chgList(changes)}</ul>再按一次「確認儲存草稿」。儲存只是存成草稿，網站的價格還不會變。</div>` : ""}</div></div>
+        <p class="mini" style="margin:12px 0 0">只能改數字；項目名稱、新增或刪除項目請找 Claude。頁面文字裡手寫的價格（例如說明段落）不會跟著變。</p>` : ""}</div>`);
+  }
+
+  function peRefreshLocal() {
+    const p = pricesCache; if (!p) return;
+    const changes = peChanges(p);
+    const note = document.getElementById("peNote");
+    if (note) note.textContent = peBad(p) ? "有格子是空的或不合理（要 1–500,000 的整數），不能儲存" : changes.length ? `有 ${changes.length} 處修改，尚未儲存` : "還沒有修改";
+    const sv = document.querySelector('[data-action="pesave"]');
+    if (sv) { sv.disabled = !changes.length || peBad(p); sv.textContent = "儲存草稿"; }
+    const c = document.getElementById("peConfirm"); if (c) c.innerHTML = "";
   }
 
   // ---------- 權限設定 ----------
@@ -272,8 +341,13 @@
   // ---------- 路由 ----------
   async function route() {
     if (!me) return;
-    shell();
     const parts = (location.hash.replace(/^#\/?/, "") || "dash").split("/");
+    if (pe.editing && parts[0] !== "prices") {
+      const dirty = pricesCache ? peChanges(pricesCache).length > 0 : false;
+      if (dirty && !confirm("價格還有沒儲存的修改，確定要離開這一頁？修改會丟掉。")) { location.hash = "#/prices"; return; }
+      peResetAll();
+    }
+    shell();
     try {
       if (parts[0] === "order" && parts[1]) await vOrder(parts[1]);
       else if (parts[0] === "orders") await vOrders();
@@ -306,6 +380,46 @@
       await api("PUT", "/api/sessions/capacity", { changes, confirm: true });
       draft = {}; armed = false; await vSlots(); flash(`已儲存 ${changes.length} 個梯次的額度`);
     }
+    else if (a === "peedit") {
+      const p = await getPrices();
+      pe.editing = true; pe.armed = false; pe.pubArmed = false; pe.report = null;
+      pe.vals = {};
+      if (p.draft) for (const [id, v] of Object.entries(p.draft.items)) pe.vals[id] = JSON.parse(JSON.stringify(v));
+      await vPrices();
+    }
+    else if (a === "pecancel") {
+      const p = await getPrices();
+      if (peChanges(p).length && !confirm("還有沒儲存的修改，確定要放棄？")) return;
+      peResetAll(); await vPrices();
+    }
+    else if (a === "pesave") {
+      const p = await getPrices();
+      const cs = peChanges(p);
+      if (!cs.length || peBad(p)) return;
+      if (!pe.armed) { pe.armed = true; await vPrices(); return; }
+      // 草稿＝目前草稿合併這次編輯後「跟目前價格不同」的項目
+      const items = {};
+      for (const i of allItems(p)) { const v = pe.vals[i.id]; if (v && !sameJ(v, valsOf(i))) items[i.id] = v; }
+      const base = p.draft ? p.draft.items : {};
+      for (const [id, v] of Object.entries(base)) if (!(id in pe.vals)) items[id] = v;
+      await api("PUT", "/api/prices/draft", { items, confirm: true });
+      peResetAll(); await vPrices(); flash("已儲存成草稿。網站價格還沒變；下一步請按「試算檢查」。");
+    }
+    else if (a === "pecheck") {
+      flash("");
+      pe.report = await api("POST", "/api/prices/check"); pe.pubArmed = false;
+      await vPrices(); flash(pe.report.ok ? "試算檢查通過，可以發布了。" : "試算檢查沒過，請看下方原因。", !pe.report.ok);
+    }
+    else if (a === "pepublish") {
+      if (!pe.pubArmed) { pe.pubArmed = true; await vPrices(); return; }
+      const noteEl = document.getElementById("pubnote");
+      await api("POST", "/api/prices/publish", { confirm: true, note: noteEl ? noteEl.value : "" });
+      peResetAll(); await vPrices(); flash("已發布。網站與預訂頁會在約 15–30 分鐘內換成新價格。");
+    }
+    else if (a === "pediscard") {
+      if (!confirm("確定要放棄這份草稿？修改的內容會全部丟掉。")) return;
+      await api("DELETE", "/api/prices/draft"); peResetAll(); await vPrices(); flash("已放棄草稿");
+    }
     else if (a === "active") {
       if (!confirm(b.dataset.to === "1" ? "確定要啟用這位成員？" : "確定要停用這位成員？停用後立刻不能登入。")) return;
       await api("PATCH", "/api/members/" + b.dataset.id, { is_active: b.dataset.to === "1" }); await vPerm(); flash("已更新");
@@ -313,7 +427,21 @@
   }));
   app.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("tr.click")) { e.preventDefault(); location.hash = "#/order/" + e.target.dataset.open; } });
   app.addEventListener("input", (e) => {
-    const q = e.target.dataset && e.target.dataset.q;
+    const t = e.target;
+    if (t.dataset && t.dataset.pv !== undefined) {
+      const id = t.dataset.pv, f = t.dataset.pf, k = Number(t.dataset.pk) || 0;
+      const it = (pricesCache ? allItems(pricesCache) : []).find((x) => x.id === id);
+      if (!it) return;
+      const v = pe.vals[id] ? pe.vals[id] : JSON.parse(JSON.stringify(valsOf(it)));
+      const n = t.value === "" ? NaN : Number(t.value);
+      if (f === "tiers") v.tiers[k] = n; else v[f] = n;
+      pe.vals[id] = v; pe.armed = false;
+      const o = valsOf(it);
+      t.style.borderColor = (f === "tiers" ? n !== o.tiers[k] : n !== o[f]) ? "var(--acc)" : "";
+      peRefreshLocal();
+      return;
+    }
+    const q = t.dataset && t.dataset.q;
     if (q === undefined) return;
     const s = sessionsCache.find((x) => String(x.id) === q);
     const v = parseInt(e.target.value, 10);
@@ -356,6 +484,7 @@
     await vOrder(id); flash("已更新訂單狀態");
   }));
   window.addEventListener("hashchange", route);
+  window.addEventListener("beforeunload", (e) => { if (pe.editing && pricesCache && peChanges(pricesCache).length) { e.preventDefault(); e.returnValue = ""; } });
 
   async function boot() {
     if (!location.hash) history.replaceState(null, "", "#/dash");

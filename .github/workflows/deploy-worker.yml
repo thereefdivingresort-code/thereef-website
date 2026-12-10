@@ -17,6 +17,8 @@ on:
       - "admin/**"
       - "src/_data/prices.json"
       - "src/assets/js/pricing.js"
+      - "src/assets/js/pricing-edit.js"
+      - "src/_data/price-tests.json"
       - ".github/workflows/deploy-worker.yml"
   workflow_dispatch:
 permissions:

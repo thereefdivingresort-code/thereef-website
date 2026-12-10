@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import prices from "../../src/_data/prices.json" with { type: "json" };
+import Pricing from "../../src/assets/js/pricing.js";
 import worker from "../src/index.js";
 import { resetJwksCache, b64urlEncode } from "../src/auth.js";
 import { makeDb } from "./d1-shim.mjs";
@@ -266,12 +268,103 @@ test("總覽 KPI：館別篩選、金額只給有報表權限的人", async () =
   assert.equal(c.monthCount, 2);
 });
 
-test("價格：唯讀清單", async () => {
+test("價格：清單（可看不可改的人看得到、改不了）", async () => {
   const { call, login } = setup();
   const o = await login("owner@example.com");
+  await call("POST", "/api/members", { body: { email: "ctr@example.com", role: "counter" }, cookie: o.cookie });
   const p = await call("GET", "/api/prices", { cookie: o.cookie });
   assert.equal(p.status, 200);
   assert.ok(p.data.groups.length > 3);
+  assert.equal(p.data.editable, true);
+  assert.equal(p.data.draft, null);
+  const c = await login("ctr@example.com");
+  const pc = await call("GET", "/api/prices", { cookie: c.cookie });
+  assert.equal(pc.status, 200);
+  assert.equal(pc.data.editable, false);
+  assert.equal((await call("PUT", "/api/prices/draft", { body: { items: { dsd: { price: 2600 } }, confirm: true }, cookie: c.cookie })).status, 403);
+  assert.equal((await call("POST", "/api/prices/publish", { body: { confirm: true }, cookie: c.cookie })).status, 403);
+});
+
+test("價格編輯：草稿 → 試算檢查 → 發布；沒檢查或改過就不能發布；公開端點給網站同步用", async () => {
+  const { call, login, raw } = setup();
+  const o = await login("owner@example.com");
+  const c = o.cookie;
+  const dsd = (g) => g.groups.flatMap((x) => x.items).find((i) => i.id === "dsd");
+  const before = dsd((await call("GET", "/api/prices", { cookie: c })).data);
+  // 用目前價目表的數字加減，這樣之後價格真的調過、網站同步新價格，這個測試也不會壞
+  const B = Pricing.index(prices);
+  const dsd0 = B.dsd.price, fs0 = B["fun-shore"].tiers.slice(), ow0 = B.ow.price;
+  assert.equal(before.price, dsd0);
+  assert.deepEqual((await call("GET", "/api/public/prices-published")).data, { version: null });
+
+  // 儲存草稿：沒帶 confirm 不行；錯誤的價格整份擋下
+  assert.equal((await call("PUT", "/api/prices/draft", { body: { items: { dsd: { price: dsd0 + 100 } } }, cookie: c })).status, 400);
+  assert.equal((await call("PUT", "/api/prices/draft", { body: { items: { dsd: { price: dsd0 + 0.5 } }, confirm: true }, cookie: c })).status, 400);
+  assert.equal((await call("PUT", "/api/prices/draft", { body: { items: { dsd: { price: 0 } }, confirm: true }, cookie: c })).status, 400);
+  assert.equal((await call("PUT", "/api/prices/draft", { body: { items: { nope: { price: 100 } }, confirm: true }, cookie: c })).status, 400);
+  assert.equal((await call("PUT", "/api/prices/draft", { body: { items: { "fun-shore": { tiers: [fs0[1] - 1, ...fs0.slice(1)] } }, confirm: true }, cookie: c })).status, 400);
+  assert.equal((await call("GET", "/api/prices", { cookie: c })).data.draft, null);
+
+  // 沒有草稿時不能檢查、不能發布
+  assert.equal((await call("POST", "/api/prices/check", { cookie: c })).status, 404);
+  assert.equal((await call("POST", "/api/prices/publish", { body: { confirm: true }, cookie: c })).status, 404);
+
+  const save = await call("PUT", "/api/prices/draft", { body: { items: { dsd: { price: dsd0 + 100 }, "fun-shore": { tiers: [fs0[0] + 50, ...fs0.slice(1)] }, ow: { price: ow0 } }, confirm: true }, cookie: c });
+  assert.equal(save.status, 200);
+  assert.equal(save.data.count, 2, "沒改的 ow 不算");
+  let g = (await call("GET", "/api/prices", { cookie: c })).data;
+  assert.equal(g.draft.changes.length, 2);
+  assert.equal(g.draft.checked, false);
+  assert.equal(dsd(g).price, dsd0, "草稿不影響目前價格");
+
+  // 還沒檢查就發布 → 擋
+  const early = await call("POST", "/api/prices/publish", { body: { confirm: true }, cookie: c });
+  assert.equal(early.status, 409);
+  assert.equal(early.data.error, "not_checked");
+
+  // 試算檢查
+  const chk = await call("POST", "/api/prices/check", { cookie: c });
+  assert.equal(chk.status, 200);
+  assert.equal(chk.data.ok, true);
+  assert.ok(chk.data.affected.some((a) => a.no === "1" && a.old === Pricing.calc(B["fun-shore"], 1, 1) && a.now === fs0[0] + 50));
+  assert.equal((await call("GET", "/api/prices", { cookie: c })).data.draft.checked, true);
+
+  // 檢查後又改草稿 → 檢查失效
+  await call("PUT", "/api/prices/draft", { body: { items: { dsd: { price: dsd0 + 200 }, "fun-shore": { tiers: [fs0[0] + 50, ...fs0.slice(1)] } }, confirm: true }, cookie: c });
+  assert.equal((await call("GET", "/api/prices", { cookie: c })).data.draft.checked, false);
+  assert.equal((await call("POST", "/api/prices/publish", { body: { confirm: true }, cookie: c })).status, 409);
+  await call("POST", "/api/prices/check", { cookie: c });
+  // 沒帶 confirm 不能發布
+  assert.equal((await call("POST", "/api/prices/publish", { body: {}, cookie: c })).status, 400);
+
+  const pub = await call("POST", "/api/prices/publish", { body: { confirm: true, note: "測試調價" }, cookie: c });
+  assert.equal(pub.status, 200);
+  g = (await call("GET", "/api/prices", { cookie: c })).data;
+  assert.equal(g.draft, null);
+  assert.equal(dsd(g).price, dsd0 + 200);
+  const fs = g.groups.flatMap((x) => x.items).find((i) => i.id === "fun-shore");
+  assert.equal(fs.tiers[0], fs0[0] + 50);
+  assert.equal(fs.price, fs0[0] + 50);
+  assert.ok(fs.tierNote.startsWith(`1 人 ${(fs0[0] + 50).toLocaleString("en-US")}／2 人 `) && fs.tierNote.endsWith("（每人）"));
+  assert.equal(g.published.id, 1);
+  assert.equal(g.published.synced, false, "網站還沒同步（打包的 prices.json 還是舊的）");
+  assert.equal(g.history[0].changes.length, 2);
+  assert.equal(g.history[0].note, "測試調價");
+
+  // 公開端點：完整價格（所有項目），給 Actions 同步
+  const pubd = (await call("GET", "/api/public/prices-published")).data;
+  assert.equal(pubd.version, 1);
+  assert.equal(pubd.items.dsd.price, dsd0 + 200);
+  assert.deepEqual(pubd.items["fun-shore"].tiers, [fs0[0] + 50, ...fs0.slice(1)]);
+  assert.ok(Object.keys(pubd.items).length > 40);
+
+  // 第二輪改價以第一輪為基準；放棄草稿
+  await call("PUT", "/api/prices/draft", { body: { items: { dsd: { price: dsd0 + 200 } }, confirm: true }, cookie: c });
+  assert.equal((await call("GET", "/api/prices", { cookie: c })).data.draft, null, "跟目前一樣＝沒有修改");
+  await call("PUT", "/api/prices/draft", { body: { items: { dsd: { price: dsd0 + 300 } }, confirm: true }, cookie: c });
+  assert.equal((await call("DELETE", "/api/prices/draft", { cookie: c })).status, 200);
+  assert.equal((await call("GET", "/api/prices", { cookie: c })).data.draft, null);
+  assert.equal(raw.prepare("SELECT COUNT(*) n FROM price_versions").get().n, 1);
 });
 
 // ---------- S3：公開名額端點 ----------
@@ -347,7 +440,8 @@ test("端到端：建梯次→查名額→下單佔位→額滿擋下→付款�
   // 下單 3 位 → 剩 1；再訂 2 位 → 額滿擋下、名額不變
   const o1 = await place(3);
   assert.equal(o1.status, 201, o1.text);
-  assert.equal(o1.data.total, 7500);
+  const dsdPrice = Pricing.index(prices).dsd.price; // 用目前價目表，後台改價後測試不會壞
+  assert.equal(o1.data.total, dsdPrice * 3);
   assert.equal((await av()).remaining, 1);
   assert.equal((await place(2)).status, 409);
   assert.equal((await av()).remaining, 1);
@@ -360,7 +454,7 @@ test("端到端：建梯次→查名額→下單佔位→額滿擋下→付款�
 
   // 付款通知（PAYUNi → Worker）→ 已付款＋寄確認信
   sent.length = 0;
-  const info = await pEnc({ Status: "SUCCESS", MerID: MER, MerTradeNo: o1.data.order_no.replace("-", ""), TradeNo: "PU-E2E-1", TradeAmt: 7500, TradeStatus: "1" }, KEY, IV);
+  const info = await pEnc({ Status: "SUCCESS", MerID: MER, MerTradeNo: o1.data.order_no.replace("-", ""), TradeNo: "PU-E2E-1", TradeAmt: dsdPrice * 3, TradeStatus: "1" }, KEY, IV);
   const nres = await worker.fetch(new Request(ORIGIN + "/api/payuni/notify", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({ Status: "SUCCESS", MerID: MER, EncryptInfo: info, HashInfo: await pHash(info, KEY, IV) }).toString() }), env);
   assert.equal(nres.status, 200);

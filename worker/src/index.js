@@ -7,7 +7,7 @@ import { expirePending } from "./expire.js";
 import { HttpError, json, readJson } from "./http.js";
 import { addNote, exportCsv, getOrder, listOrders, setStatus } from "./routes/orders.js";
 import { dashboard } from "./routes/dashboard.js";
-import { listPrices } from "./routes/prices.js";
+import { checkDraft, discardDraft, listPrices, publishDraft, publishedPrices, saveDraft } from "./routes/prices.js";
 import { createSession, listSessions, saveCapacities, setOpen } from "./routes/sessions.js";
 import { addMember, listMembers, updateMember } from "./routes/members.js";
 import { ROLE_PERMS } from "./perms.js";
@@ -28,6 +28,10 @@ const ROUTES = [
   ["PUT", "/api/sessions/capacity", saveCapacities],
   ["POST", "/api/sessions/:id/open", setOpen],
   ["GET", "/api/prices", listPrices],
+  ["PUT", "/api/prices/draft", saveDraft],
+  ["DELETE", "/api/prices/draft", discardDraft],
+  ["POST", "/api/prices/check", checkDraft],
+  ["POST", "/api/prices/publish", publishDraft],
   ["GET", "/api/members", listMembers],
   ["POST", "/api/members", addMember],
   ["PATCH", "/api/members/:id", updateMember],
@@ -100,6 +104,7 @@ async function handleApi(request, env, url) {
 
 const PUBLIC_ROUTES = {
   "GET /api/public/availability": availability,
+  "GET /api/public/prices-published": publishedPrices,
   "POST /api/public/orders": createOrder,
   "POST /api/public/pay": createPayment,
 };

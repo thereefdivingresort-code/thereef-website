@@ -113,6 +113,37 @@ const check = (name, cond, extra) => { results.push([cond, name]); console.log((
     check("價格頁有分類列", (await page.locator(".grp").count()) >= 3);
     await page.screenshot({ path: SHOTS + "/06-prices.png" });
 
+    // 價格編輯：預設唯讀 → 編輯 → 儲存草稿（二次確認）→ 試算檢查 → 發布（二次確認）
+    check("價格頁預設是唯讀（沒有輸入格）", (await page.locator("input[data-pv]").count()) === 0);
+    await page.click('[data-action="peedit"]');
+    await page.waitForSelector("input[data-pv]");
+    check("按「編輯價格」後出現輸入格", (await page.locator("input[data-pv]").count()) > 40);
+    check("還沒改就不能儲存草稿", await page.locator('[data-action="pesave"]').isDisabled());
+    const dsd = page.locator('input[data-pv="dsd"][data-pf="price"]');
+    await dsd.fill("");
+    check("留空時不能儲存草稿", await page.locator('[data-action="pesave"]').isDisabled());
+    await dsd.fill("2600");
+    check("改了價格後可以儲存草稿", await page.locator('[data-action="pesave"]').isEnabled());
+    await page.click('[data-action="pesave"]');
+    await page.waitForFunction(() => document.getElementById("view").textContent.includes("再按一次「確認儲存草稿」"), null, { timeout: 5000 }).catch(() => {});
+    check("第一次按「儲存草稿」先要求確認並列出改了什麼", (await page.textContent("#view")).includes("NT$ 2,500 → NT$ 2,600"));
+    await page.screenshot({ path: SHOTS + "/06b-price-confirm.png" });
+    await page.click('[data-action="pesave"]');
+    await page.waitForFunction(() => document.getElementById("flash").textContent.includes("已儲存成草稿"), null, { timeout: 5000 });
+    check("確認後存成草稿，網站價格沒變", (await page.textContent("#view")).includes("有一份草稿還沒發布") && (await page.textContent("#view")).includes("NT$ 2,500"));
+    check("沒檢查前不能發布", await page.locator('[data-action="pepublish"]').isDisabled());
+    await page.click('[data-action="pecheck"]');
+    await page.waitForFunction(() => document.getElementById("view").textContent.includes("試算檢查通過"), null, { timeout: 5000 });
+    check("試算檢查通過後可以發布", await page.locator('[data-action="pepublish"]').isEnabled());
+    await page.screenshot({ path: SHOTS + "/06c-price-checked.png" });
+    await page.click('[data-action="pepublish"]');
+    await page.waitForFunction(() => document.getElementById("view").textContent.includes("再按一次「確認發布到網站」"), null, { timeout: 5000 });
+    check("第一次按「發布」先要求確認", true);
+    await page.click('[data-action="pepublish"]');
+    await page.waitForFunction(() => document.getElementById("flash").textContent.includes("已發布"), null, { timeout: 5000 });
+    check("發布後價格頁顯示新價格與同步狀態", (await page.textContent("#view")).includes("NT$ 2,600") && (await page.textContent("#view")).includes("同步中"));
+    await page.screenshot({ path: SHOTS + "/06d-price-published.png" });
+
     await page.goto(BASE + "/#/perm");
     await page.waitForSelector('[data-form="newmember"]', { state: "attached" });
     await page.click("details summary");
