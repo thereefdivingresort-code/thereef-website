@@ -18,8 +18,8 @@
   // 這兩個值不是機密：Google 登入用的 Client ID（Ambre 在 Google Cloud 建好後填進來）、第一位擁有者的 Gmail。
   // SESSION_SECRET（登入簽章金鑰）是 Worker secret，由部署流程自動產生，不寫在這裡。
   "vars": {
-    "GOOGLE_CLIENT_ID": "",
-    "BOOTSTRAP_OWNER_EMAIL": "",
+    "GOOGLE_CLIENT_ID": "899785135930-225op0tvf60anhefgvqnejkgn122l4hn.apps.googleusercontent.com",
+    "BOOTSTRAP_OWNER_EMAIL": "thereef.divingresort@gmail.com",
     // 公開端點（名額查詢、下單）允許的網站來源，用逗號分隔；不在名單內的網站讀不到
     "ALLOWED_ORIGINS": "https://thereefdivingresort-code.github.io,https://divegreenisland.com",
     // 公開下單（POST /api/public/orders）開關。上線前清單：Ambre 說可以了才改成 "true"（同時網站 PAYMENT_LIVE 才會切換）。
