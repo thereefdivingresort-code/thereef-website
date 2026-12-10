@@ -1,17 +1,45 @@
 // 寄信：Mailer 介面＋預設實作。
 // 介面：mailer.send({ to, subject, text }) → { sent: boolean, note?: string }。失敗丟錯。
 // 預設實作（沒有設定寄信服務時）：不寄，只把「本來要寄的信」記錄在 order_events（kind=email），後台訂單明細看得到。
-// 寄信服務還沒選定（Ambre 待決定：Resend 免費版／Gmail API），選定後只需新增一個實作並在 getMailer 依環境變數選用，其他程式不用改。
-import { renderMail } from "./mail-templates.js";
+// 寄信服務：Ambre 12/10 選了 Resend。要同時有 RESEND_API_KEY（Worker secret，由 Ambre 自己貼進 Cloudflare）
+// 和 MAIL_FROM（寄件人，必須是在 Resend 驗證過的網域，例如「The Reef <noreply@你的網域>」）才會真的寄；少一個就維持不寄、只記錄。
+import { OWNER_DEFAULT, renderMail } from "./mail-templates.js";
 
 export const noopMailer = {
   name: "none",
   async send() { return { sent: false, note: "尚未設定寄信服務，沒有寄出" }; },
 };
 
+// Resend：POST https://api.resend.com/emails（Authorization: Bearer <key>）。失敗丟錯，由 sendOrderMail 記錄、不影響訂單。
+export function resendMailer(env, fetchImpl = fetch) {
+  return {
+    name: "resend",
+    async send({ to, subject, text }) {
+      const res = await fetchImpl("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          from: env.MAIL_FROM,
+          to: [to],
+          subject,
+          text,
+          reply_to: env.NOTIFY_EMAIL || OWNER_DEFAULT,
+        }),
+      });
+      if (!res.ok) {
+        let detail = "";
+        try { detail = String((await res.json()).message || "").slice(0, 100); } catch { /* 回應不是 JSON 就算了 */ }
+        throw new Error(`Resend ${res.status}${detail ? " " + detail : ""}`);
+      }
+      return { sent: true };
+    },
+  };
+}
+
 export function getMailer(env) {
-  // 之後：if (env.RESEND_API_KEY) return resendMailer(env); if (env.GMAIL_REFRESH_TOKEN) return gmailMailer(env);
-  return env.__mailer || noopMailer; // __mailer：測試時注入假的寄信器
+  if (env.__mailer) return env.__mailer; // __mailer：測試時注入假的寄信器
+  if (env.RESEND_API_KEY && env.MAIL_FROM) return resendMailer(env);
+  return noopMailer;
 }
 
 // 寄一封訂單相關的信；結果一律記錄到 order_events，絕不丟錯（寄信失敗不能影響訂單或付款回寫）

@@ -3,6 +3,7 @@
 import {
   assertSameSiteWrite, currentMember, memberForLogin, sessionCookie, signSession, verifyGoogleIdToken,
 } from "./auth.js";
+import { expirePending } from "./expire.js";
 import { HttpError, json, readJson } from "./http.js";
 import { addNote, exportCsv, getOrder, listOrders, setStatus } from "./routes/orders.js";
 import { dashboard } from "./routes/dashboard.js";
@@ -118,6 +119,10 @@ function publicMember(m) {
 }
 
 export default {
+  // Cron Trigger（wrangler.jsonc triggers.crons）：每小時掃一次待付款逾期訂單
+  async scheduled(_event, env, ctx) {
+    ctx.waitUntil(expirePending(env).then((r) => console.log("expirePending", JSON.stringify(r))).catch((e) => console.error("expirePending", e && e.stack ? e.stack : e)));
+  },
   async fetch(request, env) {
     const url = new URL(request.url);
     try {
