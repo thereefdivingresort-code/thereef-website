@@ -1009,7 +1009,10 @@
   }
  ],
  "css": "/assets/css/ld_booking.css",
+ "availBrand": "LD",
  "scripts": [
+  "/assets/js/pricing.js",
+  "/assets/js/availability.js",
   "/assets/js/ld-booking.js"
  ]
 }

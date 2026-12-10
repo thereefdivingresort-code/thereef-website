@@ -326,7 +326,32 @@
     $(ID.barTotal).innerHTML = "合計　NT$ " + money(total) + extraTxt;
     page.querySelectorAll(".js-total").forEach(function (el) { el.innerHTML = "NT$ " + money(total) + extraTxt; });
     last = { L: L, total: total, tbd: tbd };
+    var rl = reefLines();
+    window.__reefOrder = { brand: "LD", total: total, lines: rl }; // 跟綠島館同格式：{ id, a, b }，id 對應 prices.json（下單、查名額都用這份）
+    if (window.ReefAvail) ReefAvail.sync("LD", S.date, rl, showAvail); // S3：選了日期就查名額（查不到不擋）
     save();
+  }
+  // 目前選的項目 → prices.json 的代號與數量（a、b 的意義同 pricing.js）
+  var PADI_ID = { ow: "ow", aow: "aow", owaow: "ow-aow" }, ADV_ID = { review: "reactive", ean: "ean", efr: "efr", rescue: "rescue", dm: "dm" };
+  function reefLines() {
+    var out = [];
+    if (S.exp > 0) out.push({ id: "dsd", a: 0, b: S.exp });
+    if (S.fun.n > 0) out.push({ id: S.fun.type === "boat" ? "fun-boat" : "fun-shore", a: S.fun.n, b: FUN[S.fun.type].perDive ? S.fun.dives : 1 });
+    if (S.padi.n > 0) out.push({ id: PADI_ID[S.padi.v], a: 0, b: S.padi.n });
+    if (S.adv.n > 0) out.push({ id: ADV_ID[S.adv.v], a: 0, b: S.adv.n });
+    GEAR.forEach(function (g) {
+      var s = S.gear[g.v];
+      if (!s.on) return;
+      var full = s.full || !g.half, base = g.v === "light" ? "gear-light" : "gear-" + (g.v === "set" ? "full" : g.v) + (full ? "-full" : "-half");
+      out.push({ id: base, a: 0, b: s.qty * s.days });
+    });
+    return out;
+  }
+  // 名額提示：只在第 1 步顯示，且只清掉自己放的字
+  var availOn = false;
+  function showAvail(m) {
+    if (step !== 1) return;
+    if (m) { availOn = true; msg(1, m); } else if (availOn) { availOn = false; msg(1, ""); }
   }
 
   // ===== 第 2–4 步（比照綠島館 booking-flow.njk／booking.js） =====
@@ -466,6 +491,8 @@
       update();
       if (!last.L.some(function (x) { return x.on; })) return "請至少選一個項目，人數要大於 0。";
       if (!S.date) return "請先選出發日期（最上面）。";
+      var full = window.ReefAvail && ReefAvail.blockMessage(); // S3：這天已額滿或不開放
+      if (full) return full;
     }
     if (s === 2) {
       var bad = [].slice.call(views[0].querySelectorAll("input, textarea")).filter(function (el) { return !el.checkValidity(); })[0];

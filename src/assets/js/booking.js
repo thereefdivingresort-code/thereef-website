@@ -269,9 +269,17 @@
         : d.replace(/-/g, " / ") + "（" + "日一二三四五六"[new Date(d + "T00:00").getDay()] + "）出發")
       : t("尚未選日期", "No date selected");
     window.__reefOrder = { total, lines }; // 金流上線後送到伺服器重新驗算（伺服器要用 pricing.js 再算一次）
+    if (window.ReefAvail) ReefAvail.sync("GI", d, lines, showAvail); // S3：選了日期就查名額（查不到不擋）
     return { total, count: lines.length };
   }
 
+  // 名額提示：顯示在第 1 步合計列的提示欄；只動自己放的字，不蓋掉別的提示
+  function showAvail(m) {
+    const el = document.querySelector('.bk-pick-msg[data-msg="1"]');
+    if (!el) return;
+    if (m) { el.textContent = m; el.dataset.avail = "1"; }
+    else if (el.dataset.avail) { el.textContent = ""; delete el.dataset.avail; }
+  }
   // × 刪除：可複選的取消勾選（整列移除）；其他列數量、下拉、升等回到預設＝不算錢
   root.addEventListener("click", (e) => {
     const del = e.target.closest(".bk-del");
@@ -355,6 +363,8 @@
     if (step === 1) {
       if (!update().count) return t("請至少選一個項目，人數或數量要大於 0。", "Please choose at least one item, with a quantity above 0.");
       if (!dateEl.value) return t("請先選出發日期（最上面）。", "Please choose a departure date first (at the top).");
+      const full = window.ReefAvail && ReefAvail.blockMessage(); // S3：這天已額滿或不開放
+      if (full) return full;
     }
     if (step === 2) {
       const bad = [...views[1].querySelectorAll("input, textarea")].find((el) => !el.checkValidity());

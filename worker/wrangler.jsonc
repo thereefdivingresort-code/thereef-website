@@ -19,7 +19,9 @@
   // SESSION_SECRET（登入簽章金鑰）是 Worker secret，由部署流程自動產生，不寫在這裡。
   "vars": {
     "GOOGLE_CLIENT_ID": "",
-    "BOOTSTRAP_OWNER_EMAIL": ""
+    "BOOTSTRAP_OWNER_EMAIL": "",
+    // 公開端點（名額查詢、下單）允許的網站來源，用逗號分隔；不在名單內的網站讀不到
+    "ALLOWED_ORIGINS": "https://thereefdivingresort-code.github.io,https://divegreenisland.com"
   },
   "d1_databases": [
     {

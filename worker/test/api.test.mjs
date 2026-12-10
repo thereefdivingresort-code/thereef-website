@@ -272,3 +272,53 @@ test("價格：唯讀清單", async () => {
   assert.equal(p.status, 200);
   assert.ok(p.data.groups.length > 3);
 });
+
+// ---------- S3：公開名額端點 ----------
+const GH = "https://thereefdivingresort-code.github.io";
+function addSession(raw, { brand = "GI", item = "dsd", date = "2026-12-20", time = null, cap = 6, reserved = 0, open = 1 } = {}) {
+  const r = raw.prepare("INSERT INTO sessions (brand, item_code, title, start_date, start_time, capacity, reserved, is_open) VALUES (?,?,?,?,?,?,?,?)")
+    .run(brand, item, "測試梯次", date, time, cap, reserved, open);
+  return Number(r.lastInsertRowid);
+}
+
+test("公開名額：不用登入，只回必要欄位，剩餘＝額度－已訂", async () => {
+  const { call, raw } = setup();
+  addSession(raw, { item: "dsd", date: "2026-12-20", time: "09:00", cap: 6, reserved: 4 });
+  addSession(raw, { item: "ow", date: "2026-12-21", cap: 2, reserved: 2 });
+  addSession(raw, { item: "dsd", date: "2026-12-22", cap: 6, reserved: 0, open: 0 });
+  addSession(raw, { brand: "LD", item: "dsd", date: "2026-12-20", cap: 3 });
+  insertOrder(raw); // 訂單資料不能出現在公開回應
+  const r = await call("GET", "/api/public/availability?brand=GI&from=2026-12-01&to=2026-12-31", { headers: { origin: GH } });
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.data.sessions, [
+    { item_code: "dsd", start_date: "2026-12-20", start_time: "09:00", remaining: 2, is_open: true },
+    { item_code: "ow", start_date: "2026-12-21", start_time: null, remaining: 0, is_open: true },
+    { item_code: "dsd", start_date: "2026-12-22", start_time: null, remaining: 6, is_open: false },
+  ]);
+  assert.equal(r.headers.get("access-control-allow-origin"), GH);
+  assert.match(r.headers.get("cache-control"), /max-age=10/);
+  assert.doesNotMatch(r.text, /a@example\.com|林○安|GI20261210/);
+  const ld = await call("GET", "/api/public/availability?brand=LD&from=2026-12-01&to=2026-12-31");
+  assert.equal(ld.data.sessions.length, 1);
+  assert.equal(ld.data.sessions[0].remaining, 3);
+});
+
+test("公開名額：CORS 只放行指定網站；壞參數回 400；預檢請求可用", async () => {
+  const { call } = setup();
+  const ok = await call("GET", "/api/public/availability?brand=GI", { headers: { origin: "https://divegreenisland.com" } });
+  assert.equal(ok.headers.get("access-control-allow-origin"), "https://divegreenisland.com");
+  const bad = await call("GET", "/api/public/availability?brand=GI", { headers: { origin: "https://evil.example" } });
+  assert.equal(bad.status, 200);
+  assert.equal(bad.headers.get("access-control-allow-origin"), null);
+  assert.equal((await call("GET", "/api/public/availability?brand=XX")).status, 400);
+  assert.equal((await call("GET", "/api/public/availability")).status, 400);
+  assert.equal((await call("GET", "/api/public/availability?brand=GI&from=2026-13-40")).status, 400);
+  assert.equal((await call("GET", "/api/public/availability?brand=GI&from=2026-12-10&to=2025-01-01")).status, 400);
+  assert.equal((await call("GET", "/api/public/availability?brand=GI&from=2026-01-01&to=2028-01-01")).status, 400);
+  const pre = await call("OPTIONS", "/api/public/availability", { headers: { origin: GH } });
+  assert.equal(pre.status, 204);
+  assert.equal(pre.headers.get("access-control-allow-origin"), GH);
+  const pre2 = await call("OPTIONS", "/api/public/availability", { headers: { origin: "https://evil.example" } });
+  assert.equal(pre2.headers.get("access-control-allow-origin"), null);
+  assert.equal((await call("GET", "/api/public/nothing")).status, 404);
+});

@@ -10,6 +10,7 @@ import { listPrices } from "./routes/prices.js";
 import { createSession, listSessions, saveCapacities, setOpen } from "./routes/sessions.js";
 import { addMember, listMembers, updateMember } from "./routes/members.js";
 import { ROLE_PERMS } from "./perms.js";
+import { availability, corsHeaders } from "./routes/public.js";
 
 // [方法, 路徑樣式, 處理函式]；:id 會放進 params。
 const ROUTES = [
@@ -66,6 +67,8 @@ async function handleApi(request, env, url) {
   if (pathname === "/api/config" && method === "GET") {
     return json({ googleClientId: env.GOOGLE_CLIENT_ID || "", configured: !!(env.GOOGLE_CLIENT_ID && env.SESSION_SECRET) });
   }
+  // 公開端點（不需登入；自己處理 CORS／來源檢查），必須放在後台來源檢查之前
+  if (pathname.startsWith("/api/public/")) return handlePublic(request, env, url);
   if (method !== "GET") assertSameSiteWrite(request, url);
 
   if (pathname === "/api/auth/google" && method === "POST") {
@@ -87,6 +90,20 @@ async function handleApi(request, env, url) {
   const hit = match(method, pathname);
   if (!hit) throw new HttpError(404, "not_found", "找不到");
   return hit.handler({ request, env, url, member, params: hit.params });
+}
+
+const PUBLIC_ROUTES = {
+  "GET /api/public/availability": availability,
+};
+
+async function handlePublic(request, env, url) {
+  if (request.method === "OPTIONS") {
+    return new Response(null, { status: 204, headers: corsHeaders(request, env, "GET, POST, OPTIONS") });
+  }
+  const method = request.method === "HEAD" ? "GET" : request.method;
+  const handler = PUBLIC_ROUTES[`${method} ${url.pathname}`];
+  if (!handler) throw new HttpError(404, "not_found", "找不到");
+  return handler({ request, env, url });
 }
 
 function publicMember(m) {

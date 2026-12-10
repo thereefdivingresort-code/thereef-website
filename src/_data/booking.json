@@ -6,8 +6,10 @@
  "active": "/booking/",
  "css": "/assets/css/booking.css",
  "flow": "booking-flow.njk",
+ "availBrand": "GI",
  "scripts": [
   "/assets/js/pricing.js",
+  "/assets/js/availability.js",
   "/assets/js/booking.js"
  ],
  "sections": [

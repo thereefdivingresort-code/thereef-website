@@ -82,6 +82,10 @@
       }
     ]
   },
+  "api": {
+    "_說明": "後台 Worker（Cloudflare）的網址。預訂頁查名額、下單都從這裡讀；只在這裡改，不要寫死在別處。空字串＝不查名額（預訂頁照舊運作）。",
+    "base": "https://thereef-api.thereef-divingresort.workers.dev"
+  },
   "payment": {
     "_說明": "匯款資訊（11/24 Ambre 提供，結帳頁第 4 步顯示）。改帳號只改這裡。",
     "domestic": {
