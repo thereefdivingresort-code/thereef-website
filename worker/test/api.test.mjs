@@ -1,0 +1,274 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import worker from "../src/index.js";
+import { resetJwksCache, b64urlEncode } from "../src/auth.js";
+import { makeDb } from "./d1-shim.mjs";
+
+const CLIENT_ID = "test-client.apps.googleusercontent.com";
+const ORIGIN = "https://api.test";
+const enc = new TextEncoder();
+
+// ---- 假的 Google：自己產生金鑰簽 ID token，並攔截抓 JWKS 的請求 ----
+const kp = await crypto.subtle.generateKey({ name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["sign", "verify"]);
+const otherKp = await crypto.subtle.generateKey({ name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["sign", "verify"]);
+const pubJwk = { ...(await crypto.subtle.exportKey("jwk", kp.publicKey)), kid: "k1", alg: "RS256", use: "sig" };
+globalThis.fetch = async (u) => {
+  if (String(u).includes("googleapis.com/oauth2/v3/certs")) return new Response(JSON.stringify({ keys: [pubJwk] }), { status: 200 });
+  throw new Error("unexpected fetch " + u);
+};
+async function idToken(claims = {}, key = kp.privateKey) {
+  const h = b64urlEncode(enc.encode(JSON.stringify({ alg: "RS256", kid: "k1", typ: "JWT" })));
+  const p = b64urlEncode(enc.encode(JSON.stringify({
+    iss: "https://accounts.google.com", aud: CLIENT_ID, sub: "1", email_verified: true,
+    exp: Math.floor(Date.now() / 1000) + 600, ...claims,
+  })));
+  const sig = new Uint8Array(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, enc.encode(h + "." + p)));
+  return `${h}.${p}.${b64urlEncode(sig)}`;
+}
+
+function setup(extraEnv = {}) {
+  resetJwksCache();
+  const { db, raw } = makeDb();
+  const env = { DB: db, GOOGLE_CLIENT_ID: CLIENT_ID, SESSION_SECRET: "test-secret-0123456789", BOOTSTRAP_OWNER_EMAIL: "Owner@Example.com", ...extraEnv };
+  async function call(method, path, { body, cookie, headers = {} } = {}) {
+    const h = { origin: ORIGIN, "x-requested-with": "thereef-admin", ...headers };
+    if (body !== undefined) h["content-type"] = "application/json";
+    if (cookie) h.cookie = cookie;
+    const res = await worker.fetch(new Request(ORIGIN + path, { method, headers: h, body: body === undefined ? undefined : JSON.stringify(body) }), env);
+    const text = await res.text();
+    let data = null;
+    try { data = JSON.parse(text); } catch { /* CSV 等 */ }
+    return { status: res.status, data, text, headers: res.headers };
+  }
+  async function login(email) {
+    const r = await call("POST", "/api/auth/google", { body: { credential: await idToken({ email }) } });
+    const c = r.headers.get("set-cookie");
+    return { r, cookie: c ? c.split(";")[0] : null };
+  }
+  return { env, raw, call, login };
+}
+
+function insertOrder(raw, { no = "GI20261210-0001", brand = "GI", status = "pending", date = "2026-12-20", amount = 5000, pax = 2, source = "IG-PIN", sessionId = null } = {}) {
+  const r = raw.prepare(
+    "INSERT INTO orders (order_no, brand, status, travel_date, contact_name, contact_email, total_amount, pax, source) VALUES (?,?,?,?,?,?,?,?,?)"
+  ).run(no, brand, status, date, "林○安", "a@example.com", amount, pax, source);
+  raw.prepare("INSERT INTO order_items (order_id, session_id, item_code, item_name, quantity, unit_price, line_total, participants) VALUES (?,?,?,?,?,?,?,?)")
+    .run(r.lastInsertRowid, sessionId, "dsd", "體驗潛水", pax, amount / pax, amount, pax);
+  return Number(r.lastInsertRowid);
+}
+
+test("health 與 config", async () => {
+  const { call } = setup();
+  const h = await call("GET", "/health");
+  assert.equal(h.status, 200);
+  assert.equal(h.data.db, "ok");
+  const c = await call("GET", "/api/config");
+  assert.equal(c.data.googleClientId, CLIENT_ID);
+  assert.equal(c.data.configured, true);
+  const none = setup({ GOOGLE_CLIENT_ID: "" });
+  assert.equal((await none.call("GET", "/api/config")).data.configured, false);
+});
+
+test("未登入不能用 API", async () => {
+  const { call } = setup();
+  assert.equal((await call("GET", "/api/orders")).status, 401);
+  assert.equal((await call("GET", "/api/members")).status, 401);
+  assert.equal((await call("GET", "/api/me", { cookie: "thereef_admin=garbage.garbage" })).status, 401);
+});
+
+test("登入：第一位擁有者只能是 BOOTSTRAP_OWNER_EMAIL；其他人被擋", async () => {
+  const { call, login, raw } = setup();
+  const stranger = await login("stranger@example.com");
+  assert.equal(stranger.r.status, 403);
+  assert.equal(raw.prepare("SELECT COUNT(*) n FROM admin_members").get().n, 0);
+  const owner = await login("owner@example.com");
+  assert.equal(owner.r.status, 200);
+  assert.equal(owner.r.data.member.role, "owner");
+  assert.match(owner.r.headers.get("set-cookie"), /HttpOnly; SameSite=Strict; Secure/);
+  const me = await call("GET", "/api/me", { cookie: owner.cookie });
+  assert.equal(me.data.member.email, "owner@example.com");
+  // 名單有人之後，bootstrap 不再自動收人
+  const again = await login("another@example.com");
+  assert.equal(again.r.status, 403);
+});
+
+test("登入：假 token 一律被擋", async () => {
+  const { call } = setup();
+  const post = async (credential) => (await call("POST", "/api/auth/google", { body: { credential } })).status;
+  assert.equal(await post(await idToken({ email: "owner@example.com" }, otherKp.privateKey)), 401, "簽章不對");
+  assert.equal(await post(await idToken({ email: "owner@example.com", aud: "someone-else" })), 401, "aud 不對");
+  assert.equal(await post(await idToken({ email: "owner@example.com", iss: "https://evil.example" })), 401, "iss 不對");
+  assert.equal(await post(await idToken({ email: "owner@example.com", exp: Math.floor(Date.now() / 1000) - 5 })), 401, "已過期");
+  assert.equal(await post(await idToken({ email: "owner@example.com", email_verified: false })), 401, "email 未驗證");
+  assert.equal(await post("not.a.jwt"), 401);
+  assert.equal(await post(undefined), 401);
+});
+
+test("改資料的請求缺少同源標頭會被擋", async () => {
+  const { call } = setup();
+  assert.equal((await call("POST", "/api/auth/logout", { headers: { "x-requested-with": "" } })).status, 403);
+  assert.equal((await call("POST", "/api/auth/logout", { headers: { origin: "https://evil.example" } })).status, 403);
+});
+
+test("session 被竄改或逾期無效；成員被停用立刻失效", async () => {
+  const { call, login, raw } = setup();
+  const o = await login("owner@example.com");
+  const [name, val] = o.cookie.split("=");
+  const tampered = `${name}=${val.slice(0, -2)}xx`;
+  assert.equal((await call("GET", "/api/me", { cookie: tampered })).status, 401);
+  raw.prepare("UPDATE admin_members SET is_active = 0").run();
+  assert.equal((await call("GET", "/api/me", { cookie: o.cookie })).status, 401);
+});
+
+test("成員與權限：加入、重複、防鎖死、角色權限、館別限制", async () => {
+  const { call, login, raw } = setup();
+  const o = await login("owner@example.com");
+  const add = (b) => call("POST", "/api/members", { body: b, cookie: o.cookie });
+  assert.equal((await add({ email: "mgr@example.com", role: "manager", brand_scope: "GI" })).status, 201);
+  assert.equal((await add({ email: "MGR@example.com", role: "manager" })).status, 409, "大小寫視為同一個");
+  assert.equal((await add({ email: "bad", role: "manager" })).status, 400);
+  assert.equal((await add({ email: "x@example.com", role: "root" })).status, 400);
+  assert.equal((await add({ email: "ctr@example.com", role: "counter" })).status, 201);
+  assert.equal((await add({ email: "view@example.com", role: "viewer" })).status, 201);
+  const list = await call("GET", "/api/members", { cookie: o.cookie });
+  assert.equal(list.data.members.length, 4);
+  assert.ok(list.data.roles.find((r) => r.code === "counter"));
+
+  const ownerId = raw.prepare("SELECT id FROM admin_members WHERE role='owner'").get().id;
+  assert.equal((await call("PATCH", `/api/members/${ownerId}`, { body: { role: "manager" }, cookie: o.cookie })).status, 409, "不能降自己");
+  assert.equal((await call("PATCH", `/api/members/${ownerId}`, { body: { is_active: false }, cookie: o.cookie })).status, 409, "不能停用自己");
+
+  const mgr = await login("mgr@example.com");
+  assert.equal((await call("GET", "/api/members", { cookie: mgr.cookie })).status, 403, "館長不能管成員");
+  const ctr = await login("ctr@example.com");
+  const view = await login("view@example.com");
+
+  const gi = insertOrder(raw, { no: "GI20261210-0001", brand: "GI" });
+  const ld = insertOrder(raw, { no: "LD20261210-0001", brand: "LD" });
+  assert.equal((await call("POST", `/api/orders/${gi}/status`, { body: { status: "paid" }, cookie: view.cookie })).status, 403, "檢視者不能改");
+  assert.equal((await call("POST", `/api/orders/${gi}/status`, { body: { status: "paid" }, cookie: ctr.cookie })).status, 200, "櫃台可以確認收款");
+  assert.equal((await call("GET", "/api/orders.csv", { cookie: ctr.cookie })).status, 403, "櫃台不能匯出報表");
+  assert.equal((await call("PUT", "/api/sessions/capacity", { body: { changes: [{ id: 1, capacity: 3 }], confirm: true }, cookie: ctr.cookie })).status, 403, "櫃台不能改名額");
+
+  const lst = await call("GET", "/api/orders", { cookie: mgr.cookie });
+  assert.deepEqual(lst.data.orders.map((x) => x.brand), ["GI"], "限定綠島館的館長只看得到 GI");
+  assert.equal((await call("GET", `/api/orders/${ld}`, { cookie: mgr.cookie })).status, 403);
+  assert.equal((await call("GET", "/api/orders?brand=LD", { cookie: mgr.cookie })).status, 403);
+
+  // 停用成員立刻不能用
+  const mid = raw.prepare("SELECT id FROM admin_members WHERE email='view@example.com'").get().id;
+  assert.equal((await call("PATCH", `/api/members/${mid}`, { body: { is_active: false }, cookie: o.cookie })).status, 200);
+  assert.equal((await call("GET", "/api/orders", { cookie: view.cookie })).status, 401);
+});
+
+test("至少保留一位擁有者", async () => {
+  const { call, login, raw } = setup();
+  const o = await login("owner@example.com");
+  await call("POST", "/api/members", { body: { email: "o2@example.com", role: "owner" }, cookie: o.cookie });
+  const o2 = await login("o2@example.com");
+  const ownerId = raw.prepare("SELECT id FROM admin_members WHERE email='owner@example.com'").get().id;
+  assert.equal((await call("PATCH", `/api/members/${ownerId}`, { body: { is_active: false }, cookie: o2.cookie })).status, 200);
+  const o2id = raw.prepare("SELECT id FROM admin_members WHERE email='o2@example.com'").get().id;
+  // o2 是最後一位擁有者，自己也不能降（self 規則先擋）；另一個人也沒有權限動
+  assert.equal((await call("PATCH", `/api/members/${o2id}`, { body: { role: "manager" }, cookie: o2.cookie })).status, 409);
+});
+
+test("訂單：列表、明細、改狀態、取消釋放名額、終態不能再改", async () => {
+  const { call, login, raw } = setup();
+  const o = await login("owner@example.com");
+  raw.prepare("INSERT INTO sessions (brand, item_code, title, start_date, capacity, reserved) VALUES ('GI','dsd','體驗潛水','2026-12-20',8,2)").run();
+  const id = insertOrder(raw, { sessionId: 1, pax: 2 });
+  const list = await call("GET", "/api/orders", { cookie: o.cookie });
+  assert.equal(list.data.orders.length, 1);
+  assert.equal(list.data.orders[0].items, "體驗潛水");
+  const bad = await call("POST", `/api/orders/${id}/status`, { body: { status: "weird" }, cookie: o.cookie });
+  assert.equal(bad.status, 400);
+  assert.equal((await call("POST", `/api/orders/${id}/status`, { body: { status: "paid", bank_last5: "12a45" }, cookie: o.cookie })).status, 400);
+  const paid = await call("POST", `/api/orders/${id}/status`, { body: { status: "paid", bank_last5: "12345", payment_method: "transfer", note: "對帳完成" }, cookie: o.cookie });
+  assert.equal(paid.status, 200);
+  const d = await call("GET", `/api/orders/${id}`, { cookie: o.cookie });
+  assert.equal(d.data.order.status, "paid");
+  assert.equal(d.data.order.bank_last5, "12345");
+  assert.ok(d.data.order.paid_at);
+  assert.match(d.data.events.at(-1).text, /待付款 → 已付款：對帳完成/);
+  assert.equal(d.data.events.at(-1).actor, "owner@example.com");
+  assert.equal(raw.prepare("SELECT reserved FROM sessions WHERE id=1").get().reserved, 2, "付款不動名額");
+
+  await call("POST", `/api/orders/${id}/note`, { body: { text: "客人要晚一小時到" }, cookie: o.cookie });
+  const cancelled = await call("POST", `/api/orders/${id}/status`, { body: { status: "cancelled" }, cookie: o.cookie });
+  assert.equal(cancelled.status, 200);
+  assert.equal(raw.prepare("SELECT reserved FROM sessions WHERE id=1").get().reserved, 0, "取消後名額還回去");
+  assert.equal((await call("POST", `/api/orders/${id}/status`, { body: { status: "paid" }, cookie: o.cookie })).status, 409, "已取消不能再改");
+  assert.equal((await call("GET", "/api/orders/9999", { cookie: o.cookie })).status, 404);
+});
+
+test("CSV 匯出：欄位引號與公式字元防護", async () => {
+  const { call, login, raw, env } = setup();
+  const o = await login("owner@example.com");
+  raw.prepare("INSERT INTO orders (order_no, brand, contact_name, contact_email, total_amount) VALUES ('GI20261210-0009','GI','=HYPERLINK(\"x\")','a@example.com',100)").run();
+  const r = await call("GET", "/api/orders.csv", { cookie: o.cookie });
+  assert.equal(r.status, 200);
+  const res2 = await worker.fetch(new Request(ORIGIN + "/api/orders.csv", { headers: { cookie: o.cookie } }), env);
+  const bytes = new Uint8Array(await res2.arrayBuffer());
+  assert.deepEqual([...bytes.slice(0, 3)], [0xef, 0xbb, 0xbf], "開頭有 UTF-8 BOM，Excel 才不會亂碼");
+  assert.ok(r.text.includes('"\'=HYPERLINK(""x"")"'));
+  assert.ok(r.text.includes("GI20261210-0009"));
+});
+
+test("名額／梯次：建立、重複、統一儲存要二次確認、不得低於已訂", async () => {
+  const { call, login, raw } = setup();
+  const o = await login("owner@example.com");
+  const create = (b) => call("POST", "/api/sessions", { body: b, cookie: o.cookie });
+  const base = { brand: "GI", item_code: "dsd", title: "體驗潛水", start_date: "2026-12-20", start_time: "08:30", capacity: 8 };
+  const a = await create(base);
+  assert.equal(a.status, 201);
+  assert.equal((await create(base)).status, 409);
+  assert.equal((await create({ ...base, start_date: "2026-02-31" })).status, 400);
+  assert.equal((await create({ ...base, capacity: -1 })).status, 400);
+  assert.equal((await create({ ...base, brand: "TR" })).status, 400);
+  const b = await create({ ...base, brand: "LD", item_code: "fun-shore", title: "岸潛", start_date: "2026-12-21" });
+  raw.prepare("UPDATE sessions SET reserved = 5 WHERE id = ?").run(a.data.id);
+
+  const save = (changes, confirm = true) => call("PUT", "/api/sessions/capacity", { body: { changes, confirm }, cookie: o.cookie });
+  assert.equal((await save([{ id: a.data.id, capacity: 10 }], false)).status, 400, "沒確認不能存");
+  const below = await save([{ id: b.data.id, capacity: 9 }, { id: a.data.id, capacity: 4 }]);
+  assert.equal(below.status, 409);
+  assert.equal(raw.prepare("SELECT capacity FROM sessions WHERE id=?").get(b.data.id).capacity, 8, "整批都沒改");
+  assert.equal((await save([{ id: a.data.id, capacity: 1.5 }])).status, 400);
+  const ok = await save([{ id: a.data.id, capacity: 12 }, { id: b.data.id, capacity: 6 }]);
+  assert.equal(ok.status, 200);
+  assert.equal(raw.prepare("SELECT capacity FROM sessions WHERE id=?").get(a.data.id).capacity, 12);
+
+  const list = await call("GET", "/api/sessions?from=2026-12-01", { cookie: o.cookie });
+  assert.equal(list.data.sessions.length, 2);
+  assert.equal((await call("POST", `/api/sessions/${a.data.id}/open`, { body: { is_open: false }, cookie: o.cookie })).status, 200);
+  assert.equal(raw.prepare("SELECT is_open FROM sessions WHERE id=?").get(a.data.id).is_open, 0);
+});
+
+test("總覽 KPI：館別篩選、金額只給有報表權限的人", async () => {
+  const { call, login, raw } = setup();
+  const o = await login("owner@example.com");
+  await call("POST", "/api/members", { body: { email: "ctr@example.com", role: "counter" }, cookie: o.cookie });
+  const ctr = await login("ctr@example.com");
+  insertOrder(raw, { no: "GI20261210-0001", brand: "GI", amount: 30000, status: "pending", source: "IG-PIN" });
+  insertOrder(raw, { no: "LD20261210-0001", brand: "LD", amount: 7500, status: "paid", source: "LINE", pax: 3 });
+  insertOrder(raw, { no: "GI20261210-0002", brand: "GI", amount: 999, status: "cancelled" });
+  const all = (await call("GET", "/api/dashboard", { cookie: o.cookie })).data;
+  assert.equal(all.monthCount, 2);
+  assert.equal(all.monthAmount, 37500);
+  assert.equal(all.waiting, 1);
+  assert.equal(all.latest.length, 3);
+  const gi = (await call("GET", "/api/dashboard?brand=GI", { cookie: o.cookie })).data;
+  assert.equal(gi.monthAmount, 30000);
+  const c = (await call("GET", "/api/dashboard", { cookie: ctr.cookie })).data;
+  assert.equal(c.monthAmount, null, "櫃台看不到金額總計");
+  assert.equal(c.monthCount, 2);
+});
+
+test("價格：唯讀清單", async () => {
+  const { call, login } = setup();
+  const o = await login("owner@example.com");
+  const p = await call("GET", "/api/prices", { cookie: o.cookie });
+  assert.equal(p.status, 200);
+  assert.ok(p.data.groups.length > 3);
+});

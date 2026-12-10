@@ -24,6 +24,14 @@ function passes(name, fn) {
   try { fn(); ok(name, true); } catch (e) { console.log("  " + e.message); ok(name, false); }
 }
 
+// D1 限制 LIKE／GLOB 的樣式最長 50 位元組（Node 內建 SQLite 沒有這個限制，所以另外掃「最終 schema」）。
+{
+  const finalSql = db.prepare("SELECT sql FROM sqlite_master WHERE sql IS NOT NULL").all().map((r) => r.sql).join("\n");
+  const long = [...finalSql.matchAll(/\b(?:GLOB|LIKE)\s+'((?:[^']|'')*)'/gi)].filter((m) => Buffer.byteLength(m[1]) > 50);
+  ok("最終 schema 的 GLOB／LIKE 樣式都在 D1 的 50 位元組限制內", long.length === 0);
+  if (long.length) console.log("  太長：" + long.map((m) => m[1]).join(" | "));
+}
+
 const tables = db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").all().map((r) => r.name);
 for (const t of ["orders", "order_items", "sessions", "admin_members", "roles"]) ok("有資料表 " + t, tables.includes(t));
 
@@ -53,8 +61,12 @@ throws("訂單項目連到不存在的訂單被擋", () => db.prepare(
   "INSERT INTO order_items (order_id, item_code, item_name, quantity, unit_price, line_total) VALUES (999, 'dsd', 'x', 1, 1, 1)"
 ).run());
 
+throws("訂單狀態不在清單內被擋", () => db.prepare("UPDATE orders SET status = 'confirmed' WHERE id = 1").run());
+passes("訂單狀態可改成改期申請", () => db.prepare("UPDATE orders SET status = 'reschedule' WHERE id = 1").run());
+throws("成員館別限定不在清單內被擋", () => db.prepare("UPDATE admin_members SET brand_scope = 'TR'").run());
+throws("訂單處理紀錄連到不存在的訂單被擋", () => db.prepare("INSERT INTO order_events (order_id, kind, text) VALUES (999, 'note', 'x')").run());
 const roles = db.prepare("SELECT COUNT(*) AS n FROM roles").get().n;
-ok("角色表有預設 3 筆", roles === 3);
+ok("角色表有預設 4 筆（擁有者／館長／櫃台／檢視者）", roles === 4);
 const noMembers = db.prepare("SELECT COUNT(*) AS n FROM admin_members WHERE email <> 'a@example.com'").get().n;
 ok("沒有預放任何真實成員", noMembers === 0);
 

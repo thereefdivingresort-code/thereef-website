@@ -1,5 +1,5 @@
 // 綠芙 後台 Worker 設定。
-// 部署網址：https://thereef-api.thereef-divingresort.workers.dev（子網域 thereef-divingresort 是 Cloudflare 帳號的）。
+// 網址：https://thereef-api.thereef-divingresort.workers.dev（子網域 thereef-divingresort 是 Cloudflare 帳號的）。
 // database_id 在這裡是佔位值：.github/workflows/deploy-worker.yml 部署時會查出（或建立）名為 thereef-db 的 D1，
 // 把真正的 id 寫進 CI 當下產生的 wrangler.generated.jsonc（不會 commit）。D1 的 id 不是機密。
 {
@@ -9,6 +9,18 @@
   "compatibility_date": "2026-11-20",
   "workers_dev": true,
   "observability": { "enabled": true },
+  // 後台頁面（repo 根目錄的 admin/）跟 API 同一個網域；/api 與 /health 先交給 Worker 處理。
+  "assets": {
+    "directory": "../admin",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/health"]
+  },
+  // 這兩個值不是機密：Google 登入用的 Client ID（Ambre 在 Google Cloud 建好後填進來）、第一位擁有者的 Gmail。
+  // SESSION_SECRET（登入簽章金鑰）是 Worker secret，由部署流程自動產生，不寫在這裡。
+  "vars": {
+    "GOOGLE_CLIENT_ID": "",
+    "BOOTSTRAP_OWNER_EMAIL": ""
+  },
   "d1_databases": [
     {
       "binding": "DB",

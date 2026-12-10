@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
-    "test": "node scripts/check-schema.mjs",
+    "test": "node --no-warnings scripts/check-schema.mjs && node --no-warnings --test test/api.test.mjs",
     "migrate:local": "wrangler d1 migrations apply thereef-db --local",
     "deploy": "wrangler deploy"
   },
