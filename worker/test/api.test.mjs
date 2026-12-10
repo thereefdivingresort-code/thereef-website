@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import worker from "../src/index.js";
 import { resetJwksCache, b64urlEncode } from "../src/auth.js";
 import { makeDb } from "./d1-shim.mjs";
+import { encryptInfo as pEnc, hashInfo as pHash } from "../src/payuni.js";
 
 const CLIENT_ID = "test-client.apps.googleusercontent.com";
 const ORIGIN = "https://api.test";
@@ -321,4 +322,68 @@ test("公開名額：CORS 只放行指定網站；壞參數回 400；預檢請�
   const pre2 = await call("OPTIONS", "/api/public/availability", { headers: { origin: "https://evil.example" } });
   assert.equal(pre2.headers.get("access-control-allow-origin"), null);
   assert.equal((await call("GET", "/api/public/nothing")).status, 404);
+});
+
+// ---------- S6：端到端（下單 → 佔名額 → 付款通知 → 已付款 → 後台改狀態 → 取消還名額） ----------
+test("端到端：建梯次→查名額→下單佔位→額滿擋下→付款通知→已付款→後台改期→取消還名額→再訂得到", async () => {
+  const KEY = "k".repeat(32), IV = "i".repeat(16), MER = "E2EMER";
+  const sent = [];
+  const { env, call, login, raw } = setup({ ORDERS_OPEN: "true", PAYUNI_MERCHANT_ID: MER, PAYUNI_HASH_KEY: KEY, PAYUNI_HASH_IV: IV, __mailer: { async send(m) { sent.push(m); return { sent: true }; } } });
+  const site = { origin: "https://divegreenisland.com" };
+  const day = new Date(Date.now() + 20 * 86400000 + 8 * 3600000).toISOString().slice(0, 10);
+  const owner = (await login("owner@example.com")).cookie;
+
+  // 後台建梯次：體驗潛水 4 位
+  const mk = await call("POST", "/api/sessions", { cookie: owner, body: { brand: "GI", item_code: "dsd", title: "體驗潛水", start_date: day, start_time: "09:00", capacity: 4 } });
+  assert.equal(mk.status, 201, mk.text);
+  const av = async () => (await call("GET", `/api/public/availability?brand=GI&from=${day}&to=${day}`, { headers: site })).data.sessions[0];
+  assert.equal((await av()).remaining, 4);
+
+  let ip = 0;
+  const place = (n) => call("POST", "/api/public/orders", { headers: { ...site, "cf-connecting-ip": "10.9.9." + (++ip) }, body: {
+    brand: "GI", date: day, lang: "zh", website: "", lines: [{ id: "dsd", a: 0, b: n }], participants: [],
+    contact: { name: "王小明", phone: "0912-345-678", email: "guest@example.com", birthday: "1990-01-01", emergencyName: "媽", emergencyPhone: "0922-333-444" } } });
+
+  // 下單 3 位 → 剩 1；再訂 2 位 → 額滿擋下、名額不變
+  const o1 = await place(3);
+  assert.equal(o1.status, 201, o1.text);
+  assert.equal(o1.data.total, 7500);
+  assert.equal((await av()).remaining, 1);
+  assert.equal((await place(2)).status, 409);
+  assert.equal((await av()).remaining, 1);
+
+  // 後台看得到這筆待付款訂單
+  const list = await call("GET", "/api/orders", { cookie: owner });
+  assert.equal(list.data.orders.length, 1);
+  assert.equal(list.data.orders[0].status, "pending");
+  const id = list.data.orders[0].id;
+
+  // 付款通知（PAYUNi → Worker）→ 已付款＋寄確認信
+  sent.length = 0;
+  const info = await pEnc({ Status: "SUCCESS", MerID: MER, MerTradeNo: o1.data.order_no.replace("-", ""), TradeNo: "PU-E2E-1", TradeAmt: 7500, TradeStatus: "1" }, KEY, IV);
+  const nres = await worker.fetch(new Request(ORIGIN + "/api/payuni/notify", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ Status: "SUCCESS", MerID: MER, EncryptInfo: info, HashInfo: await pHash(info, KEY, IV) }).toString() }), env);
+  assert.equal(nres.status, 200);
+  let detail = (await call("GET", `/api/orders/${id}`, { cookie: owner })).data;
+  assert.equal(detail.order.status, "paid");
+  assert.ok(detail.order.paid_at);
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].to, "guest@example.com");
+  assert.ok(detail.events.some((e) => e.kind === "payment" && e.text.includes("已付款")));
+
+  // 後台改狀態：改期申請 → 取消；取消後名額還回、不能再改
+  assert.equal((await call("POST", `/api/orders/${id}/status`, { cookie: owner, body: { status: "reschedule", note: "客人要改期" } })).status, 200);
+  assert.equal((await av()).remaining, 1, "改期申請不還名額");
+  assert.equal((await call("POST", `/api/orders/${id}/status`, { cookie: owner, body: { status: "cancelled", note: "取消" } })).status, 200);
+  assert.equal((await av()).remaining, 4, "取消後 3 位名額還回");
+  assert.equal(raw.prepare("SELECT reserved FROM sessions").get().reserved, 0);
+  assert.equal((await call("POST", `/api/orders/${id}/status`, { cookie: owner, body: { status: "paid" } })).status, 409);
+  detail = (await call("GET", `/api/orders/${id}`, { cookie: owner })).data;
+  assert.deepEqual(detail.events.map((e) => e.kind), ["created", "email", "payment", "email", "status", "status"]);
+
+  // 名額還回後，別人又訂得到
+  const o3 = await place(4);
+  assert.equal(o3.status, 201, o3.text);
+  assert.equal((await av()).remaining, 0);
+  assert.equal(o3.data.order_no.endsWith("-0002"), true);
 });

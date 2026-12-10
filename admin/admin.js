@@ -24,6 +24,16 @@
 
   const can = (p) => !!me && me.perms.includes(p);
   const tag = (s) => `<span class="tag s-${esc(s)}">${esc(STATUS[s] || s)}</span>`;
+  // 客人在預訂頁填的保險／名單資料（orders.details，JSON）；全部 esc() 後才顯示
+  const detailRows = (o) => {
+    let d = null;
+    try { d = o.details ? JSON.parse(o.details) : null; } catch { d = null; }
+    if (!d) return "";
+    const others = Array.isArray(d.others) ? d.others : [];
+    return `<dt>聯絡人生日</dt><dd class="num">${esc(d.birthday || "—")}</dd>` +
+      `<dt>緊急聯絡人</dt><dd>${esc((d.emergency && d.emergency.name) || "—")}　${esc((d.emergency && d.emergency.phone) || "")}</dd>` +
+      `<dt>其他參加者</dt><dd>${others.length ? others.map((p) => esc(p.name) + "（" + esc(p.birthday) + "）").join("<br>") : "—"}</dd>`;
+  };
   const hall = (h) => `<span class="hall">${esc(HALL[h] || h)}</span>`;
   const qs = () => (brand === "all" ? "" : "?brand=" + brand);
   const dt = (iso) => (iso ? new Date(iso).toLocaleString("zh-TW", { hour12: false, timeZone: "Asia/Taipei", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—");
@@ -146,7 +156,7 @@
       <dl class="kv" style="margin-top:12px"><dt>館別</dt><dd>${hall(o.brand)}</dd><dt>訂購人</dt><dd>${esc(o.contact_name)}</dd><dt>電話</dt><dd>${esc(o.contact_phone || "—")}</dd>
       <dt>Email</dt><dd>${esc(o.contact_email)}</dd><dt>LINE</dt><dd>${esc(o.contact_line_id || "—")}</dd><dt>出發日期</dt><dd class="num">${esc(o.travel_date || "—")}</dd>
       <dt>人數</dt><dd>${o.pax} 人</dd><dt>來源編碼</dt><dd class="num">${esc(o.source || "—")}</dd>
-      <dt>付款方式</dt><dd>${esc(METHOD[o.payment_method] || "—")}${o.bank_last5 ? "（末五碼 " + esc(o.bank_last5) + "）" : ""}</dd><dt>備註</dt><dd>${esc(o.note || "—")}</dd></dl>
+      <dt>付款方式</dt><dd>${esc(METHOD[o.payment_method] || "—")}${o.bank_last5 ? "（末五碼 " + esc(o.bank_last5) + "）" : ""}</dd><dt>備註</dt><dd>${esc(o.note || "—")}</dd>${detailRows(o)}</dl>
       <div class="scroll" style="margin-top:14px"><table><thead><tr><th>品項</th><th class="r">單價</th><th class="r">數量</th><th class="r">小計</th></tr></thead><tbody>
       ${d.items.map((i) => `<tr><td>${esc(i.item_name)}</td><td class="num r">${fmt(i.unit_price)}</td><td class="num r">${i.quantity}</td><td class="num r">${fmt(i.line_total)}</td></tr>`).join("")}
       <tr><td colspan="3"><b>合計</b></td><td class="num r"><b>${fmt(o.total_amount)}</b></td></tr></tbody></table></div></div>
