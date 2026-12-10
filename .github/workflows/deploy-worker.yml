@@ -1,0 +1,85 @@
+name: 部署後台 Worker（Cloudflare）
+# 只在 worker/ 或這個檔案有變動時才跑；網站本身（GitHub Pages）由 deploy.yml 負責，兩邊互不影響。
+# 需要 GitHub Actions secrets：CLOUDFLARE_API_TOKEN、CLOUDFLARE_ACCOUNT_ID（已存在；這份流程不讀取、不印出它們的值）。
+#
+# 流程：
+#   1. 安裝並檢查 schema（不用 Cloudflare 金鑰）
+#   2. 確認 D1 資料庫 thereef-db 存在（沒有就建立，Token 已含 D1 Edit）
+#   3. 套用 worker/migrations（遠端 D1）
+#   4. 部署 Worker thereef-api
+#   5. 打健康檢查端點確認真的上線
+on:
+  push:
+    branches: [main]
+    paths:
+      - "worker/**"
+      - ".github/workflows/deploy-worker.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deploy-worker
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: worker
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: worker/package-lock.json
+      - run: npm ci
+      - name: 資料表 schema 檢查（訂單編號 GI／LD、館別、email 小寫等限制）
+        run: npm test
+
+      - name: 確認 Cloudflare 金鑰已設定（只檢查有沒有，不印內容）
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          missing=0
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::error::GitHub secret CLOUDFLARE_API_TOKEN 是空的"; missing=1; }
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || { echo "::error::GitHub secret CLOUDFLARE_ACCOUNT_ID 是空的"; missing=1; }
+          exit $missing
+
+      - name: 確認（或建立）D1 資料庫 thereef-db，產生部署設定
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node scripts/prepare-ci-config.mjs
+
+      - name: 套用資料表 migration（遠端 D1）
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler d1 migrations apply thereef-db --remote --config wrangler.generated.jsonc
+
+      - name: 部署 Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy --config wrangler.generated.jsonc
+
+      - name: 健康檢查
+        run: |
+          url="https://thereef-api.thereef-divingresort.workers.dev/health"
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            code=$(curl -sS -o body.json -w "%{http_code}" "$url" || true)
+            echo "第 $i 次：HTTP $code"
+            if [ "$code" = "200" ] && grep -q '"ok":true' body.json; then
+              cat body.json; echo
+              exit 0
+            fi
+            sleep 6
+          done
+          echo "::error::健康檢查失敗：$url"
+          cat body.json 2>/dev/null || true
+          exit 1

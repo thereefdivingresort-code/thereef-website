@@ -1,0 +1,16 @@
+{
+  "name": "thereef-worker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "綠芙 後台 Worker（Cloudflare Workers + D1）。與網站（GitHub Pages）分開部署。",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "test": "node scripts/check-schema.mjs",
+    "migrate:local": "wrangler d1 migrations apply thereef-db --local",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.165.0"
+  }
+}

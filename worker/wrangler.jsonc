@@ -1,0 +1,20 @@
+// 綠芙 後台 Worker 設定。
+// 部署網址：https://thereef-api.thereef-divingresort.workers.dev（子網域 thereef-divingresort 是 Cloudflare 帳號的）。
+// database_id 在這裡是佔位值：.github/workflows/deploy-worker.yml 部署時會查出（或建立）名為 thereef-db 的 D1，
+// 把真正的 id 寫進 CI 當下產生的 wrangler.generated.jsonc（不會 commit）。D1 的 id 不是機密。
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "thereef-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-20",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "thereef-db",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
