@@ -5,6 +5,7 @@ import Pricing from "../../../src/assets/js/pricing.js";
 import { HttpError, json, readJson, taipei } from "../http.js";
 import { BRANDS } from "../perms.js";
 import { corsHeaders, originAllowed } from "./public.js";
+import { sendOrderMail } from "../mailer.js";
 
 const ITEMS = Pricing.index(prices);
 // 龍洞館可訂的項目（ld-booking.js）：體驗潛水、Fun Dive、PADI 課程、進修、裝備租借
@@ -99,8 +100,13 @@ function parseOthers(b) {
 }
 
 // 訂單編號 SQL：館別＋台灣日期＋「-」＋四位流水號（取自同一個 batch 裡剛更新的 order_counters）
+async function sha256Hex(text) {
+  const d = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
+  return [...d].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
 const ORDER_NO_SQL = "(SELECT ?1 || ?2 || '-' || printf('%04d', last_seq) FROM order_counters WHERE brand = ?1 AND day = ?2)";
 
+export { sha256Hex };
 export async function createOrder({ request, env }) {
   const cors = corsHeaders(request, env, "GET, POST, OPTIONS");
   if (String(env.ORDERS_OPEN).toLowerCase() !== "true") throw new HttpError(503, "orders_closed", "線上下單尚未開放");
@@ -153,6 +159,8 @@ export async function createOrder({ request, env }) {
   const sessionOf = new Map(reserve.map((r) => [r.id, r.sessionId]));
 
   const day = taipei().ymdCompact;
+  const payToken = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, "0")).join("");
+  const payTokenHash = await sha256Hex(payToken);
   const details = JSON.stringify({ birthday: contact.birthday, emergency: { name: contact.emergencyName, phone: contact.emergencyPhone }, others });
   const stmts = [];
   stmts.push(env.DB.prepare(
@@ -167,9 +175,9 @@ export async function createOrder({ request, env }) {
   const orderIdx = stmts.length;
   stmts.push(env.DB.prepare(
     `INSERT INTO orders (order_no, brand, status, travel_date, contact_name, contact_email, contact_phone, contact_line_id, lang,
-                         total_amount, pax, source, payment_method, note, details)
-     VALUES (${ORDER_NO_SQL}, ?1, 'pending', ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14)`
-  ).bind(brand, day, date, contact.name, contact.email, contact.phone, contact.lineId || null, lang, total, pax, source, method, note || null, details));
+                         total_amount, pax, source, payment_method, note, details, pay_token_hash)
+     VALUES (${ORDER_NO_SQL}, ?1, 'pending', ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15)`
+  ).bind(brand, day, date, contact.name, contact.email, contact.phone, contact.lineId || null, lang, total, pax, source, method, note || null, details, payTokenHash));
   for (const l of lines) {
     stmts.push(env.DB.prepare(
       `INSERT INTO order_items (order_id, session_id, item_code, item_name, quantity, unit_price, line_total, participants, detail)
@@ -192,5 +200,6 @@ export async function createOrder({ request, env }) {
   }
   const orderId = results[orderIdx].meta.last_row_id;
   const o = await env.DB.prepare("SELECT order_no FROM orders WHERE id = ?1").bind(orderId).first();
-  return json({ ok: true, order_no: o.order_no, total, pax, status: "pending" }, 201, cors);
+  await sendOrderMail(env, orderId, "new_order"); // 沒設定寄信服務時只記錄、不寄；失敗不影響訂單
+  return json({ ok: true, order_no: o.order_no, total, pax, status: "pending", pay_token: payToken }, 201, cors);
 }

@@ -12,6 +12,7 @@ import { addMember, listMembers, updateMember } from "./routes/members.js";
 import { ROLE_PERMS } from "./perms.js";
 import { availability, corsHeaders } from "./routes/public.js";
 import { createOrder } from "./routes/public-orders.js";
+import { createPayment, payuniNotify, payuniReturn } from "./routes/payments.js";
 
 // [方法, 路徑樣式, 處理函式]；:id 會放進 params。
 const ROUTES = [
@@ -68,6 +69,9 @@ async function handleApi(request, env, url) {
   if (pathname === "/api/config" && method === "GET") {
     return json({ googleClientId: env.GOOGLE_CLIENT_ID || "", configured: !!(env.GOOGLE_CLIENT_ID && env.SESSION_SECRET) });
   }
+  // 金流伺服器呼叫的端點（不是瀏覽器跨站、沒有 Origin；靠 HashInfo 簽章驗證），放在後台來源檢查之前
+  if (method === "POST" && pathname === "/api/payuni/notify") return payuniNotify({ request, env, url });
+  if (method === "POST" && pathname === "/api/payuni/return") return payuniReturn({ request, env, url });
   // 公開端點（不需登入；自己處理 CORS／來源檢查），必須放在後台來源檢查之前
   if (pathname.startsWith("/api/public/")) return handlePublic(request, env, url);
   if (method !== "GET") assertSameSiteWrite(request, url);
@@ -96,6 +100,7 @@ async function handleApi(request, env, url) {
 const PUBLIC_ROUTES = {
   "GET /api/public/availability": availability,
   "POST /api/public/orders": createOrder,
+  "POST /api/public/pay": createPayment,
 };
 
 async function handlePublic(request, env, url) {

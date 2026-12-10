@@ -137,6 +137,9 @@ jobs:
               code=$(curl -sS -o order.json -w '%{http_code}' -X POST -H 'Origin: https://divegreenisland.com' -H 'Content-Type: application/json' -d '{}' "$base/api/public/orders")
               echo "公開下單（ORDERS_OPEN=false 時應為 503 orders_closed；開了之後空資料應為 400）：HTTP $code $(head -c 120 order.json)"
               case "$code" in 503|400) ;; *) echo "::error::公開下單端點回應不是預期的 503／400"; exit 1;; esac
+              code=$(curl -sS -o notify.json -w '%{http_code}' -X POST -H 'Content-Type: application/x-www-form-urlencoded' -d 'EncryptInfo=00&HashInfo=00' "$base/api/payuni/notify")
+              echo "PAYUNi 付款通知端點（沒設定金鑰時應為 503；設定後亂送應為 400）：HTTP $code $(head -c 120 notify.json)"
+              case "$code" in 503|400) ;; *) echo "::error::付款通知端點回應不是預期的 503／400"; exit 1;; esac
               exit 0
             fi
             sleep 6

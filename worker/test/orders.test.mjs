@@ -71,8 +71,8 @@ test("成功下單：伺服器重算總價、編號 GI＋日期＋流水號、�
   assert.equal(items.length, 4);
   assert.equal(items.reduce((s, i) => s + i.line_total, 0), o.total_amount);
   assert.deepEqual({ ...items[1] }, { item_code: "fun-shore", quantity: 6, unit_price: 1450, line_total: 8700, participants: 2 });
-  const ev = raw.prepare("SELECT kind, actor FROM order_events").all();
-  assert.deepEqual(ev.map((e) => ({ ...e })), [{ kind: "created", actor: "system" }]);
+  const ev = raw.prepare("SELECT kind, actor FROM order_events ORDER BY id").all();
+  assert.deepEqual(ev.map((e) => ({ ...e })), [{ kind: "created", actor: "system" }, { kind: "email", actor: "system" }], "沒設定寄信服務：新訂單通知只記錄在紀錄裡");
   // 第二筆同館同日 → 0002；龍洞館另外從 0001
   assert.equal((await post(body())).data.order_no, `GI${DAY}-0002`);
   const ld = await post(body({ brand: "LD", lines: [{ id: "dsd", a: 0, b: 1 }] }));
