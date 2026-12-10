@@ -49,9 +49,12 @@ jobs:
           for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID; do
             val="${!name}"
             if [ -z "$val" ]; then echo "::error::GitHub secret $name 是空的"; missing=1; continue; fi
-            # 只數「空白、換行、非英數符號以外字元」有幾個，不印內容
-            odd=$(printf '%s' "$val" | tr -d '!-~' | wc -c)
-            if [ "$odd" -gt 0 ]; then echo "::warning::GitHub secret $name 含 $odd 個空白／換行／非 ASCII 字元（部署時已自動去除；建議重新貼上乾淨的值）"; fi
+            # 只回報各類字元的「數量」與清理後長度，不印內容
+            ws=$(printf '%s' "$val" | LC_ALL=C tr -cd '[:space:]' | wc -c)
+            hi=$(printf '%s' "$val" | LC_ALL=C tr -cd '\200-\377' | wc -c)
+            clean=$(printf '%s' "$val" | LC_ALL=C tr -cd '!-~' | wc -c)
+            echo "$name：空白／換行 $ws 個、非 ASCII 位元組 $hi 個、清理後長度 $clean"
+            if [ "$ws" -gt 0 ] || [ "$hi" -gt 0 ]; then echo "::warning::GitHub secret $name 含空白／換行／非 ASCII 字元（部署時已自動去除；建議重新貼上乾淨的值）"; fi
           done
           exit $missing
 
