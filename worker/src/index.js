@@ -10,7 +10,6 @@ import { dashboard } from "./routes/dashboard.js";
 import { checkDraft, discardDraft, listPrices, publishDraft, publishedPrices, saveDraft } from "./routes/prices.js";
 import { createSession, listSessions, saveCapacities, setOpen } from "./routes/sessions.js";
 import { addMember, listMembers, updateMember } from "./routes/members.js";
-import { sendTestMail } from "./routes/mail-test.js";
 import { ROLE_PERMS } from "./perms.js";
 import { availability, corsHeaders } from "./routes/public.js";
 import { createOrder } from "./routes/public-orders.js";
@@ -36,7 +35,6 @@ const ROUTES = [
   ["GET", "/api/members", listMembers],
   ["POST", "/api/members", addMember],
   ["PATCH", "/api/members/:id", updateMember],
-  ["POST", "/api/mail/test", sendTestMail],
 ];
 
 function match(method, pathname) {

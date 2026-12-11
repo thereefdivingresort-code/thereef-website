@@ -330,8 +330,6 @@
         <td data-l="狀態"><button class="btn ${m.is_active ? "ghost" : ""} sm" type="button" data-action="active" data-id="${m.id}" data-to="${m.is_active ? 0 : 1}">${m.is_active ? "啟用中（按此停用）" : "已停用（按此啟用）"}</button></td>
         <td data-l="上次登入" class="num mini">${dt(m.last_login_at)}</td></tr>`).join("")}</tbody></table></div>
       <p class="mini" style="margin:12px 0 0">成員用 Gmail 登入，密碼與兩步驟驗證由 Google 處理；後台只檢查 email 是否在名單內。停用後立刻不能再用。</p></div>
-      <div class="card"><b>寄信測試</b><p class="mini" style="margin:8px 0 12px">按下後會寄一封測試信到店家信箱，並在這裡顯示成功或失敗原因。不會建立訂單、不會動到價格。</p>
-        <button class="btn sm" type="button" data-action="mailtest">寄一封測試信</button></div>
       <details class="card"><summary><b>加入成員</b></summary><form data-form="newmember" class="form" style="margin-top:12px">
         <label>Gmail／Google 帳號 email<input name="email" type="email" required maxlength="120" autocomplete="off"></label>
         <label>名稱（可不填）<input name="display_name" maxlength="40"></label>
@@ -421,13 +419,6 @@
     else if (a === "pediscard") {
       if (!confirm("確定要放棄這份草稿？修改的內容會全部丟掉。")) return;
       await api("DELETE", "/api/prices/draft"); peResetAll(); await vPrices(); flash("已放棄草稿");
-    }
-    else if (a === "mailtest") {
-      b.disabled = true;
-      try {
-        const r = await api("POST", "/api/mail/test");
-        flash(r.ok ? `已寄出測試信到 ${r.to}，請到信箱確認（也看一下垃圾信匣）。` : r.message, !r.ok);
-      } finally { b.disabled = false; }
     }
     else if (a === "active") {
       if (!confirm(b.dataset.to === "1" ? "確定要啟用這位成員？" : "確定要停用這位成員？停用後立刻不能登入。")) return;
