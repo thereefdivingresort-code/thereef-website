@@ -481,3 +481,39 @@ test("端到端：建梯次→查名額→下單佔位→額滿擋下→付款�
   assert.equal((await av()).remaining, 0);
   assert.equal(o3.data.order_no.endsWith("-0002"), true);
 });
+
+test("寄測試信：只有擁有者；只寄到店家信箱；缺設定或寄失敗會說原因，不影響別的", async () => {
+  // 1) 沒設定寄信服務：回「還不能寄」並列出缺什麼
+  const none = setup();
+  const o0 = await none.login("owner@example.com");
+  const r0 = await none.call("POST", "/api/mail/test", { cookie: o0.cookie });
+  assert.equal(r0.status, 200);
+  assert.equal(r0.data.ok, false);
+  assert.match(r0.data.message, /RESEND_API_KEY/);
+  assert.match(r0.data.message, /MAIL_FROM/);
+
+  // 2) 有寄信器：成功寄到店家信箱（不能指定收件人）
+  const sent = [];
+  const { env, call, login } = setup({ NOTIFY_EMAIL: "shop@example.com", __mailer: { name: "fake", async send(m) { sent.push(m); return { sent: true }; } } });
+  const o = await login("owner@example.com");
+  const ok = await call("POST", "/api/mail/test", { body: { to: "evil@example.com" }, cookie: o.cookie });
+  assert.equal(ok.status, 200);
+  assert.deepEqual([ok.data.ok, ok.data.sent, ok.data.to], [true, true, "shop@example.com"]);
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].to, "shop@example.com", "收件人固定是店家信箱，不吃請求內容");
+  assert.match(sent[0].subject, /寄信測試/);
+
+  // 3) 館長、未登入都不行
+  await call("POST", "/api/members", { body: { email: "mgr@example.com", role: "manager" }, cookie: o.cookie });
+  const mgr = await login("mgr@example.com");
+  assert.equal((await call("POST", "/api/mail/test", { cookie: mgr.cookie })).status, 403);
+  assert.equal((await call("POST", "/api/mail/test")).status, 401);
+  assert.equal(sent.length, 1, "沒權限的人不會觸發寄信");
+
+  // 4) 寄信服務報錯：把原因帶回畫面，不丟 500
+  env.__mailer = { name: "broken", async send() { throw new Error("Resend 403 domain not verified"); } };
+  const bad = await call("POST", "/api/mail/test", { cookie: o.cookie });
+  assert.equal(bad.status, 200);
+  assert.equal(bad.data.ok, false);
+  assert.match(bad.data.message, /寄送失敗：Resend 403/);
+});
