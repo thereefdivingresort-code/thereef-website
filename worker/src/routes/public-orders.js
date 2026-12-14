@@ -108,6 +108,7 @@ async function sha256Hex(text) {
 const ORDER_NO_SQL = "(SELECT ?1 || ?2 || '-' || printf('%04d', last_seq) FROM order_counters WHERE brand = ?1 AND day = ?2)";
 
 export { sha256Hex };
+export const MAX_PENDING = 2;
 export async function createOrder({ request, env }) {
   const cors = corsHeaders(request, env, "GET, POST, OPTIONS");
   if (String(env.ORDERS_OPEN).toLowerCase() !== "true") throw new HttpError(503, "orders_closed", "線上下單尚未開放");
@@ -142,6 +143,16 @@ export async function createOrder({ request, env }) {
   const lines = priceLines(brand, body.lines);
   const total = lines.reduce((s, l) => s + l.lineTotal, 0);
   const pax = Math.max(1, ...lines.map((l) => l.people));
+
+  // 防假訂單占名額（Ambre 12/15）：同一支電話（比對末 9 碼）或同一個 Email，同時最多 MAX_PENDING 筆待付款（兩館合計）
+  const phone9 = String(contact.phone || "").replace(/\D/g, "").slice(-9);
+  const pending = await env.DB.prepare(
+    `SELECT COUNT(*) AS n FROM orders WHERE status = 'pending' AND (lower(contact_email) = lower(?1)
+       OR (length(?2) = 9 AND substr(replace(replace(replace(replace(replace(contact_phone, '-', ''), ' ', ''), '+', ''), '(', ''), ')', ''), -9) = ?2))`
+  ).bind(contact.email, phone9).first();
+  if (pending && pending.n >= MAX_PENDING) {
+    throw new HttpError(409, "too_many_pending", `你已經有 ${MAX_PENDING} 筆還沒付款的訂單。請先完成付款，或等未付款的訂單逾時自動取消後再下新訂單`);
+  }
 
   // 需要佔名額的項目：同一項目的人數加總；當天有這個項目的梯次才佔（沒有梯次＝不管名額，同預訂頁的規則）
   const need = new Map();

@@ -3,7 +3,7 @@
 //   - 編號是流水號、容易猜，所以一定要配電話末 4 碼；兩個都對才回資料
 //   - 編號不存在、電話不對 → 回一模一樣的「查不到」，不讓人分辨是哪個錯（避免拿來試哪些編號存在）
 //   - 速率限制：同一個 IP 10 分鐘最多 15 次；同一張訂單 10 分鐘最多 5 次（擋住猜 4 碼）；全站 10 分鐘最多 600 次
-//   - 鎖定（Ambre 12/15）：同一張訂單 24 小時內錯 10 次 → 鎖 24 小時，連對的也查不到（客人請加 LINE）
+//   - 鎖定（Ambre 12/15 改）：同一張訂單 24 小時內錯 5 次 → 鎖 24 小時，連對的也查不到（客人請加 LINE）
 //   - 只回：訂單編號、館別、出發日、顯示用狀態。不回姓名、電話、Email、金額、項目
 //   - 只放行網站來源（ALLOWED_ORIGINS）；用 POST＋JSON，查詢內容不會出現在網址或伺服器紀錄裡
 // 不受 ORDERS_OPEN 影響（純讀取）；沒開放下單時本來就查不到任何訂單。
@@ -11,7 +11,7 @@ import { HttpError, json, readJson } from "../http.js";
 import { corsHeaders, originAllowed } from "./public.js";
 import { hit, ipKey } from "./public-orders.js";
 
-const LIMITS = { perIp: 15, perOrder: 5, global: 600, windowSec: 600, lockFails: 10, lockUnits: 144 }; // 144 × 10 分鐘 = 24 小時
+const LIMITS = { perIp: 15, perOrder: 5, global: 600, windowSec: 600, lockFails: 5, lockUnits: 144 }; // 144 × 10 分鐘 = 24 小時
 
 // 錯誤次數與鎖定都放在 rate_limits：bucket 存「到期的那一格（10 分鐘一格）」，到期前不會被清掉
 async function failCount(env, orderNo, now) {
@@ -77,12 +77,11 @@ export async function orderStatus({ request, env }) {
   if (!orderNo || !/^\d{4}$/.test(p4)) {
     return json({ ok: false, error: "bad_input", message: "請輸入正確的訂單編號（例 GI20261210-0001）和電話末 4 碼" }, 400, cors);
   }
+  if (await lockedUntil(env, orderNo, bucket)) return lockedRes(cors);
   // 同一張訂單的嘗試次數（不管對錯都算），擋住有人換 IP 一直猜 4 碼
   if ((await hit(env, "qs-ord:" + orderNo, bucket)) > LIMITS.perOrder) {
     return json({ ok: false, error: "rate_limited", message: "這張訂單查詢太頻繁，請 10 分鐘後再試，或加 LINE 詢問" }, 429, cors);
   }
-
-  if (await lockedUntil(env, orderNo, bucket)) return lockedRes(cors);
 
   const o = await env.DB.prepare("SELECT order_no, brand, status, travel_date, contact_phone FROM orders WHERE order_no = ?1")
     .bind(orderNo).first();

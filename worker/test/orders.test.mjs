@@ -15,7 +15,9 @@ const DATE = addDays(TODAY, 30);
 const DAY = taipei().ymdCompact;
 let ipSeq = 0;
 
+let seq = 0;
 function setup(extraEnv = {}) {
+  seq = 0;
   const { db, raw } = makeDb();
   const env = { DB: db, SESSION_SECRET: "test-secret-0123456789", ORDERS_OPEN: "true", ...extraEnv };
   async function post(body, { origin = SITE, ip, type = "application/json", raw: rawBody } = {}) {
@@ -35,8 +37,10 @@ function addSession(raw, { brand = "GI", item = "dsd", date = DATE, cap = 6, res
   return Number(r.lastInsertRowid);
 }
 const contact = { name: "王小明", phone: "0912-345-678", email: "Test@Example.com", birthday: "1990-01-01", emergencyName: "王媽媽／母親", emergencyPhone: "0922-333-444" };
+// 每一筆預設換一個電話／Email（同一人最多 2 筆待付款，見下面的測試）；每個測試的第一筆維持原本的資料
+const nextContact = () => (seq++ === 0 ? contact : { ...contact, phone: "0933-" + String(100000 + seq).slice(-6), email: `t${seq}@example.com` });
 const body = (over = {}) => ({
-  brand: "GI", date: DATE, lang: "zh", contact, participants: [{ name: "王小華", birthday: "1992-02-02" }],
+  brand: "GI", date: DATE, lang: "zh", contact: nextContact(), participants: [{ name: "王小華", birthday: "1992-02-02" }],
   lines: [{ id: "dsd", a: 0, b: 2 }], note: "近視 400 度", source: "IG-PIN", payment_method: "transfer", website: "", ...over,
 });
 const reserved = (raw, id) => raw.prepare("SELECT reserved FROM sessions WHERE id = ?").get(id).reserved;
@@ -281,4 +285,22 @@ test("預檢請求：POST 與 content-type 允許給名單內的網站", async (
   assert.equal(res.status, 204);
   assert.match(res.headers.get("access-control-allow-methods"), /POST/);
   assert.match(res.headers.get("access-control-allow-headers"), /content-type/);
+});
+
+test("防假訂單：同一支電話或同一個 Email 最多 2 筆待付款（兩館合計）；取消後可以再下（Ambre 12/15）", async () => {
+  const { post, raw } = setup();
+  const same = { ...contact, phone: "+886 955-111-222", email: "Same@Example.com" };
+  assert.equal((await post(body({ contact: same }))).status, 201);
+  const ld = await post(body({ contact: { ...same, email: "other@example.com" }, brand: "LD", lines: [{ id: "dsd", a: 0, b: 1 }] }));
+  assert.equal(ld.status, 201, ld.text);
+  const byPhone = await post(body({ contact: { ...same, phone: "0955-111-222", email: "x@example.com" } }));
+  assert.equal(byPhone.status, 409);
+  assert.equal(byPhone.data.error, "too_many_pending");
+  // Email：第一筆 + 這一筆＝2 筆同 Email → 第三筆同 Email 被擋（電話不同也一樣）
+  assert.equal((await post(body({ contact: { ...same, phone: "0977-000-000", email: "same@example.com" } }))).status, 201);
+  const byEmail = await post(body({ contact: { ...same, phone: "0988-000-000", email: "SAME@example.com" } }));
+  assert.equal(byEmail.data.error, "too_many_pending");
+  raw.prepare("UPDATE orders SET status = 'cancelled' WHERE id = (SELECT MIN(id) FROM orders)").run();
+  assert.equal((await post(body({ contact: { ...same, email: "z@example.com" } }))).status, 201, "取消一筆後同電話可以再下");
+  assert.equal((await post(body({ contact: { ...contact, phone: "0966-222-333", email: "new@example.com" } }))).status, 201);
 });

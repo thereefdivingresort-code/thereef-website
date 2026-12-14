@@ -79,13 +79,15 @@ test("格式不對 → 400；別的網站來源 → 403；不是 JSON → 415", 
   assert.equal((await q({}, { type: "text/plain" })).status, 415);
 });
 
-test("同一張訂單 10 分鐘內最多試 5 次（換 IP 也一樣），第 6 次就算猜對也擋", async () => {
+test("同一張訂單錯 4 次還是「查不到」，第 5 次就鎖住；換 IP 也一樣", async () => {
   const { insert, q } = setup();
   insert("GI20261210-0001");
-  for (let i = 0; i < 5; i++) assert.equal((await q({ order_no: "GI20261210-0001", phone_last4: String(1000 + i) })).status, 404);
-  const r = await q({ order_no: "GI20261210-0001", phone_last4: "5678" });
-  assert.equal(r.status, 429);
-  assert.equal(r.data.error, "rate_limited");
+  for (let i = 0; i < 4; i++) assert.equal((await q({ order_no: "GI20261210-0001", phone_last4: String(1000 + i) })).status, 404);
+  const fifth = await q({ order_no: "GI20261210-0001", phone_last4: "1004" });
+  assert.equal(fifth.status, 429);
+  assert.equal(fifth.data.error, "locked");
+  const right = await q({ order_no: "GI20261210-0001", phone_last4: "5678" });
+  assert.equal(right.data.error, "locked");
 });
 
 test("同一個 IP 10 分鐘最多 15 次", async () => {
@@ -104,7 +106,7 @@ test("編號整理：大小寫、空白、有沒有 -", () => {
   assert.equal(normalizeOrderNo(123), null);
 });
 
-test("同一張訂單 24 小時內錯 10 次 → 鎖 24 小時，連對的也不給查；24 小時後解鎖（Ambre 12/15）", async () => {
+test("同一張訂單 24 小時內錯 5 次 → 鎖 24 小時，連對的也不給查；24 小時後解鎖（Ambre 12/15）", async () => {
   const { insert, q } = setup();
   insert("GI20261210-0001");
   const real = Date.now;
@@ -112,15 +114,11 @@ test("同一張訂單 24 小時內錯 10 次 → 鎖 24 小時，連對的也不
   Date.now = () => now;
   try {
     const wrong = () => q({ order_no: "GI20261210-0001", phone_last4: "0000" });
-    for (let i = 0; i < 5; i++) assert.equal((await wrong()).status, 404);
-    now += 11 * 60e3;
-    for (let i = 0; i < 4; i++) assert.equal((await wrong()).status, 404);
-    const tenth = await wrong();
-    assert.equal(tenth.status, 429);
-    assert.equal(tenth.data.error, "locked");
-    now += 11 * 60e3;
-    const right = await q({ order_no: "GI20261210-0001", phone_last4: "5678" });
-    assert.equal(right.data.error, "locked");
+    for (let i = 0; i < 3; i++) assert.equal((await wrong()).status, 404);
+    now += 5 * 3600e3; // 分散在 24 小時內也算
+    assert.equal((await wrong()).status, 404);
+    const fifth = await wrong();
+    assert.equal(fifth.data.error, "locked");
     now += 23 * 3600e3;
     assert.equal((await q({ order_no: "GI20261210-0001", phone_last4: "5678" })).data.error, "locked");
     now += 2 * 3600e3;
@@ -129,13 +127,21 @@ test("同一張訂單 24 小時內錯 10 次 → 鎖 24 小時，連對的也不
   } finally { Date.now = real; }
 });
 
-test("不存在的編號錯 10 次也一樣被鎖（看不出編號是不是真的）", async () => {
-  const { q } = setup();
+test("錯的次數超過 24 小時就重算", async () => {
+  const { insert, q } = setup();
+  insert("GI20261210-0001");
   const real = Date.now; let now = real(); Date.now = () => now;
   try {
-    for (let i = 0; i < 9; i++) { if (i === 5) now += 11 * 60e3; assert.equal((await q({ order_no: "GI20261210-0777", phone_last4: "1234" })).status, 404); }
-    assert.equal((await q({ order_no: "GI20261210-0777", phone_last4: "1234" })).data.error, "locked");
+    for (let i = 0; i < 4; i++) assert.equal((await q({ order_no: "GI20261210-0001", phone_last4: "0000" })).status, 404);
+    now += 25 * 3600e3;
+    for (let i = 0; i < 4; i++) assert.equal((await q({ order_no: "GI20261210-0001", phone_last4: "0000" })).status, 404);
   } finally { Date.now = real; }
+});
+
+test("不存在的編號錯 5 次也一樣被鎖（看不出編號是不是真的）", async () => {
+  const { q } = setup();
+  for (let i = 0; i < 4; i++) assert.equal((await q({ order_no: "GI20261210-0777", phone_last4: "1234" })).status, 404);
+  assert.equal((await q({ order_no: "GI20261210-0777", phone_last4: "1234" })).data.error, "locked");
 });
 
 test("下單回傳保留到：一般 48 小時，出發日在 3 天內 24 小時", async () => {

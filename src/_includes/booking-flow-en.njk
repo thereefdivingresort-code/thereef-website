@@ -82,7 +82,7 @@
         <section class="bk-card bk-stepcard" aria-labelledby="bk-s4-h">
           <h2 class="bk-title" id="bk-s4-h"><span class="bk-num">4</span>Payment</h2>
           <p class="bk-intro">Online card payment is coming soon. For now, please pay by <strong>bank transfer</strong> or <strong>PayPal</strong>. Prices are in New Taiwan Dollars (NT$).</p>
-          <p class="bk-paymsg" id="form-msg" role="status" aria-live="polite">First, {% if site.company.lineUrl %}message our <a class="bk-hl" href="{{ site.company.lineUrl }}" target="_blank" rel="noopener">LINE Official Account</a>{% else %}message our LINE Official Account{% endif %} with your departure date and the order summary on the right. <strong class="bk-hl">Please pay once we've confirmed availability.</strong> After paying, send us the last 5 digits of the account you paid from (or your PayPal receipt).</p>
+          <p class="bk-paymsg" id="form-msg" role="status" aria-live="polite">First, {% if site.company.lineUrl %}message our <a class="bk-hl" href="{{ site.company.lineUrl }}" target="_blank" rel="noopener">LINE Official Account</a>{% else %}message our LINE Official Account{% endif %} with your departure date and your order summary. <strong class="bk-hl">Please pay once we've confirmed availability.</strong> After paying, send us the last 5 digits of the account you paid from (or your PayPal receipt).</p>
           {%- set pay = site.payment %}
           <div class="bk-info bk-pay">
             <div><h3>International wire transfer</h3><p>{{ pay.intl.bank }}<br>Bank address: {{ pay.intl.address }}<br>A/C no. <b>{{ pay.intl.account }}</b><br>SWIFT code: <b>{{ pay.intl.swift }}</b><br>A/C name: {{ pay.intl.name }}</p></div>

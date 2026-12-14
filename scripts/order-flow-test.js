@@ -175,7 +175,7 @@ function liveCopy() {
     c.raw.prepare("UPDATE orders SET status = 'cancelled'").run();
     await c.page.click(".bk-paybtn");
     await c.page.waitForSelector(".bk-payerr", { timeout: 4000 }).catch(() => {});
-    ok("綠島館：訂單已取消時按刷卡 → 「已經不能再付款」、按鈕收起", ((await c.page.textContent(".bk-online")) || "").includes("不能再付款") && !(await c.page.isVisible(".bk-paybtn")), (await c.page.textContent(".bk-online")) + " / visible=" + (await c.page.isVisible(".bk-paybtn")));
+    ok("綠島館：訂單已取消時按刷卡 → 「可能已經付款，請查看確認信」、按鈕收起", ((await c.page.textContent(".bk-online")) || "").includes("可能已經付款") && !(await c.page.isVisible(".bk-paybtn")), (await c.page.textContent(".bk-online")) + " / visible=" + (await c.page.isVisible(".bk-paybtn")));
     await c.ctx.close();
   }
   {
