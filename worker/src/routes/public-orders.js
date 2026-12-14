@@ -37,12 +37,12 @@ function str(v, max) {
 }
 function bad(code, message) { return new HttpError(400, code, message); }
 
-async function ipKey(request) {
+export async function ipKey(request) {
   const ip = request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for") || "unknown";
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("thereef-rl|" + ip));
   return [...new Uint8Array(buf)].slice(0, 8).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
-async function hit(env, key, bucket) {
+export async function hit(env, key, bucket) {
   const r = await env.DB.prepare(
     `INSERT INTO rate_limits (key, bucket, hits) VALUES (?1, ?2, 1)
      ON CONFLICT(key) DO UPDATE SET hits = CASE WHEN bucket = ?2 THEN hits + 1 ELSE 1 END, bucket = ?2

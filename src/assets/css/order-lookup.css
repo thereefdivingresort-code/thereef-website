@@ -1,0 +1,32 @@
+/* 訂單查詢頁（/order/、/en/order/、/longdong/order/）：顏色照預訂頁 booking.css（深藍 #12355b、青 #2a8a9a、橘 #ec6b0c、米 #f5f3ee） */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #f5f3ee; color: #12355b; font-family: "Noto Sans TC", system-ui, sans-serif; font-size: 16px; line-height: 1.6; }
+a { color: #ec6b0c; font-weight: 700; }
+.ol-head { display: flex; align-items: center; justify-content: space-between; max-width: 720px; margin: 0 auto; padding: 20px 20px 0; }
+.ol-logo img { display: block; width: 160px; height: auto; }
+.ol-back { font-size: 14px; text-decoration: none; }
+.ol { max-width: 720px; margin: 0 auto; padding: 24px 20px 64px; }
+.ol-eyebrow { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: .08em; color: #2a8a9a; }
+.ol-h1 { margin: 6px 0 8px; font-size: 34px; line-height: 1.25; }
+.ol-intro { margin: 0 0 20px; color: #7a6a55; }
+.ol-card { background: #fff; border-radius: 20px; padding: 24px 26px; margin-bottom: 20px; }
+.ol-field { display: block; margin-bottom: 16px; }
+.ol-field span { display: block; margin-bottom: 6px; font-size: 15px; font-weight: 700; }
+.ol-field input { width: 100%; height: 50px; padding: 0 16px; border: 2px solid #d9d2c3; border-radius: 10px; background: #fff; color: #12355b; font: inherit; font-size: 17px; letter-spacing: .04em; }
+.ol-field input:focus { outline: none; border-color: #2a8a9a; box-shadow: 0 0 0 2px #2a8a9a33; }
+.ol-btn { width: 100%; height: 54px; border: 0; border-radius: 27px; background: #ec6b0c; color: #fff; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; }
+.ol-btn:hover, .ol-btn:focus-visible { filter: brightness(1.1); }
+.ol-btn:disabled { opacity: .6; cursor: wait; }
+.ol-msg { margin: 14px 0 0; padding: 12px 16px; border-radius: 10px; background: #fdeee2; color: #a2430a; font-size: 15px; }
+.ol-badge { display: inline-block; margin: 0 0 16px; padding: 6px 16px; border-radius: 999px; font-size: 18px; font-weight: 700; color: #fff; }
+.ol-badge.is-pending { background: #ec6b0c; }
+.ol-badge.is-paid { background: #5f7f5a; }
+.ol-badge.is-cancelled { background: #8b8b8b; }
+.ol-dl { margin: 0; display: grid; gap: 10px; }
+.ol-dl div { display: flex; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid #eee7da; }
+.ol-dl dt { flex: none; width: 96px; color: #7a6a55; }
+.ol-dl dd { margin: 0; font-weight: 700; letter-spacing: .02em; }
+.ol-hint { margin: 14px 0 0; font-size: 14px; color: #7a6a55; }
+.ol-hint:empty { display: none; }
+.ol-help { font-size: 14px; color: #7a6a55; }
+@media (max-width: 480px) { .ol-h1 { font-size: 28px; } .ol-card { padding: 20px 18px; } .ol-logo img { width: 130px; } }

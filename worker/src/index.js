@@ -13,6 +13,7 @@ import { addMember, listMembers, updateMember } from "./routes/members.js";
 import { ROLE_PERMS } from "./perms.js";
 import { availability, corsHeaders } from "./routes/public.js";
 import { createOrder } from "./routes/public-orders.js";
+import { orderStatus } from "./routes/order-status.js";
 import { createPayment, payuniNotify, payuniReturn } from "./routes/payments.js";
 
 // [方法, 路徑樣式, 處理函式]；:id 會放進 params。
@@ -107,6 +108,7 @@ const PUBLIC_ROUTES = {
   "GET /api/public/prices-published": publishedPrices,
   "POST /api/public/orders": createOrder,
   "POST /api/public/pay": createPayment,
+  "POST /api/public/order-status": orderStatus,
 };
 
 async function handlePublic(request, env, url) {
