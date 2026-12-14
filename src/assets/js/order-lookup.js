@@ -20,6 +20,7 @@
     bad: "Please enter a booking number like GI20261210-0001 and the last 4 digits of your phone.",
     notFound: "We couldn't find this booking. Please check the booking number and the last 4 digits of your phone.",
     limited: "Too many attempts. Please try again in 10 minutes, or message us on LINE.",
+    locked: "Too many wrong attempts for this booking, so checking is paused for 24 hours. Please message us on LINE with your booking number.",
     error: "Something went wrong. Please try again later, or message us on LINE.",
     checking: "Checking…", btn: "Check"
   } : {
@@ -35,6 +36,7 @@
     bad: "請輸入正確的訂單編號（例 GI20261210-0001）和電話末 4 碼。",
     notFound: "查不到這張訂單，請確認訂單編號和電話末 4 碼。",
     limited: "查詢太頻繁，請 10 分鐘後再試，或加 LINE 詢問。",
+    locked: "這張訂單輸入錯誤太多次，已暫停查詢 24 小時。請加 LINE 告訴我們訂單編號，我們幫你查。",
     error: "系統忙碌中，請稍後再試，或加 LINE 詢問。",
     checking: "查詢中…", btn: "查詢"
   };
@@ -85,7 +87,7 @@
       return res.json().catch(function () { return {}; }).then(function (d) { return { status: res.status, d: d }; });
     }).then(function (r) {
       if (r.status === 200 && r.d.ok) { show(r.d); p4.value = ""; return; }
-      say(r.status === 404 ? T.notFound : r.status === 429 ? T.limited : r.status === 400 ? T.bad : T.error);
+      say(r.status === 404 ? T.notFound : r.d.error === "locked" ? T.locked : r.status === 429 ? T.limited : r.status === 400 ? T.bad : T.error);
     }).catch(function () { say(T.error); })
       .then(function () { btn.disabled = false; btn.textContent = T.btn; });
   });

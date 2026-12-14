@@ -619,11 +619,18 @@
     ReefOrder.submit(payload).then(function (res) {
       sending = false; sentKey = key; window.__reefOrderResult = res; msg(3, "");
       flow.querySelectorAll(".js-order-no").forEach(function (el) { el.textContent = res.order_no; });
+      // W06 ①：第 4 步換成「線上刷卡」畫面（pay-client.js）
+      if (window.ReefPay) ReefPay.enhance(flow.querySelector('.bk-stepview[data-step="4"]'), Object.assign({ brand: "LD" }, res), { en: false });
       again();
     }, function (err) { sending = false; msg(3, err.message); });
     return false;
   }
   if (PAYMENT_LIVE) ReefOrder.mountHoneypot(flow);
+  // W06 ①：從 PAYUNi 付完被導回（?pay=ok|fail&order=…）→ 在第 1 步最上面顯示結果
+  if (PAYMENT_LIVE && window.ReefPay) {
+    var v1 = flow.querySelector('.bk-stepview[data-step="1"]');
+    if (v1) ReefPay.showReturn(v1.firstElementChild, { en: false, brand: "LD" });
+  }
   if (window.ResizeObserver) new ResizeObserver(function () { if (step > 1) layoutFlow(); }).observe(flow);
   function startSteps() { fromHash(); }
 

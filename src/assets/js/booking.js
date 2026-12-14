@@ -407,11 +407,18 @@
     ReefOrder.submit(payload).then((res) => {
       sending = false; sentKey = key; window.__reefOrderResult = res; msg(3, "");
       document.querySelectorAll(".js-order-no").forEach((el) => { el.textContent = res.order_no; });
+      // W06 ①：第 4 步換成「線上刷卡」畫面（pay-client.js）
+      if (window.ReefPay) ReefPay.enhance(document.querySelector('.bk-stepview[data-step="4"]'), Object.assign({ brand: "GI" }, res), { en: EN });
       again();
     }, (err) => { sending = false; msg(3, err.message); });
     return false;
   }
   if (PAYMENT_LIVE) ReefOrder.mountHoneypot(form);
+  // W06 ①：從 PAYUNi 付完被導回（?pay=ok|fail&order=…）→ 在第 1 步最上面顯示結果
+  if (PAYMENT_LIVE && window.ReefPay) {
+    const v1 = document.querySelector('.bk-stepview[data-step="1"]');
+    if (v1) ReefPay.showReturn(v1.firstElementChild, { en: EN, brand: "GI" });
+  }
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) go(Number(b.dataset.go)); });
   // 瀏覽器的上一頁／下一頁：只能回到已經填好的步驟
   window.addEventListener("popstate", () => {

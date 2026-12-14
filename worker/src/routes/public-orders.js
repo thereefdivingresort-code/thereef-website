@@ -6,6 +6,7 @@ import { HttpError, json, readJson, taipei } from "../http.js";
 import { BRANDS } from "../perms.js";
 import { corsHeaders, originAllowed } from "./public.js";
 import { sendOrderMail } from "../mailer.js";
+import { holdUntil } from "../expire.js";
 
 const ITEMS = Pricing.index(prices);
 // 龍洞館可訂的項目（ld-booking.js）：體驗潛水、Fun Dive、PADI 課程、進修、裝備租借
@@ -199,7 +200,7 @@ export async function createOrder({ request, env }) {
     throw e;
   }
   const orderId = results[orderIdx].meta.last_row_id;
-  const o = await env.DB.prepare("SELECT order_no FROM orders WHERE id = ?1").bind(orderId).first();
+  const o = await env.DB.prepare("SELECT order_no, created_at, travel_date FROM orders WHERE id = ?1").bind(orderId).first();
   await sendOrderMail(env, orderId, "new_order"); // 沒設定寄信服務時只記錄、不寄；失敗不影響訂單
-  return json({ ok: true, order_no: o.order_no, total, pax, status: "pending", pay_token: payToken }, 201, cors);
+  return json({ ok: true, order_no: o.order_no, total, pax, status: "pending", pay_token: payToken, hold_until: holdUntil(o.created_at, o.travel_date) }, 201, cors);
 }

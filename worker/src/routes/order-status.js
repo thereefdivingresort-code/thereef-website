@@ -3,6 +3,7 @@
 //   - 編號是流水號、容易猜，所以一定要配電話末 4 碼；兩個都對才回資料
 //   - 編號不存在、電話不對 → 回一模一樣的「查不到」，不讓人分辨是哪個錯（避免拿來試哪些編號存在）
 //   - 速率限制：同一個 IP 10 分鐘最多 15 次；同一張訂單 10 分鐘最多 5 次（擋住猜 4 碼）；全站 10 分鐘最多 600 次
+//   - 鎖定（Ambre 12/15）：同一張訂單 24 小時內錯 10 次 → 鎖 24 小時，連對的也查不到（客人請加 LINE）
 //   - 只回：訂單編號、館別、出發日、顯示用狀態。不回姓名、電話、Email、金額、項目
 //   - 只放行網站來源（ALLOWED_ORIGINS）；用 POST＋JSON，查詢內容不會出現在網址或伺服器紀錄裡
 // 不受 ORDERS_OPEN 影響（純讀取）；沒開放下單時本來就查不到任何訂單。
@@ -10,7 +11,28 @@ import { HttpError, json, readJson } from "../http.js";
 import { corsHeaders, originAllowed } from "./public.js";
 import { hit, ipKey } from "./public-orders.js";
 
-const LIMITS = { perIp: 15, perOrder: 5, global: 600, windowSec: 600 };
+const LIMITS = { perIp: 15, perOrder: 5, global: 600, windowSec: 600, lockFails: 10, lockUnits: 144 }; // 144 × 10 分鐘 = 24 小時
+
+// 錯誤次數與鎖定都放在 rate_limits：bucket 存「到期的那一格（10 分鐘一格）」，到期前不會被清掉
+async function failCount(env, orderNo, now) {
+  const r = await env.DB.prepare(
+    `INSERT INTO rate_limits (key, bucket, hits) VALUES (?1, ?2, 1)
+     ON CONFLICT(key) DO UPDATE SET hits = CASE WHEN bucket < ?3 THEN 1 ELSE hits + 1 END,
+                                    bucket = CASE WHEN bucket < ?3 THEN ?2 ELSE bucket END
+     RETURNING hits`
+  ).bind("qs-fail:" + orderNo, now + LIMITS.lockUnits, now).first();
+  return r ? r.hits : 1;
+}
+async function lockedUntil(env, orderNo, now) {
+  const r = await env.DB.prepare("SELECT bucket FROM rate_limits WHERE key = ?1").bind("qs-lock:" + orderNo).first();
+  return r && r.bucket >= now ? r.bucket : 0;
+}
+async function lock(env, orderNo, now) {
+  await env.DB.prepare(
+    `INSERT INTO rate_limits (key, bucket, hits) VALUES (?1, ?2, 1) ON CONFLICT(key) DO UPDATE SET bucket = ?2, hits = 1`
+  ).bind("qs-lock:" + orderNo, now + LIMITS.lockUnits).run();
+}
+const lockedRes = (cors) => json({ ok: false, error: "locked", message: "這張訂單輸入錯誤太多次，已暫停查詢 24 小時。請加 LINE 告訴我們訂單編號，我們幫你查" }, 429, cors);
 const ORDER_RE = /^(GI|LD)(\d{8})-?(\d{4})$/;
 
 // 後台 7 種狀態 → 客人看到的 3 種（Ambre 12/14 依 Claude 建議定）
@@ -60,10 +82,19 @@ export async function orderStatus({ request, env }) {
     return json({ ok: false, error: "rate_limited", message: "這張訂單查詢太頻繁，請 10 分鐘後再試，或加 LINE 詢問" }, 429, cors);
   }
 
+  if (await lockedUntil(env, orderNo, bucket)) return lockedRes(cors);
+
   const o = await env.DB.prepare("SELECT order_no, brand, status, travel_date, contact_phone FROM orders WHERE order_no = ?1")
     .bind(orderNo).first();
   const want = o && last4(o.contact_phone);
-  if (!o || !want || want !== p4) return notFound(cors);
+  if (!o || !want || want !== p4) {
+    // 不管編號存不存在都記錯誤次數，才不會從「有沒有被鎖」看出編號是真的
+    if ((await failCount(env, orderNo, bucket)) >= LIMITS.lockFails) {
+      await lock(env, orderNo, bucket);
+      return lockedRes(cors);
+    }
+    return notFound(cors);
+  }
 
   const s = PUBLIC_STATUS[o.status] || PUBLIC_STATUS.pending;
   return json({ ok: true, order_no: o.order_no, brand: o.brand, travel_date: o.travel_date, status: s.status, sub: s.sub }, 200, cors);

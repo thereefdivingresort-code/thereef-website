@@ -47,3 +47,16 @@ export async function expirePending(env, now = new Date()) {
   }
   return { checked: rows.length, cancelled };
 }
+
+// 給客人看的「保留到」：跟上面自動取消的規則一致（出發日減 3 天 <= 下單當天台灣日期 → 24 小時，否則 48 小時）
+export function holdUntil(createdAt, travelDate) {
+  const created = new Date(/Z$/.test(createdAt) ? createdAt : createdAt.replace(" ", "T") + "Z");
+  const day = new Date(created.getTime() + 8 * 3600e3).toISOString().slice(0, 10);
+  let near = false;
+  if (travelDate) {
+    const t = new Date(travelDate + "T00:00:00Z");
+    near = new Date(t.getTime() - NEAR_DAYS * 86400e3).toISOString().slice(0, 10) <= day;
+  }
+  return new Date(created.getTime() + (near ? EXPIRE_HOURS_NEAR : EXPIRE_HOURS) * 3600e3).toISOString().replace(/\.\d{3}Z$/, "Z");
+}
+

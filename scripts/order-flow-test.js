@@ -48,9 +48,9 @@ function liveCopy() {
   const ok = (name, cond, got) => R.push({ name, ok: !!cond, got });
 
   // 每個情境一個新的資料庫＋新的瀏覽器分頁；對 Worker 的請求直接交給 worker.fetch
-  async function newCase(port, seed) {
+  async function newCase(port, seed, extraEnv) {
     const { db, raw } = makeDb();
-    const env = { DB: db, SESSION_SECRET: "e2e-secret-0123456789", ORDERS_OPEN: "true", ALLOWED_ORIGINS: "http://localhost:" + port };
+    const env = { DB: db, SESSION_SECRET: "e2e-secret-0123456789", ORDERS_OPEN: "true", ALLOWED_ORIGINS: "http://localhost:" + port, ...(extraEnv || {}) };
     if (seed) seed(raw);
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
     const page = await ctx.newPage();
@@ -68,8 +68,8 @@ function liveCopy() {
   const seedSession = (brand, item, cap) => (raw) => raw.prepare("INSERT INTO sessions (brand, item_code, title, start_date, capacity) VALUES (?,?,?,?,?)").run(brand, item, "測試梯次", DATE, cap);
 
   // ---------- 綠島館 ----------
-  async function giFill(page, n, port) {
-    await page.goto(`http://localhost:${port}/booking/`, { waitUntil: "load" });
+  async function giFill(page, n, port, pathName = "/booking/") {
+    await page.goto(`http://localhost:${port}${pathName}`, { waitUntil: "load" });
     await page.evaluate(() => sessionStorage.clear());
     await page.fill('[data-row="dsd"] .ctr input', String(n));
     await page.fill("#bk-date", DATE); await page.dispatchEvent("#bk-date", "change");
@@ -94,6 +94,15 @@ function liveCopy() {
     ok("綠島館：訂單編號 GI＋台灣日期＋0001、金額 5,000（伺服器算）", o && /^GI\d{8}-0001$/.test(o.order_no) && o.total_amount === 5000 && o.brand === "GI", JSON.stringify(o));
     ok("綠島館：第 4 步顯示訂單編號", o && (await c.page.textContent(".js-order-no")) === o.order_no, await c.page.textContent(".js-order-no"));
     ok("綠島館：名額佔了 2", c.raw.prepare("SELECT reserved FROM sessions").get().reserved === 2, "");
+    // W06 ①：B 畫面（刷卡按鈕、保留到、匯款收進「改用銀行匯款或 PayPal」）
+    const btxt = (await c.page.textContent(".bk-paybtn")) || "";
+    ok("綠島館：第 4 步出現「線上刷卡付款　NT$ 5,000」", btxt.includes("線上刷卡付款") && btxt.includes("NT$ 5,000"), btxt);
+    ok("綠島館：顯示保留到（48 小時）", /\d+\/\d+（.）\d\d:\d\d/.test(await c.page.textContent(".bk-payorder")), await c.page.textContent(".bk-payorder"));
+    ok("綠島館：匯款／PayPal 收在「改用銀行匯款或 PayPal」裡、預設收起", (await c.page.textContent(".bk-alt > summary")).includes("改用銀行匯款或 PayPal") && !(await c.page.isVisible(".bk-alt .bk-pay")), "");
+    // 沒設定 PAYUNi（現在的正式環境）按下去 → C-2 失敗訊息，不會跳走
+    await c.page.click(".bk-paybtn");
+    await c.page.waitForSelector(".bk-payerr", { timeout: 4000 }).catch(() => {});
+    ok("綠島館：PAYUNi 沒設定時按刷卡 → 顯示「付款頁沒有開啟成功」、可再試", ((await c.page.textContent(".bk-online")) || "").includes("沒有開啟成功") && (await c.page.textContent(".bk-paybtn")).includes("再試一次"), await c.page.textContent(".bk-online"));
     const sent = JSON.parse(c.posts[0] || "{}");
     ok("綠島館：送出的內容只有項目代號與數量，沒有金額欄位", sent.lines && sent.lines.every((l) => Object.keys(l).sort().join() === "a,b,id") && !("total" in sent), JSON.stringify(sent.lines));
     ok("綠島館：聯絡人、緊急聯絡人、參加者都有存", o && JSON.parse(o.details).others.length === 1 && o.contact_phone === "0912-345-678" && JSON.parse(o.details).emergency.name.includes("王媽媽"), "");
@@ -101,7 +110,7 @@ function liveCopy() {
     await c.page.click('.bk-stepview[data-step="4"] [data-go="3"]');
     await c.page.click('.bk-stepview[data-step="3"] [data-go="4"]');
     await c.page.waitForTimeout(300);
-    ok("綠島館：回上一步再前往付款不會重複下單", c.raw.prepare("SELECT COUNT(*) AS n FROM orders").get().n === 1 && c.posts.length === 1, c.posts.length);
+    ok("綠島館：回上一步再前往付款不會重複下單", c.raw.prepare("SELECT COUNT(*) AS n FROM orders").get().n === 1 && c.posts.filter((p) => p.includes('"lines"')).length === 1, c.posts.length);
     ok("綠島館：沒有 JS 錯誤", c.errs.length === 0, c.errs.join("|"));
     await c.ctx.close();
   }
@@ -125,6 +134,58 @@ function liveCopy() {
     await c.page.waitForTimeout(500);
     ok("送審版（綠島館）：進第 4 步但不送任何訂單", (await giStep(c.page)) === "4" && c.posts.length === 0 && c.raw.prepare("SELECT COUNT(*) AS n FROM orders").get().n === 0, c.posts.length);
     ok("送審版（綠島館）：沒有 honeypot 欄位、仍顯示原本的訂單編號說明", (await c.page.locator('input[name="website"]').count()) === 0 && (await c.page.textContent(".js-order-no")).includes("付款完成後"), "");
+    await c.ctx.close();
+  }
+
+  {
+    // W06 ①：PAYUNi 設定好（測試用假金鑰，不是真的）→ 按刷卡會把 MerID／EncryptInfo／HashInfo POST 到 PAYUNi；付完導回顯示結果
+    const PAYUNI = { PAYUNI_MERCHANT_ID: "TESTMER01", PAYUNI_HASH_KEY: "k".repeat(32), PAYUNI_HASH_IV: "v".repeat(16), PAYUNI_API_BASE: "https://payuni.example.test" };
+    const c = await newCase(PORT, seedSession("GI", "dsd", 5), PAYUNI);
+    let upp = null;
+    await c.page.route("https://payuni.example.test/**", async (route) => { upp = { url: route.request().url(), body: route.request().postData() || "" }; await route.fulfill({ status: 200, contentType: "text/html", body: "<p>PAYUNi 測試頁</p>" }); });
+    await giFill(c.page, 2, PORT);
+    await c.page.click('.bk-stepview[data-step="3"] [data-go="4"]');
+    await c.page.waitForSelector(".bk-paybtn", { timeout: 4000 });
+    const o = c.raw.prepare("SELECT * FROM orders").get();
+    await c.page.click(".bk-paybtn");
+    await c.page.waitForURL("https://payuni.example.test/**", { timeout: 5000 }).catch(() => {});
+    const body = new URLSearchParams(upp ? upp.body : "");
+    ok("綠島館：按刷卡 → POST 到 PAYUNi /api/upp，帶 MerID、Version、EncryptInfo、HashInfo", upp && upp.url.endsWith("/api/upp") && body.get("MerID") === "TESTMER01" && body.get("Version") === "1.0" && body.get("EncryptInfo") && body.get("HashInfo"), upp && upp.url);
+    ok("綠島館：送到 PAYUNi 的內容沒有卡號、姓名、電話（明文）", upp && !/王小明|0912|test%40example|5000/.test(upp.body), "");
+    ok("綠島館：訂單處理紀錄有「建立 PAYUNi 付款單」、狀態還是待付款", c.raw.prepare("SELECT COUNT(*) AS n FROM order_events WHERE text LIKE '%建立 PAYUNi 付款單%'").get().n === 1 && c.raw.prepare("SELECT status FROM orders").get().status === "pending", "");
+    // 付款失敗導回（同一個分頁）→ 可以再刷一次
+    await c.page.goto(`http://localhost:${PORT}/booking/?pay=fail&order=${o.order_no}`, { waitUntil: "load" });
+    const fr = (await c.page.textContent(".bk-payreturn").catch(() => "")) || "";
+    ok("綠島館：付款失敗導回 → 顯示「這次付款沒有完成」＋「再刷一次」", fr.includes("這次付款沒有完成") && fr.includes(o.order_no) && fr.includes("再刷一次"), fr);
+    ok("綠島館：導回後網址的 ?pay= 被清掉", !(c.page.url().includes("pay=")), c.page.url());
+    await c.page.goto(`http://localhost:${PORT}/booking/?pay=ok&order=${o.order_no}`, { waitUntil: "load" });
+    const okr = (await c.page.textContent(".bk-payreturn").catch(() => "")) || "";
+    ok("綠島館：付款成功導回 → 顯示「付款成功，預訂完成！」和訂單編號", okr.includes("付款成功") && okr.includes(o.order_no), okr);
+    ok("綠島館：導回頁不會自己改訂單（以 PAYUNi 通知為準）", c.raw.prepare("SELECT status FROM orders").get().status === "pending", "");
+    ok("綠島館（刷卡）：沒有 JS 錯誤", c.errs.length === 0, c.errs.join("|"));
+    await c.ctx.close();
+  }
+  {
+    // 訂單已逾時被取消 → 按刷卡顯示 C-3「已超過保留時間」，按鈕收起
+    const PAYUNI = { PAYUNI_MERCHANT_ID: "TESTMER01", PAYUNI_HASH_KEY: "k".repeat(32), PAYUNI_HASH_IV: "v".repeat(16), PAYUNI_API_BASE: "https://payuni.example.test" };
+    const c = await newCase(PORT, seedSession("GI", "dsd", 5), PAYUNI);
+    await giFill(c.page, 2, PORT);
+    await c.page.click('.bk-stepview[data-step="3"] [data-go="4"]');
+    await c.page.waitForSelector(".bk-paybtn", { timeout: 4000 });
+    c.raw.prepare("UPDATE orders SET status = 'cancelled'").run();
+    await c.page.click(".bk-paybtn");
+    await c.page.waitForSelector(".bk-payerr", { timeout: 4000 }).catch(() => {});
+    ok("綠島館：訂單已取消時按刷卡 → 「已經不能再付款」、按鈕收起", ((await c.page.textContent(".bk-online")) || "").includes("不能再付款") && !(await c.page.isVisible(".bk-paybtn")), (await c.page.textContent(".bk-online")) + " / visible=" + (await c.page.isVisible(".bk-paybtn")));
+    await c.ctx.close();
+  }
+  {
+    // 英文版：B 畫面英文、沒有中文
+    const c = await newCase(PORT, seedSession("GI", "dsd", 5));
+    await giFill(c.page, 2, PORT, "/en/booking/");
+    await c.page.click('.bk-stepview[data-step="3"] [data-go="4"]');
+    await c.page.waitForSelector(".bk-paybtn", { timeout: 4000 }).catch(() => {});
+    const t = (await c.page.textContent(".bk-online").catch(() => "")) || "";
+    ok("英文版：第 4 步出現「Pay by card　NT$ 5,000」、保留到用英文", t.includes("Pay by card") && t.includes("NT$ 5,000") && t.includes("Taiwan time") && !/[\u4e00-\u9fff]/.test(t), t.slice(0, 200));
     await c.ctx.close();
   }
 
@@ -159,6 +220,9 @@ function liveCopy() {
     ok("龍洞館：訂單編號 LD 開頭、金額 20,000（體驗潛水 2×2,500＋AOW 15,000）", o && /^LD\d{8}-0001$/.test(o.order_no) && o.brand === "LD" && o.total_amount === 20000, JSON.stringify(o));
     ok("龍洞館：第 4 步顯示訂單編號", o && (await c.page.textContent(".js-order-no")) === o.order_no, await c.page.textContent(".js-order-no"));
     ok("龍洞館：體驗潛水梯次佔了 2", c.raw.prepare("SELECT reserved FROM sessions").get().reserved === 2, "");
+    const lt = (await c.page.textContent(".ldb-flow .bk-online").catch(() => "")) || "";
+    ok("龍洞館：第 4 步出現「龍洞館訂單已成立」＋「線上刷卡付款　NT$ 20,000」", lt.includes("龍洞館訂單已成立") && lt.includes("線上刷卡付款") && lt.includes("NT$ 20,000"), lt.slice(0, 120));
+    ok("龍洞館：匯款說明（備註寫龍洞館＋姓名＋日期）收在「改用銀行匯款或 PayPal」裡", ((await c.page.textContent(".ldb-flow .bk-alt").catch(() => "")) || "").includes("龍洞館＋姓名＋出發日期"), "");
     ok("龍洞館：沒有 JS 錯誤", c.errs.length === 0, c.errs.join("|"));
     await c.ctx.close();
   }

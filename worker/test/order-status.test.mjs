@@ -103,3 +103,45 @@ test("編號整理：大小寫、空白、有沒有 -", () => {
   assert.equal(normalizeOrderNo("GI2026121-0001"), null);
   assert.equal(normalizeOrderNo(123), null);
 });
+
+test("同一張訂單 24 小時內錯 10 次 → 鎖 24 小時，連對的也不給查；24 小時後解鎖（Ambre 12/15）", async () => {
+  const { insert, q } = setup();
+  insert("GI20261210-0001");
+  const real = Date.now;
+  let now = real();
+  Date.now = () => now;
+  try {
+    const wrong = () => q({ order_no: "GI20261210-0001", phone_last4: "0000" });
+    for (let i = 0; i < 5; i++) assert.equal((await wrong()).status, 404);
+    now += 11 * 60e3;
+    for (let i = 0; i < 4; i++) assert.equal((await wrong()).status, 404);
+    const tenth = await wrong();
+    assert.equal(tenth.status, 429);
+    assert.equal(tenth.data.error, "locked");
+    now += 11 * 60e3;
+    const right = await q({ order_no: "GI20261210-0001", phone_last4: "5678" });
+    assert.equal(right.data.error, "locked");
+    now += 23 * 3600e3;
+    assert.equal((await q({ order_no: "GI20261210-0001", phone_last4: "5678" })).data.error, "locked");
+    now += 2 * 3600e3;
+    const after = await q({ order_no: "GI20261210-0001", phone_last4: "5678" });
+    assert.equal(after.status, 200, after.text);
+  } finally { Date.now = real; }
+});
+
+test("不存在的編號錯 10 次也一樣被鎖（看不出編號是不是真的）", async () => {
+  const { q } = setup();
+  const real = Date.now; let now = real(); Date.now = () => now;
+  try {
+    for (let i = 0; i < 9; i++) { if (i === 5) now += 11 * 60e3; assert.equal((await q({ order_no: "GI20261210-0777", phone_last4: "1234" })).status, 404); }
+    assert.equal((await q({ order_no: "GI20261210-0777", phone_last4: "1234" })).data.error, "locked");
+  } finally { Date.now = real; }
+});
+
+test("下單回傳保留到：一般 48 小時，出發日在 3 天內 24 小時", async () => {
+  const { holdUntil } = await import("../src/expire.js");
+  assert.equal(holdUntil("2026-12-14T15:40:00Z", "2027-01-20"), "2026-12-16T15:40:00Z");
+  assert.equal(holdUntil("2026-12-14T15:40:00Z", "2026-12-17"), "2026-12-15T15:40:00Z"); // 台灣 12/14 下單，12/17 出發＝3 天內
+  assert.equal(holdUntil("2026-12-14T15:40:00Z", "2026-12-18"), "2026-12-16T15:40:00Z");
+  assert.equal(holdUntil("2026-12-14T16:30:00Z", "2026-12-18"), "2026-12-15T16:30:00Z"); // 台灣已是 12/15
+});
