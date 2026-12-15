@@ -52,7 +52,7 @@
       <p class="ol-hint" id="ol-hint"></p>
     </section>
 
-    <p class="ol-help">{% if en %}Questions? Message our <a href="{{ site.company.lineUrl }}" target="_blank" rel="noopener">LINE Official Account</a> with your booking number.{% else %}有問題請加 <a href="{{ site.company.lineUrl }}" target="_blank" rel="noopener">LINE 官方帳號</a>，告訴我們訂單編號。{% endif %}</p>
+    <p class="ol-help">{% if en %}Questions? Message our <a href="{{ (site.company.ldLineUrl if ld else site.company.lineUrl) }}" target="_blank" rel="noopener">LINE Official Account</a> with your booking number.{% else %}有問題請加 <a href="{{ (site.company.ldLineUrl if ld else site.company.lineUrl) }}" target="_blank" rel="noopener">LINE 官方帳號</a>，告訴我們訂單編號。{% endif %}</p>
   </main>
 
   <script type="application/json" id="avail-config">{{ { base: site.api.base } | dump | safe }}</script>

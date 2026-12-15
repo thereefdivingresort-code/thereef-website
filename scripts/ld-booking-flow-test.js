@@ -118,7 +118,7 @@ const server = http.createServer((req, res) => {
   ok("第 4 步：匯款／PayPal 跟綠島館（site.json payment）一樣", want.every((w) => payTxt.includes(w)), want.filter((w) => !payTxt.includes(w)).join(" / "));
   ok("第 4 步：龍洞館備註（龍洞館＋姓名＋出發日期、付款後傳 LINE）", (await page.textContent(".ldb-flow .ldb-paynote")).includes("龍洞館＋姓名＋出發日期") && s4.includes("付款後傳 LINE"), "");
   ok("第 4 步：舊的「付款方式會在 LINE 上告訴你」拿掉", !s4.includes("LINE 上告訴你") && !s4.includes("在 LINE 告訴你"), "");
-  ok("第 4 步：LINE／電話／Email", (await page.getAttribute('.ldb-flow .bk-paymsg a.bk-hl', "href")) === "https://line.me/R/ti/p/@011adpiv" && s4.includes("0936-871-525") && s4.includes("thereef.divingresort@gmail.com"), "");
+  ok("第 4 步：LINE／電話／Email", (await page.getAttribute('.ldb-flow .bk-paymsg a.bk-hl', "href")) === "https://line.me/R/ti/p/@494ghtbk" && s4.includes("0936-871-525") && s4.includes("thereef.divingresort@gmail.com"), "");
   ok("第 4 步：館別 龍洞館＋LD 訂單編號格式", s4.includes("館別　龍洞館") && /LD\d{8}-\d{4}/.test(s4), "");
   ok("右側摘要按鈕在第 4 步收起來", !(await page.isVisible(P + ' .hc-btn[data-id="LBVVHZh5JmbGnrw8"]')), "");
   await page.click('.ldb-flow [data-copy="order"]');

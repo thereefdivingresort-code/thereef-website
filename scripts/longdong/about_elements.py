@@ -39,7 +39,7 @@ els = [
     T("LBFFRz9rTRkD8Bnh", 154, 1310, 560, [("＋LINE", 45, True, N)], height=53),
     T("LBvLYlBjLxcsn20J", 154, 1395, 580,
       [("電話｜0936-871-525\n信箱｜", 21, False, N), ("thereef.divingresort@gmail.com", 21, False, N, "mailto:thereef.divingresort@gmail.com"),
-       ("\nLINE 官方帳號｜", 21, False, N), ("@011adpiv", 21, False, N, "https://line.me/R/ti/p/@011adpiv"),
+       ("\nLINE 官方帳號｜", 21, False, N), ("@494ghtbk", 21, False, N, "https://line.me/R/ti/p/@494ghtbk"),
        ("\n客服時間｜9:00–18:00\n綠芙登記地址｜台東縣綠島鄉公館村柴口 172 號之 2", 21, False, N)], lh=1.9, height=180.3),
     T("LBTyD5Bs2x1bm85H", 154, 1631.5, 560, [("龍洞館店址與集合點｜", 21.6666, True, N), ("新北市貢寮區和美村龍洞街 62-7 號", 21.6666, True, "#ec6b0c")], lh=1.7, height=25.2),
     T("LBcCC7wlQWGnxHjr", 154, 1698.29, 560,

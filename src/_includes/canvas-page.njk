@@ -13,6 +13,9 @@
 {%- set cv = cvMap[canvasKey or "home"] -%}
 {#- 龍洞館（canvasKey ld_…，網址 /longdong/…）：頁首頁尾用龍洞館自己的元素、手機設定讀 _data/ld_mobile.json #}
 {%- set isLd = (canvasKey or "").indexOf("ld_") == 0 -%}
+{#- 龍洞館（isLd）的 LINE 用 site.json 的 ldLineUrl／ldLineId，綠島館用 lineUrl／lineId（2026-12-15 龍洞館自己的 LINE 官方帳號） #}
+{%- set lineUrl = site.company.ldLineUrl if isLd else site.company.lineUrl -%}
+{%- set lineId = site.company.ldLineId if isLd else site.company.lineId -%}
 {%- set homeD = (ld_home or {}) if isLd else home -%}
 {%- set mobileD = ld_mobile if isLd else mobile -%}
 {#- 英文版（front matter lang: en）：文字照 _data/en/<頁>.json 換成英文、站內連結改 /en/…（scripts/i18n.js） #}
@@ -79,7 +82,7 @@ Address: {{ site.en.address }}
 電話 <a class="hc-ul" href="{{ site.company.phoneHref }}">{{ site.company.phone }}</a><span class="hc-mail-sep">　</span><span class="hc-mail">信箱 {% if site.company.email %}<a class="hc-ul" href="mailto:{{ site.company.email }}">{{ site.company.email }}</a>{% else %}（待填）{% endif %}</span>
   {%- elif it.site == "contactLines" -%}電話｜<a href="{{ site.company.phoneHref }}">{{ site.company.phone }}</a>
 信箱｜{% if site.company.email %}<a href="mailto:{{ site.company.email }}">{{ site.company.email }}</a>{% else %}（待填）{% endif %}
-LINE 官方帳號｜{% if site.company.lineUrl %}<a href="{{ site.company.lineUrl }}" target="_blank" rel="noopener">{{ site.company.lineId or "加入好友" }}</a>{% else %}（待填）{% endif %}
+LINE 官方帳號｜{% if lineUrl %}<a href="{{ lineUrl }}" target="_blank" rel="noopener">{{ lineId or "加入好友" }}</a>{% else %}（待填）{% endif %}
 客服時間｜{{ site.company.serviceHours or "（待填）" }}
 地址｜{{ site.company.address }}
   {%- elif it.site == "companyInfo" -%}公司名稱｜{{ site.company.name or "（待填）" }}
@@ -91,11 +94,11 @@ LINE 官方帳號｜{% if site.company.lineUrl %}<a href="{{ site.company.lineUr
   {%- elif it.site == "askPhone" -%}{{ it.pre }}
 <a href="{{ site.company.phoneHref }}">{{ site.company.phone }}</a>
   {%- elif it.site == "askLineBtn" -%}{{ it.pre }}
-<a href="{{ site.company.lineUrl }}" target="_blank" rel="noopener" style="color:#ec6c0c;font-weight:700">＋LINE</a>
+<a href="{{ lineUrl }}" target="_blank" rel="noopener" style="color:#ec6c0c;font-weight:700">＋LINE</a>
   {%- elif it.site == "askLine" -%}{{ it.pre }}請打 <a href="{{ site.company.phoneHref }}">{{ site.company.phone }}</a>，或寄信到{% if site.company.email %} <a href="mailto:{{ site.company.email }}">{{ site.company.email }}</a>{% else %}（待填）{% endif %}{{ it.post }}{{ "。" if it.end is not defined else it.end }}
-  {%- elif it.site == "lineShort" -%}{{ it.pre }}{% if site.company.lineUrl %}<a href="{{ site.company.lineUrl }}" target="_blank" rel="noopener" style="color:#ec6c0c;font-weight:700">＋LINE</a>{% else %}＋LINE{% endif %}{{ it.post }}
-  {%- elif it.site == "askLineOrange" -%}{{ it.pre }}請{% if site.company.lineUrl %}<a href="{{ site.company.lineUrl }}" target="_blank" rel="noopener" style="color:#ec6c0c;font-weight:700">＋LINE</a>{% else %}<span style="color:#ec6c0c;font-weight:700">＋LINE</span>{% endif %}，或寄信到{% if site.company.email %} <a href="mailto:{{ site.company.email }}">{{ site.company.email }}</a>{% else %}（待填）{% endif %}{{ it.post }}{{ "。" if it.end is not defined else it.end }}
-  {%- elif it.site == "refundApply" -%}{{ it.pre }}{% if site.company.lineUrl %}<a href="{{ site.company.lineUrl }}" target="_blank" rel="noopener" style="color:#ec6c0c;font-weight:700">加入LINE</a>{% else %}<span style="color:#ec6c0c;font-weight:700">加入LINE</span>{% endif %}，或寄信到{% if site.company.email %}<a href="mailto:{{ site.company.email }}">{{ site.company.email }}</a>{% else %}（待填）{% endif %}，告訴我們訂單編號和原因。
+  {%- elif it.site == "lineShort" -%}{{ it.pre }}{% if lineUrl %}<a href="{{ lineUrl }}" target="_blank" rel="noopener" style="color:#ec6c0c;font-weight:700">＋LINE</a>{% else %}＋LINE{% endif %}{{ it.post }}
+  {%- elif it.site == "askLineOrange" -%}{{ it.pre }}請{% if lineUrl %}<a href="{{ lineUrl }}" target="_blank" rel="noopener" style="color:#ec6c0c;font-weight:700">＋LINE</a>{% else %}<span style="color:#ec6c0c;font-weight:700">＋LINE</span>{% endif %}，或寄信到{% if site.company.email %} <a href="mailto:{{ site.company.email }}">{{ site.company.email }}</a>{% else %}（待填）{% endif %}{{ it.post }}{{ "。" if it.end is not defined else it.end }}
+  {%- elif it.site == "refundApply" -%}{{ it.pre }}{% if lineUrl %}<a href="{{ lineUrl }}" target="_blank" rel="noopener" style="color:#ec6c0c;font-weight:700">加入LINE</a>{% else %}<span style="color:#ec6c0c;font-weight:700">加入LINE</span>{% endif %}，或寄信到{% if site.company.email %}<a href="mailto:{{ site.company.email }}">{{ site.company.email }}</a>{% else %}（待填）{% endif %}，告訴我們訂單編號和原因。
   {%- elif it.site == "contactWindow" -%}{{ site.company.name or "（待填）" }}
 電話：<a href="{{ site.company.phoneHref }}">{{ site.company.phone }}</a>
 信箱：{% if site.company.email %}<a href="mailto:{{ site.company.email }}">{{ site.company.email }}</a>{% else %}（待填）{% endif %}
@@ -103,7 +106,7 @@ LINE 官方帳號｜{% if site.company.lineUrl %}<a href="{{ site.company.lineUr
   {%- elif it.site == "legalLinks" -%}{% for l in co.legalLinks or site.legalLinks %}<a href="{{ l.href }}">{{ l.label }}</a>{% if not loop.last %}
 {% endif %}{% endfor %}
   {%- elif it.site == "social" -%}{% if co.instagramUrl or site.company.instagramUrl %}<a class="hc-orange" href="{{ co.instagramUrl or site.company.instagramUrl }}">Instagram</a>{% else %}Instagram{% endif %}
-{% if site.company.lineUrl %}<a class="hc-orange" href="{{ site.company.lineUrl }}">LINE 官方帳號</a>{% else %}LINE 官方帳號{% endif %}
+{% if lineUrl %}<a class="hc-orange" href="{{ lineUrl }}">LINE 官方帳號</a>{% else %}LINE 官方帳號{% endif %}
   {%- elif it.links -%}{% for l in it.links %}{% if "中｜EN" in l[0] %}{{ l[0] | replace("中｜EN", "") }}<a class="hc-lang{% if lang != 'en' %} is-on{% endif %}" href="{{ page.url | zhUrl }}" lang="zh-Hant" hreflang="zh-Hant">中</a>｜<a class="hc-lang{% if lang == 'en' %} is-on{% endif %}" href="{{ page.url | enUrlOf }}" lang="en" hreflang="en">EN</a>{% elif l[1] %}<a href="{{ site.company.googleMapUrl if l[1] == 'site:googleMapUrl' else l[1] }}"{% if l[2] %} data-m="{{ l[2] }}"{% endif %}{% if l[1] == 'site:googleMapUrl' %} target="_blank" rel="noopener"{% endif %}{% if active and l[1] == active %} class="is-active" aria-current="page"{% endif %}>{{ l[0] }}</a>{% else %}{{ l[0] }}{% endif %}{% endfor %}
   {%- elif it.runs -%}{% for run in it.runs %}<span style="color:{{ run.c }}">{{ run.t }}</span>{% if not loop.last %}
 {% endif %}{% endfor %}
@@ -126,7 +129,7 @@ LINE 官方帳號｜{% if site.company.lineUrl %}<a href="{{ site.company.lineUr
       {% if it.kind == "text" %}
       <{{ 'label' if it.labelFor else 'div' }}{% if it.labelFor %} for="{{ it.labelFor }}"{% endif %} class="hc-t{% if it.ul %} ul{% endif %}{% if it.cls %} {{ it.cls }}{% endif %}{% if mm.cls %} {{ mm.cls }}{% endif %}"{% if it.id %} data-id="{{ it.id }}"{% endif %} style="left:{{ it.x + dx }}px;top:{{ it.y + dy }}px;width:{{ it.w }}px;font-size:{{ it.fs }}px;--fs:{{ it.fs }};{{ mm.vars }}font-weight:{{ it.fw }};color:{{ it.color }};line-height:{{ it.lh }};text-align:{{ ('left' if lang == 'en' else 'justify') if it.align == 'left' else it.align }};{% if it.ls %}letter-spacing:{{ it.ls }}em;{% endif %}{% if it.op %}opacity:{{ it.op }};{% endif %}">{% if mm.join %}{{ textBody(it, active) | hl | replace("\n", '<span class="nl">\n</span>') | safe }}{% else %}{{ textBody(it, active) | hl | safe }}{% endif %}</{{ 'label' if it.labelFor else 'div' }}>
       {% elif it.kind == "button" %}
-      <a class="hc-btn{% if it.cls %} {{ it.cls }}{% endif %}{% if mm.cls %} {{ mm.cls }}{% endif %}"{% if it.id %} data-id="{{ it.id }}"{% endif %} href="{{ site.company.lineUrl if it.href == 'site:lineUrl' else it.href }}"{% if it.newTab %} target="_blank" rel="noopener"{% endif %} style="{{ mm.vars }}left:{{ it.x + dx }}px;top:{{ it.y + dy }}px;width:{{ it.w }}px;height:{{ it.h }}px;border-radius:{{ it.radius }}px;background:{{ it.bg }};color:{{ it.color }};font-size:{{ it.fs }}px;{% if it.bw %}border:{{ it.bw }}px solid {{ it.bc }};{% endif %}">{{ it.label }}</a>
+      <a class="hc-btn{% if it.cls %} {{ it.cls }}{% endif %}{% if mm.cls %} {{ mm.cls }}{% endif %}"{% if it.id %} data-id="{{ it.id }}"{% endif %} href="{{ lineUrl if it.href == 'site:lineUrl' else it.href }}"{% if it.newTab %} target="_blank" rel="noopener"{% endif %} style="{{ mm.vars }}left:{{ it.x + dx }}px;top:{{ it.y + dy }}px;width:{{ it.w }}px;height:{{ it.h }}px;border-radius:{{ it.radius }}px;background:{{ it.bg }};color:{{ it.color }};font-size:{{ it.fs }}px;{% if it.bw %}border:{{ it.bw }}px solid {{ it.bc }};{% endif %}">{{ it.label }}</a>
       {% elif it.kind == "cover" %}
       {#- 蓋掉底圖上不要的東西（純色方塊，例如綠島館頁首潛水員小圖）：底圖不用重存；手機版不顯示 #}
       <div class="hc-cover" aria-hidden="true" style="left:{{ it.x + dx }}px;top:{{ it.y + dy }}px;width:{{ it.w }}px;height:{{ it.h }}px;background:{{ it.bg }}"></div>
@@ -166,7 +169,7 @@ LINE 官方帳號｜{% if site.company.lineUrl %}<a href="{{ site.company.lineUr
       {% elif it.kind == "submit" %}
       <button class="hc-btn hc-submit" type="submit" form="{{ it.form }}" style="left:{{ it.x + dx }}px;top:{{ it.y + dy }}px;width:{{ it.w }}px;height:{{ it.h }}px;border-radius:{{ it.radius }}px;background:{{ it.bg }};color:{{ it.color }};font-size:{{ it.fs }}px;">{{ it.label }}</button>
       {% elif it.kind == "formmsg" %}
-      <p class="hc-t hc-formmsg" data-form="{{ it.form }}" role="status" aria-live="polite" hidden style="left:{{ it.x + dx }}px;top:{{ it.y + dy }}px;width:{{ it.w }}px;font-size:{{ it.fs }}px;line-height:1.4;color:{{ it.color }};">{% if lang == "en" %}Online messages are coming soon. For now, please message our <a href="{{ site.company.lineUrl }}" target="_blank" rel="noopener">LINE Official Account</a> and we'll reply as soon as we can.{% else %}線上留言開通中，請先加 <a href="{{ site.company.lineUrl }}" target="_blank" rel="noopener">LINE 官方帳號</a>留言，我們會盡快回覆你。{% endif %}</p>
+      <p class="hc-t hc-formmsg" data-form="{{ it.form }}" role="status" aria-live="polite" hidden style="left:{{ it.x + dx }}px;top:{{ it.y + dy }}px;width:{{ it.w }}px;font-size:{{ it.fs }}px;line-height:1.4;color:{{ it.color }};">{% if lang == "en" %}Online messages are coming soon. For now, please message our <a href="{{ lineUrl }}" target="_blank" rel="noopener">LINE Official Account</a> and we'll reply as soon as we can.{% else %}線上留言開通中，請先加 <a href="{{ lineUrl }}" target="_blank" rel="noopener">LINE 官方帳號</a>留言，我們會盡快回覆你。{% endif %}</p>
       {% endif %}
 {%- endmacro -%}
 {#- 手機版（≤768px）：分組、插圖窗、手機頁首。電腦版 .hc-mg 是 display: contents、其他手機元件 display: none，畫面不變。設定在 _data/mobile.json，邏輯在 scripts/mobile-blocks.js #}

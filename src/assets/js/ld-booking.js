@@ -7,7 +7,7 @@
 //   訂單：館別「龍洞館」、訂單編號開頭「LD」（例 LD20261207-0001）。金流跟綠島館一樣還沒開通（PAYMENT_LIVE = false）：
 //   第 4 步請客人先＋LINE 確認名額再付款，匯款帳號、PayPal 同綠島館（12/07 Ambre），備註寫「龍洞館＋姓名＋出發日期」；訂單編號要等伺服器端付款程式（PAYUNi 過審後）才會真的產生，網頁只顯示格式。
 (function () {
-  var LINE = "https://line.me/R/ti/p/@011adpiv";
+  var LINE = "https://line.me/R/ti/p/@494ghtbk";
   var KEY = "ldBookingStep1";
   var TBD = "待確認";
   var EMAIL = "thereef.divingresort@gmail.com", PHONE = "0936-871-525";

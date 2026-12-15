@@ -2,7 +2,7 @@
 # 跟綠島館不同：頁首、頁尾不從首頁拿（shared），每頁用 Canva 自己那一頁的元素（手機版 ld_mobile.json 的 self: true）。
 LD = "/longdong"
 LD_LEGAL_LINKS = {"〈服務條款〉": LD + "/terms/", "〈隱私權政策〉": LD + "/privacy/", "〈退款與改期政策〉": LD + "/refund/", "〈退款與停航政策〉": LD + "/refund/"}
-LINE = "https://line.me/R/ti/p/@011adpiv"
+LINE = "https://line.me/R/ti/p/@494ghtbk"
 MAIL = "mailto:thereef.divingresort@gmail.com"
 IG = "https://www.instagram.com/pioneerdiver/"
 MAP = "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%8C%97%E5%B8%82%E8%B2%A2%E5%AF%AE%E5%8D%80%E5%92%8C%E7%BE%8E%E6%9D%91%E9%BE%8D%E6%B4%9E%E8%A1%9762-7%E8%99%9F"
@@ -231,7 +231,7 @@ def _about():
         "LBFFRz9rTRkD8Bnh": {"spans": [{"t": "＋LINE", "c": N, "href": LINE, "newTab": True}]},
         "LBvLYlBjLxcsn20J": {"spans": [{"t": "電話｜", "c": N}, {"t": "0936-871-525", "c": N, "href": "tel:+886936871525"},
                                        {"t": "\n信箱｜", "c": N}, {"t": "thereef.divingresort@gmail.com", "c": N, "href": MAIL},
-                                       {"t": "\nLINE 官方帳號｜", "c": N}, {"t": "@011adpiv", "c": N, "href": LINE, "newTab": True},
+                                       {"t": "\nLINE 官方帳號｜", "c": N}, {"t": "@494ghtbk", "c": N, "href": LINE, "newTab": True},
                                        {"t": "\n客服時間｜9:00–18:00\n綠芙登記地址｜台東縣綠島鄉公館村柴口 172 號之 2", "c": N}]},
         # Google 地圖：龍洞館地址；公車時刻表：在這頁打開公車時刻表視窗（同首頁那個，見下方 popups；不跳到首頁）
         "LB4kmtqNfW9GCtjj": {"spans": [{"t": "在 Google 地圖開啟 →", "c": O, "href": MAP, "newTab": True, "ul": True}, {"t": "　　", "c": O},
