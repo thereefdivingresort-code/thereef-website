@@ -245,6 +245,20 @@ test("信件模板：付款確認信繁中／英文、內容含訂單編號、�
   assert.throws(() => renderMail("nope", order, items));
 });
 
+test("預訂成功信：LINE ID 依館別（龍洞館 @494ghtbk、綠島館 @011adpiv、館別不明用綠島館）", () => {
+  const base = { order_no: "X20261210-0001", travel_date: "2026-12-20", pax: 2, contact_name: "Amy", contact_email: "amy@example.com", contact_phone: "0912", total_amount: 5000, note: null };
+  const items = [{ item_name: "體驗潛水", quantity: 2, line_total: 5000 }];
+  const GI = "@011adpiv", LD = "@494ghtbk";
+  for (const lang of ["zh", "en"]) {
+    const ld = renderMail("paid", { ...base, brand: "LD", lang }, items).text;
+    assert.ok(ld.includes(LD) && !ld.includes(GI), "龍洞館信只能有龍洞館 ID：" + lang);
+    const gi = renderMail("paid", { ...base, brand: "GI", lang }, items).text;
+    assert.ok(gi.includes(GI) && !gi.includes(LD), "綠島館信只能有綠島館 ID：" + lang);
+    const unk = renderMail("paid", { ...base, brand: undefined, lang }, items).text;
+    assert.ok(unk.includes(GI) && !unk.includes(LD), "館別不明用綠島館：" + lang);
+  }
+});
+
 test("verifyNotify：HashInfo 大小寫不影響、缺欄位丟錯", async () => {
   const env = { PAYUNI_HASH_KEY: KEY, PAYUNI_HASH_IV: IV };
   const EncryptInfo = await encryptInfo({ a: "1" }, KEY, IV);

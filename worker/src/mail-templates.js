@@ -3,6 +3,9 @@
 export const OWNER_DEFAULT = "thereef.divingresort@gmail.com";
 const BRAND_ZH = { GI: "綠島館", LD: "龍洞館" };
 const BRAND_EN = { GI: "Green Island", LD: "Longdong" };
+// 各館的 LINE 官方帳號 ID（找不到館別時用綠島館）
+const LINE_ID = { GI: "@011adpiv", LD: "@494ghtbk" };
+const lineIdOf = (brand) => LINE_ID[brand] || LINE_ID.GI;
 const money = (n) => "NT$ " + Number(n).toLocaleString("en-US");
 
 function itemLines(items, lang) {
@@ -54,7 +57,7 @@ export function renderMail(kind, order, items, env = {}) {
           `Total paid: ${money(order.total_amount)}`,
           "",
           "Before your trip we will contact you by phone or LINE to confirm the ferry and meeting time.",
-          "Need to change something? Send us your booking number on LINE (@011adpiv) or reply to this email.",
+          `Need to change something? Send us your booking number on LINE (${lineIdOf(order.brand)}) or reply to this email.`,
           "",
           "The Reef Diving",
         ].join("\n"),
@@ -77,7 +80,7 @@ export function renderMail(kind, order, items, env = {}) {
         `已付款合計：${money(order.total_amount)}`,
         "",
         "出發前，我們會用電話或 LINE 跟你確認船班和集合時間。",
-        "需要改期或有問題，請用 LINE（@011adpiv）傳訂單編號給我們，或直接回覆這封信。",
+        `需要改期或有問題，請用 LINE（${lineIdOf(order.brand)}）傳訂單編號給我們，或直接回覆這封信。`,
         "",
         "綠芙潛水",
       ].join("\n"),
